@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://degalukainos.ena.lt/",
   "price_engine": {
-    "resolved_utc": "2026-11-30T10:30:20+00:00Z",
+    "resolved_utc": "2026-11-30T10:45:20+00:00Z",
     "winner_counts": {
-      "portal": 748,
-      "null": 13
+      "portal": 749,
+      "null": 12
     },
     "saurida_served": 0,
     "sources": [
@@ -16,7 +16,7 @@
         "date": "2026-11-30",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-11-30T10:30:19+00:00Z"
+        "fetched_utc": "2026-11-30T10:45:19+00:00Z"
       },
       {
         "source": "sharepoint",
@@ -24,7 +24,7 @@
         "date": null,
         "error": "retired by LEA on 2026-07-28 — no price file listed on ena.lt; watching for a relink every run",
         "retired": true,
-        "fetched_utc": "2026-11-30T10:30:20+00:00Z"
+        "fetched_utc": "2026-11-30T10:45:20+00:00Z"
       }
     ]
   },
@@ -33,13 +33,13 @@
       "min": 1.559,
       "avg": 1.671,
       "max": 1.89,
-      "count": 724
+      "count": 725
     },
     "diesel": {
       "min": 2.019,
       "avg": 2.128,
       "max": 2.3,
-      "count": 726
+      "count": 727
     },
     "lpg": {
       "min": 0.94,
@@ -5493,14 +5493,17 @@
       "address": "Gobergiškės k., Dvaro g. 1, 92498",
       "municipality": "Klaipėdos r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
+      "petrol95": 1.63,
+      "diesel": 2.13,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "no_price": true,
+      "price_updated": "2026-11-30T12:38:34+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:38",
       "lat": 55.71917,
       "lon": 21.293355,
       "approx": false,
