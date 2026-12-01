@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://degalukainos.ena.lt/",
   "price_engine": {
-    "resolved_utc": "2026-12-01T09:15:23+00:00Z",
+    "resolved_utc": "2026-12-01T09:30:25+00:00Z",
     "winner_counts": {
-      "portal": 729,
-      "null": 32
+      "portal": 731,
+      "null": 30
     },
     "saurida_served": 0,
     "sources": [
@@ -16,7 +16,7 @@
         "date": "2026-12-01",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-01T09:15:22+00:00Z"
+        "fetched_utc": "2026-12-01T09:30:24+00:00Z"
       },
       {
         "source": "sharepoint",
@@ -24,7 +24,7 @@
         "date": null,
         "error": "retired by LEA on 2026-07-28 — no price file listed on ena.lt; watching for a relink every run",
         "retired": true,
-        "fetched_utc": "2026-12-01T09:15:23+00:00Z"
+        "fetched_utc": "2026-12-01T09:30:25+00:00Z"
       }
     ]
   },
@@ -33,19 +33,19 @@
       "min": 1.579,
       "avg": 1.691,
       "max": 1.89,
-      "count": 705
+      "count": 707
     },
     "diesel": {
       "min": 2.039,
       "avg": 2.139,
       "max": 2.3,
-      "count": 707
+      "count": 709
     },
     "lpg": {
       "min": 0.94,
       "avg": 1.057,
       "max": 1.149,
-      "count": 576
+      "count": 578
     }
   },
   "stations": [
@@ -1127,15 +1127,18 @@
       "address": "Ignalina, Švenčionių g. 35, 30132",
       "municipality": "Ignalinos r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
-      "lpg": null,
+      "petrol95": 1.729,
+      "diesel": 2.219,
+      "lpg": 1.06,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "no_price": true,
+      "price_updated": "2026-12-01T11:26:54+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:26",
       "lat": 55.327181,
       "lon": 26.17448,
       "approx": false
@@ -14733,15 +14736,18 @@
       "address": "Cirkliškio k., Aukštaičių g. 2A, 18122",
       "municipality": "Švenčionių r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
-      "lpg": null,
+      "petrol95": 1.71,
+      "diesel": 2.19,
+      "lpg": 1.05,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "no_price": true,
+      "price_updated": "2026-12-01T11:20:10+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:20",
       "lat": 55.120058,
       "lon": 26.13143,
       "approx": false,

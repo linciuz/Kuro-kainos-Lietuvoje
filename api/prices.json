@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-01T09:16:24Z",
+ "generated_utc": "2026-12-01T09:31:29Z",
  "price_date": "2026-12-01",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -21,19 +21,19 @@
    "min": 1.579,
    "avg": 1.691,
    "max": 1.89,
-   "count": 705
+   "count": 707
   },
   "diesel": {
    "min": 2.039,
    "avg": 2.139,
    "max": 2.3,
-   "count": 707
+   "count": 709
   },
   "lpg": {
    "min": 0.94,
    "avg": 1.057,
    "max": 1.149,
-   "count": 576
+   "count": 578
   }
  },
  "cheapest": {
@@ -56,7 +56,7 @@
    "municipality": "Tauragės r. sav."
   }
  },
- "count": 729,
+ "count": 731,
  "stations": [
   {
    "network": "UAB Baltic Petroleum",
@@ -868,6 +868,22 @@
    "diesel": 2.199,
    "lpg": 1.059,
    "price_updated": "2026-12-01T09:47:35+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Propano ir butano dujų centras",
+   "address": "Ignalina, Švenčionių g. 35, 30132",
+   "municipality": "Ignalinos r. sav.",
+   "lat": 55.327181,
+   "lon": 26.17448,
+   "petrol95": 1.729,
+   "diesel": 2.219,
+   "lpg": 1.06,
+   "price_updated": "2026-12-01T11:26:54+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -11652,6 +11668,22 @@
    "diesel": 2.149,
    "lpg": null,
    "price_updated": "2026-12-01T09:59:31+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Propano ir butano dujų centras",
+   "address": "Cirkliškio k., Aukštaičių g. 2A, 18122",
+   "municipality": "Švenčionių r. sav.",
+   "lat": 55.120058,
+   "lon": 26.13143,
+   "petrol95": 1.71,
+   "diesel": 2.19,
+   "lpg": 1.05,
+   "price_updated": "2026-12-01T11:20:10+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
