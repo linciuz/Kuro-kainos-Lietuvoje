@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-01T11:15:37Z",
+ "generated_utc": "2026-12-01T11:30:45Z",
  "price_date": "2026-12-01",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -19,21 +19,21 @@
  "summary": {
   "petrol95": {
    "min": 1.579,
-   "avg": 1.691,
+   "avg": 1.692,
    "max": 1.89,
-   "count": 707
+   "count": 713
   },
   "diesel": {
    "min": 2.039,
-   "avg": 2.139,
+   "avg": 2.14,
    "max": 2.3,
-   "count": 709
+   "count": 715
   },
   "lpg": {
    "min": 0.94,
    "avg": 1.057,
    "max": 1.149,
-   "count": 578
+   "count": 584
   }
  },
  "cheapest": {
@@ -56,7 +56,7 @@
    "municipality": "Tauragės r. sav."
   }
  },
- "count": 731,
+ "count": 737,
  "stations": [
   {
    "network": "UAB Baltic Petroleum",
@@ -539,6 +539,54 @@
    "display_address_source": null
   },
   {
+   "network": "UAB Narjanta",
+   "address": "Pumpučiai, Pumpučių g. 25, 29253",
+   "municipality": "Anykščių r. sav.",
+   "lat": 55.424311,
+   "lon": 24.920495,
+   "petrol95": 1.699,
+   "diesel": 2.189,
+   "lpg": 1.059,
+   "price_updated": "2026-12-01T13:23:51+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Narjanta",
+   "address": "Sausalaukės k. 2, 29345",
+   "municipality": "Anykščių r. sav.",
+   "lat": 55.67584,
+   "lon": 25.358668,
+   "petrol95": 1.719,
+   "diesel": 2.199,
+   "lpg": 1.029,
+   "price_updated": "2026-12-01T13:23:51+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Narjanta",
+   "address": "Troškūnai, Vilniaus g. 32, 29306",
+   "municipality": "Anykščių r. sav.",
+   "lat": 55.584853,
+   "lon": 24.87846,
+   "petrol95": 1.839,
+   "diesel": 2.199,
+   "lpg": 1.049,
+   "price_updated": "2026-12-01T13:23:52+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
    "network": "UAB Viada LT",
    "address": "Anykščiai, A. Vienuolio g. 34, 29148",
    "municipality": "Anykščių r. sav.",
@@ -628,6 +676,22 @@
    "diesel": 2.129,
    "lpg": 1.04,
    "price_updated": "2026-12-01T08:57:41+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Narjanta",
+   "address": "Vabalninkas, S. Nėries g. 35, 41341",
+   "municipality": "Biržų r. sav.",
+   "lat": 55.974978,
+   "lon": 24.740122,
+   "petrol95": 1.729,
+   "diesel": 2.199,
+   "lpg": 1.04,
+   "price_updated": "2026-12-01T13:23:52+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -4420,6 +4484,38 @@
    "diesel": 2.089,
    "lpg": 1.049,
    "price_updated": "2026-12-01T09:48:14+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Narjanta",
+   "address": "Aleksandrijos k., Kikonių g. 10, 40335",
+   "municipality": "Kupiškio r. sav.",
+   "lat": 55.824587,
+   "lon": 25.001069,
+   "petrol95": 1.879,
+   "diesel": 2.199,
+   "lpg": 1.039,
+   "price_updated": "2026-12-01T13:23:52+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Narjanta",
+   "address": "Dvariškių vs. 2, 40402",
+   "municipality": "Kupiškio r. sav.",
+   "lat": 55.773414,
+   "lon": 24.754327,
+   "petrol95": 1.799,
+   "diesel": 2.159,
+   "lpg": 1.019,
+   "price_updated": "2026-12-01T13:23:52+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
