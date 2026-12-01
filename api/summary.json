@@ -1,40 +1,40 @@
 {
  "$schema_version": 1,
- "price_date": "2026-11-30",
+ "price_date": "2026-12-01",
  "currency": "EUR",
- "stations_with_prices": 749,
+ "stations_with_prices": 728,
  "national": {
   "petrol95": {
-   "min": 1.559,
-   "avg": 1.671,
+   "min": 1.579,
+   "avg": 1.691,
    "max": 1.89,
-   "count": 725
+   "count": 704
   },
   "diesel": {
-   "min": 2.019,
-   "avg": 2.128,
+   "min": 2.039,
+   "avg": 2.139,
    "max": 2.3,
-   "count": 727
+   "count": 706
   },
   "lpg": {
    "min": 0.94,
-   "avg": 1.054,
-   "max": 1.159,
-   "count": 594
+   "avg": 1.057,
+   "max": 1.149,
+   "count": 576
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.559,
-   "network": "UAB Baltic Petroleum",
-   "address": "Klaipėda, Liepų g. 79A, 92195",
-   "municipality": "Klaipėdos m. sav."
+   "price": 1.579,
+   "network": "UAB Velseka",
+   "address": "Kupiškis, Panevėžio g. 5, 40134",
+   "municipality": "Kupiškio r. sav."
   },
   "diesel": {
-   "price": 2.019,
-   "network": "UAB Bonsa",
-   "address": "Taurai, Tilžės pl. 46, 72142",
-   "municipality": "Tauragės r. sav."
+   "price": 2.039,
+   "network": "UAB Alauša",
+   "address": "Vilnius, Šv. Stepono g. 44, 01312",
+   "municipality": "Vilniaus m. sav."
   },
   "lpg": {
    "price": 0.94,

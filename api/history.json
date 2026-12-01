@@ -7,7 +7,7 @@
  "compiled_by": "https://fuelis.lt",
  "docs": "https://fuelis.lt/atviri-duomenys.html",
  "attribution": "Duomenys: Lietuvos energetikos agentura (LEA) ir pažymėti kainų operatoriai. Rinkinys: Fuelis (https://fuelis.lt).",
- "days": 151,
+ "days": 152,
  "history": [
   {
    "date": "2026-04-08",
@@ -2725,6 +2725,24 @@
     "min": 0.94,
     "avg": 1.054,
     "max": 1.159
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "petrol95": {
+    "min": 1.579,
+    "avg": 1.691,
+    "max": 1.89
+   },
+   "diesel": {
+    "min": 2.039,
+    "avg": 2.139,
+    "max": 2.3
+   },
+   "lpg": {
+    "min": 0.94,
+    "avg": 1.057,
+    "max": 1.149
    }
   }
  ]

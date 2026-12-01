@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-01T08:16:15Z",
-  "lea_date": "2026-11-30",
+  "generated": "2026-12-01T08:30:43Z",
+  "lea_date": "2026-12-01",
   "threshold": 0.015,
   "sources": [
     "Circle K",
@@ -13,9 +13,9 @@
         "UAB Circle K Lietuva"
       ],
       "fuel": "petrol95",
-      "lea_min": 1.604,
+      "lea_min": 1.679,
       "live": 1.709,
-      "delta": 0.105,
+      "delta": 0.03,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
@@ -28,9 +28,9 @@
         "UAB Circle K Lietuva"
       ],
       "fuel": "diesel",
-      "lea_min": 2.064,
+      "lea_min": 2.099,
       "live": 2.149,
-      "delta": 0.085,
+      "delta": 0.05,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
