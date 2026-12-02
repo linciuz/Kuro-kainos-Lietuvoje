@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://degalukainos.ena.lt/",
   "price_engine": {
-    "resolved_utc": "2026-12-02T11:00:57+00:00Z",
+    "resolved_utc": "2026-12-02T11:15:44+00:00Z",
     "winner_counts": {
       "portal": 749,
       "null": 12
@@ -16,7 +16,7 @@
         "date": "2026-12-02",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-02T11:00:56+00:00Z"
+        "fetched_utc": "2026-12-02T11:15:43+00:00Z"
       },
       {
         "source": "sharepoint",
@@ -24,7 +24,7 @@
         "date": null,
         "error": "retired by LEA on 2026-07-28 — no price file listed on ena.lt; watching for a relink every run",
         "retired": true,
-        "fetched_utc": "2026-12-02T11:00:57+00:00Z"
+        "fetched_utc": "2026-12-02T11:15:44+00:00Z"
       }
     ]
   },
@@ -13552,15 +13552,17 @@
       "address": "Visaginas, Taikos pr. 47, 31217",
       "municipality": "Visagino sav.",
       "locality": "",
-      "petrol95": 1.598,
+      "petrol95": 1.568,
       "diesel": 2.068,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-02T08:01:41+02:00",
+      "price_updated": "2026-12-02T13:03:26+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "13:03",
       "lat": 55.590381,
       "lon": 26.463361,
       "approx": false
