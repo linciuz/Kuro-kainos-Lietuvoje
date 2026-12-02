@@ -1,10 +1,11 @@
 {
- "checked_utc": "2026-12-02T00:22:55+00:00Z",
+ "checked_utc": "2026-12-02T02:19:57+00:00Z",
  "engine": "ok",
  "file_date": "2026-12-01",
  "stations": 761,
  "winners": {
-  "portal": 737,
+  "portal": 736,
+  "saurida": 1,
   "null": 24
  },
  "sources": [
@@ -14,7 +15,7 @@
    "date": "2026-12-01",
    "error": null,
    "retired": false,
-   "fetched_utc": "2026-12-02T00:22:59+00:00Z"
+   "fetched_utc": "2026-12-02T02:20:01+00:00Z"
   },
   {
    "source": "sharepoint",
@@ -22,7 +23,7 @@
    "date": null,
    "error": "retired by LEA on 2026-07-28 — no price file listed on ena.lt; watching for a relink every run",
    "retired": true,
-   "fetched_utc": "2026-12-02T00:23:00+00:00Z"
+   "fetched_utc": "2026-12-02T02:20:02+00:00Z"
   }
  ]
 }
