@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-02T10:31:00Z",
+ "generated_utc": "2026-12-02T10:46:43Z",
  "price_date": "2026-12-02",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -21,19 +21,19 @@
    "min": 1.56,
    "avg": 1.661,
    "max": 1.879,
-   "count": 726
+   "count": 727
   },
   "diesel": {
    "min": 1.99,
    "avg": 2.106,
    "max": 2.3,
-   "count": 728
+   "count": 729
   },
   "lpg": {
    "min": 0.94,
    "avg": 1.045,
    "max": 1.139,
-   "count": 592
+   "count": 593
   }
  },
  "cheapest": {
@@ -56,7 +56,7 @@
    "municipality": "Tauragės r. sav."
   }
  },
- "count": 748,
+ "count": 749,
  "stations": [
   {
    "network": "UAB Baltic Petroleum",
@@ -1076,6 +1076,22 @@
    "diesel": 2.169,
    "lpg": 1.129,
    "price_updated": "2026-12-02T09:47:02+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Vimijula",
+   "address": "Ručiūnų k., Kauno g. 2A, 55355",
+   "municipality": "Jonavos r. sav.",
+   "lat": 55.137949,
+   "lon": 24.193271,
+   "petrol95": 1.87,
+   "diesel": 2.25,
+   "lpg": 1.08,
+   "price_updated": "2026-12-02T12:36:59+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,

@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://degalukainos.ena.lt/",
   "price_engine": {
-    "resolved_utc": "2026-12-02T10:30:43+00:00Z",
+    "resolved_utc": "2026-12-02T10:45:46+00:00Z",
     "winner_counts": {
-      "portal": 748,
-      "null": 13
+      "portal": 749,
+      "null": 12
     },
     "saurida_served": 0,
     "sources": [
@@ -16,7 +16,7 @@
         "date": "2026-12-02",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-02T10:30:42+00:00Z"
+        "fetched_utc": "2026-12-02T10:45:46+00:00Z"
       },
       {
         "source": "sharepoint",
@@ -24,7 +24,7 @@
         "date": null,
         "error": "retired by LEA on 2026-07-28 — no price file listed on ena.lt; watching for a relink every run",
         "retired": true,
-        "fetched_utc": "2026-12-02T10:30:43+00:00Z"
+        "fetched_utc": "2026-12-02T10:45:46+00:00Z"
       }
     ]
   },
@@ -33,19 +33,19 @@
       "min": 1.56,
       "avg": 1.661,
       "max": 1.879,
-      "count": 726
+      "count": 727
     },
     "diesel": {
       "min": 1.99,
       "avg": 2.106,
       "max": 2.3,
-      "count": 728
+      "count": 729
     },
     "lpg": {
       "min": 0.94,
       "avg": 1.045,
       "max": 1.139,
-      "count": 592
+      "count": 593
     }
   },
   "stations": [
@@ -1348,15 +1348,18 @@
       "address": "Ručiūnų k., Kauno g. 2A, 55355",
       "municipality": "Jonavos r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
-      "lpg": null,
+      "petrol95": 1.87,
+      "diesel": 2.25,
+      "lpg": 1.08,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "no_price": true,
+      "price_updated": "2026-12-02T12:36:59+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:36",
       "lat": 55.137949,
       "lon": 24.193271,
       "approx": false,
