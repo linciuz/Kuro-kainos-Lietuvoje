@@ -2,25 +2,25 @@
  "$schema_version": 1,
  "price_date": "2026-12-02",
  "currency": "EUR",
- "stations_with_prices": 746,
+ "stations_with_prices": 748,
  "national": {
   "petrol95": {
    "min": 1.56,
-   "avg": 1.664,
+   "avg": 1.663,
    "max": 1.879,
-   "count": 724
+   "count": 726
   },
   "diesel": {
    "min": 1.99,
-   "avg": 2.11,
+   "avg": 2.108,
    "max": 2.3,
-   "count": 726
+   "count": 728
   },
   "lpg": {
    "min": 0.94,
    "avg": 1.046,
    "max": 1.139,
-   "count": 590
+   "count": 592
   }
  },
  "cheapest": {
