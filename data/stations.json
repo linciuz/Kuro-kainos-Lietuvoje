@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://degalukainos.ena.lt/",
   "price_engine": {
-    "resolved_utc": "2026-12-02T12:10:03+00:00Z",
+    "resolved_utc": "2026-12-02T12:56:00+00:00Z",
     "winner_counts": {
       "portal": 749,
       "null": 12
@@ -16,7 +16,7 @@
         "date": "2026-12-02",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-02T12:10:02+00:00Z"
+        "fetched_utc": "2026-12-02T12:55:59+00:00Z"
       },
       {
         "source": "sharepoint",
@@ -24,7 +24,7 @@
         "date": null,
         "error": "retired by LEA on 2026-07-28 — no price file listed on ena.lt; watching for a relink every run",
         "retired": true,
-        "fetched_utc": "2026-12-02T12:10:03+00:00Z"
+        "fetched_utc": "2026-12-02T12:56:00+00:00Z"
       }
     ]
   },
@@ -5573,15 +5573,17 @@
       "address": "Gobergiškės k., Dvaro g. 1, 92498",
       "municipality": "Klaipėdos r. sav.",
       "locality": "",
-      "petrol95": 1.64,
-      "diesel": 2.13,
+      "petrol95": 1.63,
+      "diesel": 2.09,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-02T09:40:58+02:00",
+      "price_updated": "2026-12-02T14:30:55+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "14:30",
       "lat": 55.71917,
       "lon": 21.293355,
       "approx": false,
