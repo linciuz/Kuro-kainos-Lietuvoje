@@ -153,8 +153,8 @@
     {
       "kind": "direct",
       "url": "https://www.viada.lt/akcija/viada-klientams-nuolaidos-su-lidl-plus/",
-      "err": "HTTP 403",
-      "body_head": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![e"
+      "err": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
+      "body_head": ""
     },
     {
       "kind": "direct",
@@ -169,6 +169,6 @@
       "body_head": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![e"
     }
   ],
-  "generated": "2026-12-03T09:46:39Z",
+  "generated": "2026-12-03T10:02:44Z",
   "attempt_count": 28
 }
