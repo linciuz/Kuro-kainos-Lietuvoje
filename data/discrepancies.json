@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T15:20:42Z",
+  "generated": "2026-12-03T16:10:33Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -36,6 +36,23 @@
       "source": "Circle K",
       "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
       "stated_date": "gruodžio 3"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "diesel",
+      "lea_min": 2.1,
+      "live": 2.08,
+      "delta": -0.02,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Pašakarnių k. Pašakarnių g. 1, 85271|Akmenės r. sav.",
+      "address": "Pašakarnių k. Pašakarnių g. 1, 85271"
     }
   ]
 }
