@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02T22:01:10Z",
+  "generated": "2026-12-03T04:01:07Z",
   "network": "Viada",
   "source": "viada.lt (official promo pages)",
   "disclaimer": "Pointer only. No price is fetched or implied — Viada bakes discount figures into promo images and gates exact prices behind app login. Confirm the amount on the official page / in the Viada app.",
@@ -47,18 +47,9 @@
     }
   ],
   "wednesday_check": {
-    "status": "announced",
-    "checked": "2026-12-02T22:01:10Z",
+    "status": "unavailable",
+    "checked": "2026-12-03T04:01:07Z",
     "listing_url": "https://www.viada.lt/akcijos/",
     "source_url": "https://www.viada.lt/akcija/super-treciadieniai/"
-  },
-  "wednesday": {
-    "valid_date": "2026-12-02",
-    "prices": {
-      "diesel": 1.999,
-      "petrol95": 1.569,
-      "lpg": 0.959
-    },
-    "url": "https://www.viada.lt/akcija/super-treciadieniai/"
   }
 }
