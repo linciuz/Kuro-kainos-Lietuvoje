@@ -16201,6 +16201,24 @@
       "lon": 23.517555,
       "approx": false,
       "coord_source": "chain"
+    },
+    {
+      "network": "UAB Boost Petrol",
+      "address": "Tytuvėnai Žemaitės g. 14 86490",
+      "municipality": "Kelmės r. sav.",
+      "locality": "",
+      "petrol95": null,
+      "diesel": null,
+      "lpg": null,
+      "fuels": [
+        "diesel",
+        "lpg",
+        "petrol95"
+      ],
+      "no_price": true,
+      "lat": 55.594151,
+      "lon": 23.179514,
+      "approx": false
     }
   ]
 }

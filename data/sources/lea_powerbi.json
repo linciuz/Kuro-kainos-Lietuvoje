@@ -1,5 +1,5 @@
 {
-  "count": 850,
+  "count": 851,
   "stations": [
     {
       "company": "AB Orlen Baltics Retail",
@@ -2025,6 +2025,16 @@
       "company": "UAB Boost Petrol",
       "municipality": "Molėtų r. sav.",
       "address": "Smėlinkos vs. 1, 33171",
+      "fuels": [
+        "petrol95",
+        "diesel",
+        "lpg"
+      ]
+    },
+    {
+      "company": "UAB Boost Petrol",
+      "municipality": "Kelmės r. sav.",
+      "address": "Tytuvėnai Žemaitės g. 14 86490",
       "fuels": [
         "petrol95",
         "diesel",
