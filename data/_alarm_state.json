@@ -1,5 +1,6 @@
 {
  "[stations] official prices are from N-N-N, but N-N-N data must exist by now (LEA business-day rule) - users are seeing outdated prices.|2026-12-07|behind3": "2026-12-07T13:00:50.776217+02:00",
  "[neste] neste_promo.json generated Nh ago (>Nh) \u2014 fetch failing repeatedly.|2026-12-07|behind3": "2026-12-07T13:00:50.776217+02:00",
- "[lea_portal] lea_portal.json generated Nh ago (>Nh) \u2014 the portal fetch has been failing (token rotated? API moved?).|2026-12-07|behind3": "2026-12-07T13:00:50.776217+02:00"
+ "[lea_portal] lea_portal.json generated Nh ago (>Nh) \u2014 the portal fetch has been failing (token rotated? API moved?).|2026-12-07|behind3": "2026-12-07T13:00:50.776217+02:00",
+ "[history] history last entry N-N-N is N business days behind \u2014 pipeline stalled.|2026-12-07|behind3": "2026-12-08T00:01:00.273179+02:00"
 }
