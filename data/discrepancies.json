@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07T11:30:44Z",
+  "generated": "2026-12-07T11:45:48Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -14,13 +14,13 @@
       ],
       "fuel": "petrol95",
       "lea_min": 1.589,
-      "live": 1.619,
-      "delta": 0.03,
+      "live": 1.719,
+      "delta": 0.13,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
       "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
-      "stated_date": "gruodžio 4"
+      "stated_date": "gruodžio 7"
     },
     {
       "chain": "Circle K",
@@ -29,13 +29,13 @@
       ],
       "fuel": "diesel",
       "lea_min": 2.019,
-      "live": 2.079,
-      "delta": 0.06,
+      "live": 2.159,
+      "delta": 0.14,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
       "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
-      "stated_date": "gruodžio 4"
+      "stated_date": "gruodžio 7"
     }
   ]
 }
