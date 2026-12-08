@@ -3,14 +3,14 @@
  "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
  "scope": "per_station",
  "role": "independent cross-check against LEA — NOT published to the app",
- "fetched": "2026-12-08T03:12:30Z",
+ "fetched": "2026-12-08T17:20:19Z",
  "stations": 34,
  "summary": {
   "diesel": {
    "min": 2.04,
    "max": 2.1,
    "count": 31,
-   "median": 2.06
+   "median": 2.07
   },
   "petrol95": {
    "min": 1.57,
@@ -34,7 +34,7 @@
   },
   {
    "name": "Skuodas",
-   "diesel": 2.04,
+   "diesel": 2.07,
    "petrol95": 1.57,
    "lpg": 0.98
   },
@@ -63,7 +63,7 @@
   },
   {
    "name": "Mauručiai",
-   "diesel": 2.05,
+   "diesel": 2.06,
    "petrol95": 1.58
   },
   {
@@ -88,13 +88,13 @@
   },
   {
    "name": "Neveronys, Martinavos g.",
-   "diesel": 2.05,
+   "diesel": 2.04,
    "petrol95": 1.62,
    "lpg": 0.99
   },
   {
    "name": "Vilnius, Jankiškių g.",
-   "diesel": 2.05,
+   "diesel": 2.07,
    "petrol95": 1.62,
    "lpg": 1.0
   },
@@ -136,8 +136,8 @@
   },
   {
    "name": "Radviliškis",
-   "diesel": 2.06,
-   "petrol95": 1.62,
+   "diesel": 2.07,
+   "petrol95": 1.63,
    "lpg": 0.99
   },
   {
@@ -188,7 +188,7 @@
   },
   {
    "name": "Čekoniškės",
-   "diesel": 2.06,
+   "diesel": 2.07,
    "petrol95": 1.62
   },
   {
@@ -216,7 +216,7 @@
   },
   {
    "name": "Zujūnai",
-   "diesel": 2.06,
+   "diesel": 2.07,
    "petrol95": 1.64,
    "lpg": 1.02
   }

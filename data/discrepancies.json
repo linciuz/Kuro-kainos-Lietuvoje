@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T12:58:43Z",
+  "generated": "2026-12-08T17:20:19Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -61,8 +61,8 @@
       ],
       "fuel": "diesel",
       "lea_min": 2.0,
-      "live": 2.04,
-      "delta": 0.04,
+      "live": 2.07,
+      "delta": 0.07,
       "direction": "up",
       "scope": "per_station",
       "source": "Saurida",
@@ -163,8 +163,8 @@
       ],
       "fuel": "diesel",
       "lea_min": 2.07,
-      "live": 2.05,
-      "delta": -0.02,
+      "live": 2.04,
+      "delta": -0.03,
       "direction": "down",
       "scope": "per_station",
       "source": "Saurida",
