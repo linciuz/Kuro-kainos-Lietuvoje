@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T13:32:11Z",
+  "generated": "2026-12-09T19:28:53Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -27,44 +27,10 @@
       "networks": [
         "UAB Saurida"
       ],
-      "fuel": "diesel",
-      "lea_min": 2.07,
-      "live": 2.04,
-      "delta": -0.03,
-      "direction": "down",
-      "scope": "per_station",
-      "source": "Saurida",
-      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
-      "stated_date": null,
-      "station_key": "UAB Saurida|Kušliškių k. Suvalkijos g. 15, 69200|Kalvarijos sav.",
-      "address": "Kušliškių k. Suvalkijos g. 15, 69200"
-    },
-    {
-      "chain": "Saurida",
-      "networks": [
-        "UAB Saurida"
-      ],
-      "fuel": "diesel",
-      "lea_min": 2.0,
-      "live": 2.07,
-      "delta": 0.07,
-      "direction": "up",
-      "scope": "per_station",
-      "source": "Saurida",
-      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
-      "stated_date": null,
-      "station_key": "UAB Saurida|Skuodas, Vytauto g. 20, 98123|Skuodo r. sav.",
-      "address": "Skuodas, Vytauto g. 20, 98123"
-    },
-    {
-      "chain": "Saurida",
-      "networks": [
-        "UAB Saurida"
-      ],
       "fuel": "lpg",
       "lea_min": 1.0,
-      "live": 0.98,
-      "delta": -0.02,
+      "live": 0.97,
+      "delta": -0.03,
       "direction": "down",
       "scope": "per_station",
       "source": "Saurida",
@@ -106,6 +72,23 @@
       "stated_date": null,
       "station_key": "UAB Saurida|Panarvės k., 67168|Lazdijų r. sav.",
       "address": "Panarvės k., 67168"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "diesel",
+      "lea_min": 2.07,
+      "live": 2.04,
+      "delta": -0.03,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Kušliškių k. Suvalkijos g. 15, 69200|Kalvarijos sav.",
+      "address": "Kušliškių k. Suvalkijos g. 15, 69200"
     },
     {
       "chain": "Saurida",
