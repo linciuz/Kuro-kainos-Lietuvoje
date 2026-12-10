@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T10:46:15Z",
+  "generated": "2026-12-10T11:00:38Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -12,15 +12,45 @@
       "networks": [
         "UAB Circle K Lietuva"
       ],
-      "fuel": "diesel",
-      "lea_min": 2.019,
-      "live": 2.049,
-      "delta": 0.03,
+      "fuel": "petrol95",
+      "lea_min": 1.589,
+      "live": 1.719,
+      "delta": 0.13,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
       "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
-      "stated_date": "gruodžio 9"
+      "stated_date": "gruodžio 10"
+    },
+    {
+      "chain": "Circle K",
+      "networks": [
+        "UAB Circle K Lietuva"
+      ],
+      "fuel": "diesel",
+      "lea_min": 2.019,
+      "live": 2.119,
+      "delta": 0.1,
+      "direction": "up",
+      "scope": "network_lowest",
+      "source": "Circle K",
+      "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
+      "stated_date": "gruodžio 10"
+    },
+    {
+      "chain": "Circle K",
+      "networks": [
+        "UAB Circle K Lietuva"
+      ],
+      "fuel": "lpg",
+      "lea_min": 1.039,
+      "live": 1.019,
+      "delta": -0.02,
+      "direction": "down",
+      "scope": "network_lowest",
+      "source": "Circle K",
+      "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
+      "stated_date": "gruodžio 10"
     },
     {
       "chain": "Saurida",
