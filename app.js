@@ -249,7 +249,7 @@ function loyaltyRefPrice(legal) {
 function loyaltyLabel(net) { return String(net || "").replace(/^(UAB|AB|VšĮ|VŠĮ|MB|IĮ|Iį)\s+/i, ""); }
 
 let DATA = { updated: null, source: "", source_url: "", summary: {}, stations: [] };
-let DISCREP = { items: [], byNetwork: {}, byStation: {} };   // comparison-engine flags
+let DISCREP = { items: [], byStation: {} };   // comparison-engine flags
 let REPORTS = {};                             // user-reported prices {stationKey:{fuel:{price,ts}}}
 let ORLEN_WS = null;                           // Orlen refinery wholesale reference
 let CK_BIZ = null;                             // Circle K business fixed price (today-stamped, incl. VAT)
@@ -1923,29 +1923,23 @@ async function loadDiscrepancies() {
         if (!res.ok) throw new Error("HTTP " + res.status);
         const d = await res.json();
         if (d.lea_date !== DATA.updated) throw new Error("comparison date differs from prices");
-        const byNetwork = {};
+        const items = d.items || [];
         const byStation = {};
-        for (const it of (d.items || [])) {
-            if (it.scope === "per_station") {
-                if (it.station_key) (byStation[it.station_key] = byStation[it.station_key] || {})[it.fuel] = it;
-                continue;
-            }
-            for (const net of (it.networks || [])) {
-                (byNetwork[net] = byNetwork[net] || {})[it.fuel] = it;
-            }
+        for (const it of items) {
+            if (it.scope !== "per_station" || !it.station_key) continue;
+            (byStation[it.station_key] = byStation[it.station_key] || {})[it.fuel] = it;
         }
-        DISCREP = { items: d.items || [], byNetwork, byStation };
+        // Keep network comparisons for the general banner, never as card prices.
+        DISCREP = { items, byStation };
     } catch (e) {
-        DISCREP = { items: [], byNetwork: {}, byStation: {} };
+        DISCREP = { items: [], byStation: {} };
     }
 }
 
 // Discrepancy flag for a station at the current fuel, or null.
 function flagFor(s) {
     const own = DISCREP.byStation[stationKey(s)];
-    if (own && own[fuelType]) return own[fuelType];
-    const m = DISCREP.byNetwork[s.network];
-    return (m && m[fuelType]) || null;
+    return (own && own[fuelType]) || null;
 }
 
 const BIG_CITIES = ["Vilniaus m. sav.", "Kauno m. sav.", "Klaipėdos m. sav.",
