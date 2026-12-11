@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-11T11:15:28Z",
+  "generated": "2026-12-11T11:30:28Z",
   "network": "Viada",
   "source": "viada.lt (official promo pages)",
   "disclaimer": "Pointer only. No price is fetched or implied — Viada bakes discount figures into promo images and gates exact prices behind app login. Confirm the amount on the official page / in the Viada app.",
-  "count": 4,
+  "count": 2,
   "promos": [
     {
       "title": "Nuolaidų savaitgaliai (ViadaPLUS)",
@@ -14,25 +14,9 @@
       "active": true
     },
     {
-      "title": "Nuolaidos su VIADA STUDY kortele",
-      "url": "https://www.viada.lt/akcija/nuolaidos-su-viada-study-kortele/",
-      "slug": "nuolaidos-su-viada-study-kortele",
-      "fuel_related": true,
-      "kind": "standing",
-      "active": true
-    },
-    {
-      "title": "Nuolaidos su VIADA AGRO kortele",
-      "url": "https://www.viada.lt/akcija/nuolaidos-su-viada-agro-kortele/",
-      "slug": "nuolaidos-su-viada-agro-kortele",
-      "fuel_related": true,
-      "kind": "standing",
-      "active": true
-    },
-    {
-      "title": "Savaitgaliauk ir keliauk",
-      "url": "https://www.viada.lt/akcija/savaitgaliauk-ir-keliauk/",
-      "slug": "savaitgaliauk-ir-keliauk",
+      "title": "Super trečiadieniai",
+      "url": "https://www.viada.lt/akcija/super-treciadieniai/",
+      "slug": "super-treciadieniai",
       "fuel_related": true,
       "kind": "seasonal",
       "active": true
@@ -40,7 +24,7 @@
   ],
   "wednesday_check": {
     "status": "unavailable",
-    "checked": "2026-12-11T11:15:28Z",
+    "checked": "2026-12-11T11:30:28Z",
     "listing_url": "https://www.viada.lt/akcijos/",
     "source_url": "https://www.viada.lt/akcija/super-treciadieniai/"
   }
