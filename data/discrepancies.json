@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T22:00:42Z",
+  "generated": "2026-12-11T22:26:57Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -96,9 +96,26 @@
         "UAB Saurida"
       ],
       "fuel": "lpg",
-      "lea_min": 1.03,
-      "live": 1.01,
+      "lea_min": 1.02,
+      "live": 1.0,
       "delta": -0.02,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Kušliškių k. Suvalkijos g. 15, 69200|Kalvarijos sav.",
+      "address": "Kušliškių k. Suvalkijos g. 15, 69200"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "lpg",
+      "lea_min": 1.03,
+      "live": 1.0,
+      "delta": -0.03,
       "direction": "down",
       "scope": "per_station",
       "source": "Saurida",

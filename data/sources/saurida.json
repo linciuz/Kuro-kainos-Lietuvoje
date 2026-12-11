@@ -3,7 +3,7 @@
  "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
  "scope": "per_station",
  "role": "independent cross-check against LEA — NOT published to the app",
- "fetched": "2026-12-11T06:49:32Z",
+ "fetched": "2026-12-11T22:26:57Z",
  "stations": 34,
  "summary": {
   "diesel": {
@@ -20,7 +20,7 @@
   },
   "lpg": {
    "min": 0.97,
-   "max": 1.02,
+   "max": 1.0,
    "count": 30,
    "median": 1.0
   }
@@ -42,13 +42,13 @@
    "name": "Kušliškiai",
    "diesel": 2.04,
    "petrol95": 1.59,
-   "lpg": 1.01
+   "lpg": 1.0
   },
   {
    "name": "Domeikava",
    "diesel": 2.02,
-   "petrol95": 1.64,
-   "lpg": 1.01
+   "petrol95": 1.62,
+   "lpg": 1.0
   },
   {
    "name": "Marijampolė",
@@ -62,11 +62,11 @@
   },
   {
    "name": "Vilnius, Stanevičiaus g. 3A",
-   "lpg": 1.01
+   "lpg": 1.0
   },
   {
    "name": "Vilnius, Rygos g. 2B",
-   "lpg": 1.01
+   "lpg": 1.0
   },
   {
    "name": "Velžiai",
@@ -108,19 +108,19 @@
    "name": "Šilalė",
    "diesel": 2.02,
    "petrol95": 1.62,
-   "lpg": 1.02
+   "lpg": 1.0
   },
   {
    "name": "Šiauliai, Vilniaus g.",
-   "diesel": 2.08,
+   "diesel": 2.06,
    "petrol95": 1.62,
-   "lpg": 1.02
+   "lpg": 1.0
   },
   {
    "name": "Šiauliai, Pramonės g.",
-   "diesel": 2.08,
+   "diesel": 2.06,
    "petrol95": 1.62,
-   "lpg": 1.02
+   "lpg": 1.0
   },
   {
    "name": "Rumšiškės",
@@ -150,7 +150,7 @@
    "name": "Pašakarniai",
    "diesel": 2.08,
    "petrol95": 1.64,
-   "lpg": 1.01
+   "lpg": 1.0
   },
   {
    "name": "Pageležiai",
@@ -162,7 +162,7 @@
    "name": "N.Akmenė",
    "diesel": 2.08,
    "petrol95": 1.64,
-   "lpg": 1.01
+   "lpg": 1.0
   },
   {
    "name": "Lekėčiai",
@@ -193,7 +193,7 @@
   },
   {
    "name": "Kaunas",
-   "diesel": 2.06,
+   "diesel": 2.04,
    "petrol95": 1.63,
    "lpg": 0.97
   },
@@ -212,13 +212,13 @@
    "name": "Akmenė",
    "diesel": 2.08,
    "petrol95": 1.64,
-   "lpg": 1.01
+   "lpg": 1.0
   },
   {
    "name": "Zujūnai",
    "diesel": 2.05,
    "petrol95": 1.62,
-   "lpg": 1.02
+   "lpg": 1.0
   }
  ]
 }
