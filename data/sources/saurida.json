@@ -3,14 +3,14 @@
  "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
  "scope": "per_station",
  "role": "independent cross-check against LEA — NOT published to the app",
- "fetched": "2026-12-12T06:46:34Z",
+ "fetched": "2026-12-14T23:29:38Z",
  "stations": 34,
  "summary": {
   "diesel": {
    "min": 2.0,
    "max": 2.08,
    "count": 31,
-   "median": 2.05
+   "median": 2.03
   },
   "petrol95": {
    "min": 1.57,
@@ -19,13 +19,25 @@
    "median": 1.62
   },
   "lpg": {
-   "min": 0.97,
+   "min": 0.94,
    "max": 1.0,
    "count": 30,
-   "median": 1.0
+   "median": 0.99
   }
  },
  "prices": [
+  {
+   "name": "Kušliškiai",
+   "diesel": 2.0,
+   "petrol95": 1.57,
+   "lpg": 0.95
+  },
+  {
+   "name": "Kaunas",
+   "diesel": 2.04,
+   "petrol95": 1.63,
+   "lpg": 0.94
+  },
   {
    "name": "Skuodas",
    "diesel": 2.0,
@@ -33,31 +45,19 @@
    "lpg": 0.97
   },
   {
-   "name": "Lazdijai",
-   "diesel": 2.06,
-   "petrol95": 1.6,
+   "name": "Domeikava",
+   "diesel": 2.04,
+   "petrol95": 1.62,
    "lpg": 0.99
   },
   {
-   "name": "Kušliškiai",
-   "diesel": 2.04,
-   "petrol95": 1.59,
-   "lpg": 1.0
-  },
-  {
-   "name": "Domeikava",
-   "diesel": 2.02,
-   "petrol95": 1.62,
-   "lpg": 1.0
-  },
-  {
    "name": "Marijampolė",
-   "diesel": 2.05,
+   "diesel": 2.02,
    "petrol95": 1.61
   },
   {
    "name": "Mauručiai",
-   "diesel": 2.06,
+   "diesel": 2.05,
    "petrol95": 1.58
   },
   {
@@ -70,57 +70,57 @@
   },
   {
    "name": "Velžiai",
-   "diesel": 2.04,
-   "petrol95": 1.6,
+   "diesel": 2.02,
+   "petrol95": 1.59,
    "lpg": 0.99
   },
   {
    "name": "Visaginas",
    "diesel": 2.06,
    "petrol95": 1.61,
-   "lpg": 1.0
+   "lpg": 0.95
   },
   {
    "name": "Neveronys, Martinavos g.",
-   "diesel": 2.04,
+   "diesel": 2.02,
    "petrol95": 1.62,
    "lpg": 0.99
   },
   {
    "name": "Vilnius, Jankiškių g.",
-   "diesel": 2.07,
+   "diesel": 2.05,
    "petrol95": 1.62,
    "lpg": 1.0
   },
   {
    "name": "Ukmergė, Vilniaus g.",
-   "diesel": 2.04,
-   "petrol95": 1.61,
-   "lpg": 0.99
+   "diesel": 2.02,
+   "petrol95": 1.58,
+   "lpg": 1.0
   },
   {
    "name": "Ukmergė, Kareivinių g.",
-   "diesel": 2.04,
-   "petrol95": 1.61,
-   "lpg": 0.99
+   "diesel": 2.02,
+   "petrol95": 1.58,
+   "lpg": 1.0
   },
   {
    "name": "Šilalė",
    "diesel": 2.02,
    "petrol95": 1.62,
-   "lpg": 1.0
+   "lpg": 0.98
   },
   {
    "name": "Šiauliai, Vilniaus g.",
-   "diesel": 2.06,
+   "diesel": 2.03,
    "petrol95": 1.62,
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Šiauliai, Pramonės g.",
-   "diesel": 2.06,
+   "diesel": 2.03,
    "petrol95": 1.62,
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Rumšiškės",
@@ -130,7 +130,7 @@
   },
   {
    "name": "Radviliškis",
-   "diesel": 2.05,
+   "diesel": 2.01,
    "petrol95": 1.6,
    "lpg": 0.99
   },
@@ -154,8 +154,8 @@
   },
   {
    "name": "Pageležiai",
-   "diesel": 2.06,
-   "petrol95": 1.66,
+   "diesel": 2.04,
+   "petrol95": 1.64,
    "lpg": 0.99
   },
   {
@@ -168,13 +168,19 @@
    "name": "Lekėčiai",
    "diesel": 2.08,
    "petrol95": 1.64,
-   "lpg": 1.0
+   "lpg": 0.98
+  },
+  {
+   "name": "Lazdijai",
+   "diesel": 2.03,
+   "petrol95": 1.62,
+   "lpg": 0.99
   },
   {
    "name": "Klaipėda",
    "diesel": 2.02,
-   "petrol95": 1.58,
-   "lpg": 0.98
+   "petrol95": 1.6,
+   "lpg": 0.96
   },
   {
    "name": "Kalvarija",
@@ -182,31 +188,25 @@
   },
   {
    "name": "Čekoniškės",
-   "diesel": 2.07,
+   "diesel": 2.04,
    "petrol95": 1.62
   },
   {
    "name": "Babtai",
-   "diesel": 2.01,
+   "diesel": 2.04,
    "petrol95": 1.62,
    "lpg": 1.0
   },
   {
-   "name": "Kaunas",
-   "diesel": 2.04,
-   "petrol95": 1.63,
-   "lpg": 0.97
-  },
-  {
    "name": "Alytus, Pramonės g.",
-   "diesel": 2.05,
-   "petrol95": 1.61,
+   "diesel": 2.03,
+   "petrol95": 1.6,
    "lpg": 1.0
   },
   {
    "name": "Alytus, Miškininkų g.",
-   "diesel": 2.05,
-   "petrol95": 1.61
+   "diesel": 2.03,
+   "petrol95": 1.6
   },
   {
    "name": "Akmenė",
@@ -216,7 +216,7 @@
   },
   {
    "name": "Zujūnai",
-   "diesel": 2.05,
+   "diesel": 2.02,
    "petrol95": 1.62,
    "lpg": 1.0
   }
