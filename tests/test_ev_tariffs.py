@@ -90,7 +90,7 @@ class EvTariffTests(unittest.TestCase):
     def test_ignitis_prices_stay_with_connector_and_own_location(self):
         from io import BytesIO
         doc = {"ignitisChargingMap": {"locations": [{
-            "latlng": [54.74, 25.20], "address": "A g. 2, Vilnius", "connectors": [
+            "latlng": [54.74, 25.20], "address": "A g. 2, Vilnius", "is_partner": False, "connectors": [
                 {"type": "type2", "power": 22, "price": .29},
                 {"type": "ccs2", "power": 200, "price": .37},
             ],
@@ -101,11 +101,20 @@ class EvTariffTests(unittest.TestCase):
             ignitis, = ev.fetch_ignitis()
         self.assertEqual([(r["power_kw"], r["price_kwh"]) for r in ignitis["connectors"]],
                          [(200, .37), (22, .29)])
-        same = {**ignitis, "source": "vialietuva-ocpi", "price": None}
+        same = {**ignitis, "source": "vialietuva-ocpi", "operator": "Ignitis, UAB",
+                "address": "A g. 2, Vilnius, Lithuania", "price": None}
         other = {**same, "operator": "Eldrive"}
         self.assertEqual(ev.separate_ignitis([other], [ignitis]), [ignitis])
         self.assertEqual(ev.separate_ignitis([same], [ignitis]), [])
         self.assertIsNone(same["price"])
+        for flag in ("is_partner", "is_sale"):
+            doc["ignitisChargingMap"]["locations"][0][flag] = True
+            with patch.object(ev.urllib.request, "urlopen", return_value=BytesIO(
+                    ('<script data-drupal-selector="drupal-settings-json">' + json.dumps(doc)
+                     + '</script>').encode())):
+                restricted, = ev.fetch_ignitis()
+            self.assertTrue(all(c["price_kwh"] is None for c in restricted["connectors"]))
+            doc["ignitisChargingMap"]["locations"][0][flag] = False
 
     def test_actual_list_map_and_sort_renderers(self):
         subprocess.run(["node", str(Path(__file__).with_name("test_ev_tariffs_ui.js"))], check=True)

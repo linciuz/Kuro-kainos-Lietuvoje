@@ -290,6 +290,9 @@ def fetch_ignitis():
         # Map is Baltic-wide; keep Lithuania only.
         if not (("lietuv" in al) or (in_lt(lat, lon) and not any(x in al for x in ("latvij", "latvia", "eesti", "estonia")))):
             continue
+        # Partner and promotional prices may depend on the app or offer terms.
+        partner = loc.get("is_partner") is True
+        comparable = loc.get("is_partner") is False and not loc.get("is_sale")
         conns = loc.get("connectors") or []
         prices = [n for c in conns if (n := numeric(c.get("price"))) is not None]
         powers = [n for c in conns if (n := numeric(c.get("power")))]
@@ -298,11 +301,11 @@ def fetch_ignitis():
             standard = connector_type(c.get("type"))
             price = numeric(c.get("price"))
             rows.append((standard, numeric(c.get("power")) or None,
-                         round(price, 3) if standard and price is not None else None, None))
+                         round(price, 3) if comparable and standard and price is not None else None, None))
         out.append({
             "lat": round(lat, 6), "lon": round(lon, 6),
             "name": (loc.get("label") or "Ignitis ON").strip(),
-            "operator": "Ignitis ON",
+            "operator": "Ignitis ON · Partner" if partner else "Ignitis ON",
             "address": addr.split(",")[0].strip() if addr else "",
             "city": "",
             "power_kw": round(max(powers), 1) if powers else None,
@@ -385,14 +388,17 @@ def near_any(c, others, km=0.15):
 
 def separate_ignitis(official, ignitis):
     def address_key(row):
-        return re.sub(r"[.\s]+", "", (row.get("address") or "").casefold())
+        return re.sub(r"[.\s]+", "", (row.get("address") or "").split(",")[0].casefold())
 
-    official_ignitis = [o for o in official if (o.get("operator") or "").casefold() == "ignitis on"]
+    official_ignitis = [
+        o for o in official if (o.get("operator") or "").strip().casefold()
+        in {"ignitis on", "ignitis, uab", "uab ignitis", "ignitis"}
+    ]
     return [
         g for g in ignitis
         if not any(address_key(g) and address_key(g) == address_key(o)
                    and haversine(g["lat"], g["lon"], o["lat"], o["lon"]) < 0.15
-                   for o in official_ignitis)
+                   for o in (official if g.get("operator") == "Ignitis ON · Partner" else official_ignitis))
     ]
 
 
