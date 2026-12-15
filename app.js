@@ -1752,14 +1752,17 @@ function getChargers() {
     if (showFavsOnly) rows = rows.filter(c => isFav(favKey(c)));
     if (userPos) rows.forEach(c => c._dist = haversine(userPos.lat, userPos.lon, c.lat, c.lon));
     if (userPos && radiusKm) rows = rows.filter(c => c._dist != null && c._dist <= radiusKm);
-    // Honour the cheapest/expensive/nearest buttons. Chargers without a €/kWh
-    // price always sort to the bottom (ranked by power) so priced ones lead.
+    // Sort only when all published connector groups have comparable rates.
+    // The minimum is a connector's energy rate, never a site-wide tariff.
     const byPower = (a, b) => (b.power_kw || 0) - (a.power_kw || 0);
+    const now = Date.now();
+    const ranks = new Map(rows.map(c => [c, evComparablePrice(c, now)]));
     const byPrice = dir => (a, b) => {
-        if (a.price == null && b.price == null) return byPower(a, b);
-        if (a.price == null) return 1;
-        if (b.price == null) return -1;
-        return dir === "desc" ? b.price - a.price : a.price - b.price;
+        const ap = ranks.get(a), bp = ranks.get(b);
+        if (ap == null && bp == null) return byPower(a, b);
+        if (ap == null) return 1;
+        if (bp == null) return -1;
+        return dir === "desc" ? bp - ap : ap - bp;
     };
     if (sortDir === "dist" && userPos) rows.sort((a, b) => (a._dist ?? Infinity) - (b._dist ?? Infinity));
     else if (sortDir === "asc" || sortDir === "desc") rows.sort(byPrice(sortDir));
@@ -1767,8 +1770,39 @@ function getChargers() {
     return rows;
 }
 
+function evConnectorRows(c) {
+    return Array.isArray(c.connectors) ? c.connectors : [];
+}
+
+function evConnectorPrice(connector, now) {
+    const p = connector.price_kwh;
+    if (!connector.standard || !Number.isFinite(p) || p < 0) return null;
+    if (connector.valid_until && !(Date.parse(connector.valid_until) > now)) return null;
+    return p;
+}
+
+function evComparablePrice(c, now) {
+    const prices = evConnectorRows(c).map(connector => evConnectorPrice(connector, now));
+    return prices.length && prices.every(p => p != null) ? Math.min(...prices) : null;
+}
+
+function evTariffs(c, now) {
+    const rows = evConnectorRows(c);
+    const unknown = esc(t("ev_tariff_unknown"));
+    if (!rows.length) return `<div class="ev-tariff-unknown">${unknown}</div>`;
+    return `<ul class="ev-tariffs">${rows.map(connector => {
+        const p = evConnectorPrice(connector, now);
+        const label = [connector.standard || t("ev_connector_unknown"),
+            connector.power_kw > 0 ? `${connector.power_kw} kW` : "",
+            connector.count > 1 ? `×${connector.count}` : ""].filter(Boolean).join(" · ");
+        const rate = p == null ? `<span class="ev-tariff-unknown">${unknown}</span>`
+            : `<b>€${p.toFixed(Math.round(p * 1000) % 10 !== 0 ? 3 : 2)}/kWh</b>`;
+        return `<li><span>${esc(label)}</span> ${rate}</li>`;
+    }).join("")}</ul>`;
+}
+
 function evInfo(c) {
-    return [c.power_kw ? `${c.power_kw} kW` : null,
+    return [c.power_kw && !evConnectorRows(c).length ? `≤ ${c.power_kw} kW` : null,
             c.sockets ? t("ev_sockets", { n: c.sockets }) : null].filter(Boolean).join(" · ");
 }
 
@@ -1786,11 +1820,12 @@ function evNav(c) {
 function renderSummaryEv() {
     const box = document.getElementById("summary");
     box.style.display = "block";
-    const priced = (EV.chargers || []).filter(c => c.price != null).length;
+    const now = Date.now();
+    const priced = (EV.chargers || []).filter(c => evComparablePrice(c, now) != null).length;
     const elLine = (ELEC && ELEC.current_ct_kwh != null)
         ? `<div class="summary-title">⚡ ${t("el_market")}: <b>${ELEC.current_ct_kwh.toFixed(1)} ct/kWh</b> · ${t("oil_weekavg")} <b>${ELEC.week_avg_ct_kwh.toFixed(1)} ct/kWh</b></div>`
         : "";
-    box.innerHTML = elLine + `<div class="wholesale-ref">${t("ev_sources")} · ${t("ev_price_count", { n: priced })}</div>`
+    box.innerHTML = elLine + `<div class="wholesale-ref">${t("ev_sources")} · ${t("ev_comparable_count", { n: priced })}</div>`
         + (REPORT_API ? `<div class="wholesale-ref ev-disclaimer">${esc(t("ev_disclaimer"))}</div>` : "");
 }
 
@@ -1801,6 +1836,7 @@ function renderListEv() {
     const LIST_MAX = 600;                       // keep the DOM snappy on phones
     const filtered = rows.length, totalCh = (EV.chargers || []).length;
     const shown = rows.slice(0, LIST_MAX);
+    const now = Date.now();
     const nLabel = filtered < totalCh ? `${filtered} / ${totalCh}` : `${totalCh}`;  // your area / overall
     list.innerHTML = `<div class="count-line">${t("showing_chargers", { n: nLabel })}</div>` +
         shown.map(c => {
@@ -1813,10 +1849,11 @@ function renderListEv() {
                 ${dist}${badge}
                 <div class="station-header">
                     <div class="station-name">⚡ ${esc(c.operator || c.name || t("ev_charger"))}</div>
-                    <div class="ev-price-col">${c.price != null ? `<span class="station-price">€${c.price.toFixed(2)}</span><span class="price-unit">/kWh</span>` : ""}${evUserNote(c)}</div>
+                    <div class="ev-price-col">${evUserNote(c)}</div>
                 </div>
                 ${addr ? `<div class="station-address">${addr}</div>` : ""}
                 ${info ? `<div class="station-muni">${info}</div>` : ""}
+                ${evTariffs(c, now)}
                 <div class="nav-row">${evNav(c)}</div>
                 ${evReportRow(c)}
             </div>`;
@@ -1829,6 +1866,7 @@ function renderMapEv() {
     setTimeout(() => map.invalidateSize(), 0);
     markersLayer.clearLayers();
     const rows = getChargers().slice(0, 500);   // cap markers (sorted, so most relevant first)
+    const now = Date.now();
     const bounds = [];
     rows.forEach(c => {
         const st = evStatus(c);
@@ -1841,8 +1879,8 @@ function renderMapEv() {
             ${addr ? `<div class="popup-addr">${addr}</div>` : ""}
             ${badge ? `<div>${badge}</div>` : ""}
             ${evUserNote(c)}
-            ${c.price != null ? `<div class="popup-price">€${c.price.toFixed(2)}/kWh</div>` : ""}
             ${info ? `<div>${info}</div>` : ""}
+            ${evTariffs(c, now)}
             <div class="popup-nav">${evNav(c)}</div>`;
         L.marker([c.lat, c.lon], { icon }).bindPopup(popup, { minWidth: 200 }).addTo(markersLayer);
         bounds.push([c.lat, c.lon]);
