@@ -467,6 +467,45 @@
   "no": "pris (€/kWh): {n} stasjoner",
   "pl": "cena (€/kWh): {n} stacji"
  },
+ "ev_tariff_unknown": {
+  "lt": "Kaina nepatvirtinta",
+  "en": "Price unverified",
+  "lv": "Cena nav apstiprināta",
+  "et": "Hind kinnitamata",
+  "uk": "Ціну не підтверджено",
+  "ru": "Цена не подтверждена",
+  "de": "Preis unbestätigt",
+  "sv": "Pris ej bekräftat",
+  "fi": "Hintaa ei ole vahvistettu",
+  "no": "Pris ikke bekreftet",
+  "pl": "Cena niepotwierdzona"
+ },
+ "ev_connector_unknown": {
+  "lt": "Nežinoma jungtis",
+  "en": "Unknown connector",
+  "lv": "Nezināms savienotājs",
+  "et": "Tundmatu pistik",
+  "uk": "Невідомий розʼєм",
+  "ru": "Неизвестный разъём",
+  "de": "Unbekannter Anschluss",
+  "sv": "Okänd kontakt",
+  "fi": "Tuntematon liitin",
+  "no": "Ukjent kontakt",
+  "pl": "Nieznane złącze"
+ },
+ "ev_comparable_count": {
+  "lt": "Stotelės su palyginamomis jungčių kainomis: {n}",
+  "en": "Stations with comparable connector prices: {n}",
+  "lv": "Stacijas ar salīdzināmām savienotāju cenām: {n}",
+  "et": "Võrreldavate pistikuhindadega jaamu: {n}",
+  "uk": "Станцій із порівнюваними цінами розʼємів: {n}",
+  "ru": "Станций с сопоставимыми ценами разъёмов: {n}",
+  "de": "Stationen mit vergleichbaren Anschlusspreisen: {n}",
+  "sv": "Stationer med jämförbara kontaktpriser: {n}",
+  "fi": "Asemia, joiden liitinhinnat ovat vertailukelpoisia: {n}",
+  "no": "Stasjoner med sammenlignbare kontaktpriser: {n}",
+  "pl": "Stacje z porównywalnymi cenami złączy: {n}"
+ },
  "ev_status_free": {
   "lt": "Laisva {a}/{t}",
   "en": "Free {a}/{t}",
