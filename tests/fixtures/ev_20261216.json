@@ -1,0 +1,201 @@
+{
+  "sources": [
+    "https://ev.vialietuva.lt/ocpi/2.3.0/locations",
+    "https://ev.vialietuva.lt/ocpi/2.3.0/tariffs",
+    "https://ev.vialietuva.lt/publicdata/EnergyInfrastructureTablePublication",
+    "https://ignitison.lt/zemelapis"
+  ],
+  "captured": "2026-12-16",
+  "attribution": "Via Lietuva (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/) and Ignitis ON. Relevant fields only.",
+  "locations": [
+    {
+      "country_code": "LT",
+      "party_id": "IBG",
+      "id": 3808,
+      "publish": true,
+      "name": "K. Ulvydo g. 4 | Vilniaus apšvietimas | Inbalance grid",
+      "address": "K. Ulvydo g. 4",
+      "coordinates": {
+        "latitude": "54.7178030",
+        "longitude": "25.2766000"
+      },
+      "operator": {
+        "name": "In Balance grid, UAB"
+      },
+      "evses": [
+        {
+          "uid": 62266,
+          "evse_id": "IBG-E-0174-A",
+          "status": "AVAILABLE",
+          "physical_reference": "8427",
+          "connectors": [
+            {
+              "id": 699783,
+              "standard": "IEC_62196_T2",
+              "max_electric_power": 4000,
+              "tariff_ids": [
+                "3c382124-6bed-11f0-be3b-06130e411a19"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "country_code": "LT",
+      "party_id": "IGN",
+      "id": 321,
+      "publish": true,
+      "name": "Green hall",
+      "address": "Studentų g. 47, Vilnius, Lithuania",
+      "coordinates": {
+        "latitude": "54.6956750",
+        "longitude": "25.2577070"
+      },
+      "operator": {
+        "name": "Ignitis, UAB"
+      },
+      "evses": [
+        {
+          "uid": 68863,
+          "evse_id": "IGN-E-54PX-A",
+          "status": "AVAILABLE",
+          "physical_reference": "1002-01",
+          "connectors": [
+            {
+              "id": 706804,
+              "standard": "CHADEMO",
+              "max_electric_power": 45000,
+              "tariff_ids": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "uid": 68864,
+          "evse_id": "IGN-E-54PX-B",
+          "status": "AVAILABLE",
+          "physical_reference": "1002-02",
+          "connectors": [
+            {
+              "id": 706805,
+              "standard": "IEC_62196_T2_COMBO",
+              "max_electric_power": 45000,
+              "tariff_ids": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "uid": 68865,
+          "evse_id": "IGN-E-54PX-C",
+          "status": "CHARGING",
+          "physical_reference": "1002-03",
+          "connectors": [
+            {
+              "id": 706806,
+              "standard": "IEC_62196_T2",
+              "max_electric_power": 43000,
+              "tariff_ids": [
+                "4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tariffs": [
+    {
+      "id": "4",
+      "country_code": "LT",
+      "party_id": "IKR",
+      "currency": "EUR",
+      "tax_included": null,
+      "elements": [
+        {
+          "price_components": [
+            {
+              "price": "0.0000",
+              "type": "FLAT",
+              "step_size": 1,
+              "vat": "21.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "country_code": "LT",
+      "party_id": "441",
+      "currency": "EUR",
+      "tax_included": null,
+      "elements": [
+        {
+          "price_components": [
+            {
+              "price": "0.2700",
+              "type": "ENERGY",
+              "step_size": 1,
+              "vat": "21.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3c382124-6bed-11f0-be3b-06130e411a19",
+      "country_code": "LT",
+      "party_id": "441",
+      "currency": "EUR",
+      "tax_included": null,
+      "elements": [
+        {
+          "price_components": [
+            {
+              "price": "0.2400",
+              "type": "ENERGY",
+              "step_size": 1,
+              "vat": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "ignitis": {
+    "label": "Green hall",
+    "address": "Studentų g. 47, Vilnius, Lietuva",
+    "is_partner": false,
+    "status": "in_operation",
+    "latlng": [
+      "54.6956747",
+      "25.2577072"
+    ],
+    "connectors": [
+      {
+        "label": "1002-01",
+        "type": "chademo",
+        "price": 0.35,
+        "power": 45
+      },
+      {
+        "label": "1002-02",
+        "type": "ccs2",
+        "price": 0.35,
+        "power": 45
+      },
+      {
+        "label": "1002-03",
+        "type": "type2",
+        "price": 0.29,
+        "power": 43
+      }
+    ],
+    "is_sale": false,
+    "visible": true
+  }
+}

@@ -17,6 +17,7 @@ atskirų operatorių kainos jį papildo. Prie kainų nurodoma jų data ir šalti
 - ⛽ **Trys kuro tipai** — 95 benzinas, dyzelinas, dujos (SND)
 - 📍 **Artimiausios prie jūsų** — pagal GPS vietą surūšiuoja degalines pagal atstumą
 - 🗺️ **Žemėlapis su kainomis** — kiekviena degalinė pažymėta kainos ženkleliu (pigiausios žalios, brangiausios raudonos)
+- ⚡ **Elektromobilių įkrovimas** — jungčių kainos pagal [„Via Lietuva“](https://ev.vialietuva.lt/atviri-duomenys-1) ir [„Ignitis ON“](https://ignitison.lt/zemelapis) duomenis. Palyginamos tik stotelės, kurių visų nurodytų jungčių energijos kainos patvirtintos. Už stovėjimą ar užimtą prieigą gali tekti mokėti papildomai.
 - 🚗 **Navigacija** — vienu paspaudimu atidaro **Google Maps** arba **Waze** maršrutą iki degalinės
 - 🏙️ **Filtras pagal savivaldybę** ir paieška pagal tinklą / adresą
 - 💰 **Rūšiavimas** pagal kainą arba atstumą

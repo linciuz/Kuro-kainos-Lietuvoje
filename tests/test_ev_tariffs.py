@@ -11,7 +11,7 @@ from scripts import fetch_ev_chargers as ev
 
 def tariff(tid, price, **fields):
     return {
-        "id": tid, "currency": "EUR", "tax_included": "YES",
+        "id": tid, "country_code": "LT", "party_id": "ELD", "currency": "EUR", "tax_included": "YES",
         "elements": [{"price_components": [{"type": "ENERGY", "price": price, "vat": 21}]}],
         **fields,
     }
@@ -19,7 +19,8 @@ def tariff(tid, price, **fields):
 
 def location(evses, **fields):
     return {
-        "id": "15842", "coordinates": {"latitude": "54.74", "longitude": "25.20"},
+        "id": "15842", "country_code": "LT", "party_id": "ELD",
+        "coordinates": {"latitude": "54.74", "longitude": "25.20"},
         "operator": {"name": "Eldrive"}, "evses": evses, **fields,
     }
 
