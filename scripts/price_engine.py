@@ -1,58 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Multi-source price engine — always serve the FRESHEST price LEA has anywhere.
+"""Use LEA's live station map, falling back to its official morning workbook.
 
-WHY THIS EXISTS
----------------
-LEA publishes the same prices through several channels that do NOT update in
-lockstep (owner's observation, 2026-07-29, confirmed by measurement):
-
-  * PORTAL  degalukainos.ena.lt  — operators self-service. Measured 111 distinct
-    submitted_at values in one day, including stations updating at 12:39 in the
-    AFTERNOON. This is a genuine intraday feed, not a daily dump.
-  * SPREADSHEET  LEA restored an annual SharePoint raw-data archive from
-    2026-09-09 at /dk-pr-pr-duomenys/. The old landing page still has no link,
-    so current from_sharepoint() discovery reports it retired. The new workbook
-    returned direct-download HTTP 403 and fallback HTTP 400 on 2026-10-06;
-    contents/schema are unverified and this archive is NOT integrated.
-  * POWER BI  the /dk-irankis/ monitoring tool — registry access only here.
-
-CURRENT PORTAL REALITY (verified 2026-10-06). The official JS now reads
-/read/prices/latest. Its 2,081 station/fuel keys and prices matched /read/prices
-exactly in this audit, so this is a second representation of the SAME origin,
-not independent redundancy. The newer representation adds logos/fuel lists but
-omits stable numeric station IDs, active flags and source types, and changes
-timestamp formatting. Runtime keeps /read/prices until a deliberate migration.
-Saurida's own page adds a limited independent per-station overlay; most stations
-still depend on LEA. The never-regress guard and freshness gates remain essential.
-
-Nominal publication is 10:00 LT, "sometimes a little later". So whichever
-channel happens to lead at a given minute should win. This engine polls every
-source it can, then merges PER STATION AND PER FUEL, taking the value with the
-newest timestamp. This architecture can use another verified source where one
-exists; most current prices still depend on the portal alone.
-
-TIMESTAMP MODEL (the part that makes the merge honest)
-------------------------------------------------------
-  * portal rows carry an exact per-station submitted_at -> used as-is.
-  * a spreadsheet dated D is LEA's official snapshot published ~10:00 LT that
-    day -> treated as D 10:00 Europe/Vilnius.
-So a station that self-reported at 12:39 correctly beats that morning's
-snapshot, while tomorrow's snapshot correctly beats today's self-reports.
-Every published price records WHERE it came from and WHEN, so the app can show
-"updated 12:39" instead of a blanket "prices may change during the day".
-
-DELIBERATELY NOT A LIVE PRICE SOURCE: Power BI. The registry query SUMs Kaina
-across history. Even with an October 6 date filter, only 1,973/2,030 matching
-portal quotes were equal to three decimals; 57 differed, including duplicate
-sums. Some exact-date values are retail prices, so a universal pre-tax claim is
-unsupported. Registry and the separate historical table remain their existing
-roles; no price ingestion or new backfill was authorized by this audit.
-See tools/audit/lea_official_20261006/README.md for source identities and limits.
-
-OUTPUT: same station shape the rest of the pipeline expects, plus per-station
-`price_updated` (ISO) / `price_src`, and a `sources` block for the gates.
+The map supplies per-fuel Vilnius timestamps. The annual workbook has one
+10:00 snapshot per business day and no intraday updates. Never fill gaps in
+one day's map with a different day's prices. Power BI adds registry entries
+only. A newer verified Saurida price can still supersede the LEA quote.
 """
 
 import datetime as dt
@@ -61,28 +14,19 @@ import os
 import re
 import sys
 
+import fetch_lea_portal as portal
+from verify_sources import required_date
+
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8")
     except Exception:
         pass
 
-try:
-    from zoneinfo import ZoneInfo
-    VILNIUS = ZoneInfo("Europe/Vilnius")
-except Exception:                                   # pragma: no cover
-    VILNIUS = dt.timezone.utc
-
+VILNIUS = portal.VILNIUS
 FUELS = ("petrol95", "diesel", "lpg")
-PORTAL_FUELS = {"benzinas_95": "petrol95", "dyzelinas": "diesel", "snd": "lpg"}
-# Known SharePoint share links, newest first. LEA removed these from ena.lt on
-# 2026-07-28, so discovery from the page no longer works; we keep the last known
-# ones and still re-scan the page in case they come back.
-LINKS_PATH = os.path.join("data", "sources", "lea_sharepoint_links.json")
-PUBLISH_HOUR_LT = 10          # LEA's nominal publication time
-# A channel this far behind the freshest one is treated as broken, not merged.
-# 4 days clears a normal Fri->Mon weekend gap plus a public holiday.
-STALE_SOURCE_DAYS = 4
+PORTAL_FUELS = portal.FUELS
+PUBLISH_HOUR_LT = 10
 
 
 def _now_utc():
@@ -116,23 +60,19 @@ def snapshot_ts(date_str):
 def _result(name, ok, stations=None, date=None, error=None):
     return {"source": name, "ok": ok, "stations": stations or [],
             "date": date, "error": error, "retired": False,
-            "fetched_utc": _now_utc().replace(microsecond=0).isoformat() + "Z"}
+            "fetched_utc": _now_utc().replace(microsecond=0).isoformat().replace("+00:00", "Z")}
 
 
 # ------------------------------------------------------------------ sources --
 
 def from_portal():
-    """Per-station, per-fuel prices with exact submitted_at timestamps."""
-    import fetch_lea_portal as portal
+    """Fetch prices without writing files, including unpriced stations for the map."""
     import fetch_prices as fp
-    base, token = portal.discover_credentials()
-    raw = json.loads(portal.get(f"{base}/read/prices?per_page=3000",
-                                {"Authorization": f"Bearer {token}",
-                                 "Accept": "application/json"}))
-    rows = raw.get("data") or []
-    if len(rows) < 500:
-        raise RuntimeError(f"portal returned only {len(rows)} rows")
-    st, dates = {}, set()
+    rows = portal.fetch_rows()
+    date = portal.publication_date(rows)
+    if not date:
+        raise RuntimeError("no full dated LEA publication")
+    st = {}
     for r in rows:
         if not r.get("is_active", True):
             continue
@@ -149,91 +89,27 @@ def from_portal():
         fuel = PORTAL_FUELS.get(r.get("fuel_type"))
         if fuel and fuel not in s["fuels"]:
             s["fuels"].append(fuel)
-        price = fp.to_float(r.get("price"))
+        price = round(float(r["price"]), 3) if r.get("price") is not None else None
         if fuel and price and 0.3 < price < 3.5:
             s[fuel] = price
             ts = _parse_ts(r.get("submitted_at"))
             if ts:
                 s["_ts"][fuel] = ts
-                dates.add(ts.astimezone(VILNIUS).date().isoformat())
-    priced = [s for s in st.values() if any(s[f] is not None for f in FUELS)]
-    if len(priced) < 400:
-        raise RuntimeError(f"portal has only {len(priced)} priced stations")
-    for s in st.values():
-        if s["fuels"] and not any(s[f] is not None for f in FUELS):
-            s["no_price"] = True
-    return _result("portal", True, list(st.values()), max(dates) if dates else None)
-
-
-def _known_links():
-    try:
-        return json.load(open(LINKS_PATH, encoding="utf-8")).get("links") or []
-    except (FileNotFoundError, json.JSONDecodeError):
-        return []
-
-
-def _remember_link(url):
-    links = [l for l in _known_links() if l != url]
-    links.insert(0, url)
-    os.makedirs(os.path.dirname(LINKS_PATH), exist_ok=True)
-    json.dump({"note": "LEA SharePoint daily-price share links, newest first. "
-                       "The page stopped listing them on 2026-07-28; kept so the "
-                       "engine can still race the spreadsheet against the portal.",
-               "links": links[:8]},
-              open(LINKS_PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    result = _result("portal", True, list(st.values()), date)
+    result["rows"] = rows
+    return result
 
 
 def from_sharepoint():
-    """The official daily Excel — RETIRED BY LEA, kept only as a revival watch.
-
-    LEA stripped the links on 2026-07-28 and has not restored them: verified
-    2026-08-10, ena.lt contains ZERO occurrences of "sharepoint" and no price
-    file of any kind. The single link we still hold points at a FIXED file, so
-    it is frozen on 2026-07-28 forever.
-
-    Downloading that frozen workbook every 15-minute run cost a request and an
-    Excel parse to produce a result the stale-channel guard then threw away, and
-    it reported the channel as "failing" — a fault that can never be cleared,
-    which is exactly the kind of permanent warning that teaches you to ignore
-    warnings.
-
-    So: still scan ena.lt every run (cheap, and it means a relink revives this
-    channel automatically with no code change), but if the page offers nothing,
-    report RETIRED rather than pretending to fetch. Retired is a state, not a
-    fault — see check_price_engine, which no longer counts it as a dead channel.
-    """
-    import fetch_prices as fp
-    import requests
-    urls = []
-    try:
-        html = requests.get(fp.PAGE_URL + f"?_={int(_now_utc().timestamp())}",
-                            headers={"User-Agent": fp.BROWSER_UA}, timeout=40).text
-        urls += [c["href"] for c in fp.find_price_candidates(html)]
-    except Exception as e:
-        print(f"[engine] ena.lt page scan failed: {type(e).__name__}: {e}")
-    if not urls:
-        # Deliberately NOT falling back to _known_links(): that link is the
-        # frozen one, and fetching it only manufactures a stale result.
-        r = _result("sharepoint", False,
-                    error="retired by LEA on 2026-07-28 — no price file listed on "
-                          "ena.lt; watching for a relink every run")
-        r["retired"] = True
-        return r
-    last = None
-    for u in urls[:4]:
-        try:
-            stations, fd = fp.parse_workbook(fp.download_shared_xlsx(u))
-        except Exception as e:
-            last = f"{type(e).__name__}: {e}"
-            continue
-        if stations and fd:
-            _remember_link(u)
-            return _result("sharepoint", True, stations, fd)
-        last = "parsed but empty/undated"
-    raise RuntimeError(f"no usable spreadsheet ({last})")
+    import lea_archive
+    stations, date = lea_archive.latest()
+    return _result("sharepoint", True, stations, date)
 
 
-SOURCES = {"portal": from_portal, "sharepoint": from_sharepoint}
+def needs_archive(date):
+    """Retry through the annual workbook only if the map is missing or behind."""
+    due = required_date(_now_utc().astimezone(VILNIUS), PUBLISH_HOUR_LT)
+    return not date or date < due.isoformat()
 
 
 # ------------------------------------------------------------------- merge ---
@@ -418,50 +294,32 @@ def saurida_overlay(stations):
     return applied
 
 
-def resolve():
-    """Poll every source, merge, and report. Returns (stations, updated, meta)."""
+def poll_lea():
+    """Do not download the entire annual workbook while the map is current."""
     results = []
-    for name, fn in SOURCES.items():
+    for name, fn in (("portal", from_portal), ("sharepoint", from_sharepoint)):
         try:
             r = fn()
-            if r["ok"]:
-                print(f"[engine] {name}: OK, date {r['date']}, {len(r['stations'])} stations")
-            else:
-                state = "RETIRED" if r.get("retired") else "unavailable"
-                print(f"[engine] {name}: {state} — {r.get('error')}")
+            print(f"[engine] {name}: OK, date {r['date']}, {len(r['stations'])} stations")
         except Exception as e:
             r = _result(name, False, error=f"{type(e).__name__}: {e}")
             print(f"[engine] {name}: FAILED — {r['error']}")
         results.append(r)
+        if name == "portal" and not needs_archive(r["date"]):
+            break
 
+    return results
+
+
+def resolve(results=None):
+    """Use one complete LEA publication. Prefer the live map on equal dates."""
+    if results is None:
+        results = poll_lea()
     ok = [r for r in results if r["ok"]]
     if not ok:
         raise RuntimeError("every price source failed")
-
-    # STALE-CHANNEL GUARD. The SharePoint link LEA left us points at a FIXED
-    # file, so once they stopped publishing new links that channel froze (stuck
-    # on 2026-07-28 while the portal moved on). A frozen channel still "works",
-    # so without this it would keep winning the merge for any station the live
-    # channel happens to lack — quietly serving days-old prices as current.
-    # Anything more than STALE_SOURCE_DAYS behind the leader is dropped.
-    newest = max(r["date"] for r in ok if r["date"])
-    fresh = []
-    for r in ok:
-        if not r["date"]:
-            continue
-        behind = (dt.date.fromisoformat(newest) - dt.date.fromisoformat(r["date"])).days
-        if behind > STALE_SOURCE_DAYS:
-            r["ok"] = False
-            r["error"] = (f"frozen: {r['date']} is {behind} days behind {newest} — "
-                          f"dropped from the merge so it cannot serve stale prices")
-            print(f"[engine] {r['source']}: DROPPED — {r['error']}")
-        else:
-            fresh.append(r)
-    results = [r for r in results]        # keep all for reporting
-    ok = fresh
-    if not ok:
-        raise RuntimeError("every price source is stale")
-    stations = merge(results)
+    best = max(ok, key=lambda r: r["date"])
+    stations = merge([best])
     # Applied AFTER the LEA merge and only where it is strictly newer, so LEA
     # stays the default and the operator's own page only wins when it is ahead.
     saurida_served = saurida_overlay(stations)
@@ -469,13 +327,15 @@ def resolve():
     if len(priced) < 400:
         raise RuntimeError(f"merged result has only {len(priced)} priced stations")
 
-    updated = max(r["date"] for r in ok if r["date"])
+    updated = best["date"]
     by_src = {}
     for s in stations:
-        by_src[s.get("price_src")] = by_src.get(s.get("price_src"), 0) + 1
+        src = s.get("price_src") or "unpriced"
+        by_src[src] = by_src.get(src, 0) + 1
     meta = {
-        "resolved_utc": _now_utc().replace(microsecond=0).isoformat() + "Z",
+        "resolved_utc": _now_utc().replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "winner_counts": by_src,
+        "selected": best["source"],
         "saurida_served": saurida_served,
         "sources": [{k: r.get(k) for k in ("source", "ok", "date", "error",
                                                    "retired", "fetched_utc")}

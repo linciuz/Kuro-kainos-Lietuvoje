@@ -1,38 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Ground-truth freshness guard.
-
-The recurring failure was NOT the fetcher (it correctly picks the newest file on
-the page) — it was believing "we're current" without checking LEA. This script
-compares what WE serve (data/stations.json `updated`) against the newest
-"Naujausios degalų kainos (YYYY-MM-DD)" PRICE file actually listed on ena.lt
-RIGHT NOW, and:
-
-  * if LEA has a newer file than ours  -> we MISSED it. Re-run fetch_prices to
-    self-heal; if still behind, emit a GitHub ::error:: (fails the run -> the
-    owner gets an email) so a stale state can NEVER masquerade as success.
-  * if LEA's newest == ours            -> we're current. OK.
-  * if LEA simply hasn't published newer (their file == ours) -> OK, not a miss.
-
-So it only ever complains when we are genuinely behind the live LEA site — the
-exact thing that kept being wrongly reported as "everything's fine, it's LEA".
-
-Run standalone anytime (`python scripts/verify_freshness.py`) to get the honest
-answer, or as a workflow step after fetch_prices.
-"""
+"""Independently re-read LEA, retry a missed publication and report persistent gaps."""
 
 import datetime as dt
 import json
 import os
-import re
 import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fetch_prices as fp   # PAGE_URL, BROWSER_UA, deaccent, main()
-
-import requests
+import fetch_prices as fp
+import fetch_lea_portal as portal
+import price_engine
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -44,73 +23,24 @@ STATIONS = os.path.join("data", "stations.json")
 
 
 def portal_newest_price_date():
-    """Newest submit date visible in LEA's portal API — the ground truth since
-    2026-07-28, when LEA removed the SharePoint links from ena.lt and migrated
-    everything to degalukainos.ena.lt. Independent of what WE published: it asks
-    the source directly. None if unreachable."""
     try:
-        import fetch_lea_portal as portal
-        base, token = portal.discover_credentials()
-        raw = json.loads(portal.get(
-            f"{base}/read/prices?per_page=3000",
-            {"Authorization": f"Bearer {token}", "Accept": "application/json"}))
+        return portal.publication_date(portal.fetch_rows())
     except Exception as e:
-        print(f"[freshness] could not reach the portal API: {type(e).__name__}: {e}")
+        print(f"[freshness] public map unavailable: {type(e).__name__}: {e}")
         return None
-    # submitted_at is "record last touched", NOT "price submitted": measured
-    # 2026-08-02 (Sunday) every one of the 2086 rows carried that day's stamp
-    # while only 70 STATIONS actually had a price. Counting bare stamps made the
-    # gate believe LEA had published on a Saturday and a Sunday, and it emailed
-    # the owner a STALE PUBLISH alarm each time. LEA does not publish weekends.
-    # So only count a date that looks like a real publication: enough priced
-    # stations to be the day's dataset, not a weekend trickle.
-    by_date = {}
-    for r in raw.get("data") or []:
-        if r.get("price") is None:
-            continue
-        m = re.search(r"20\d\d-\d\d-\d\d", str(r.get("submitted_at") or ""))
-        if not m:
-            continue
-        key = (r.get("company_name") or "", r.get("address") or "")
-        by_date.setdefault(m.group(0), set()).add(key)
-    real = [d for d, sts in by_date.items() if len(sts) >= MIN_PUBLICATION_STATIONS]
-    if not real:
-        thin = {d: len(v) for d, v in sorted(by_date.items())}
-        print(f"[freshness] portal has no full publication yet (priced stations by date: {thin})")
-        return None
-    return max(real)
-
-
-def sharepoint_newest_price_date():
-    """Newest 'Naujausios degalų kainos (DATE)' label still on ena.lt, if any.
-    LEA stripped these on 2026-07-28; kept because they may return, and because
-    a second independent opinion is worth having. None if absent/unreachable."""
-    bust = f"?_={int(time.time())}"
-    try:
-        html = requests.get(fp.PAGE_URL + bust, headers={
-            "User-Agent": fp.BROWSER_UA, "Cache-Control": "no-cache", "Pragma": "no-cache",
-            "Accept-Language": "lt",
-        }, timeout=40).text
-    except Exception as e:
-        print(f"[freshness] could not reach LEA page: {type(e).__name__}: {e}")
-        return None
-    # Shared two-markup parser (anchor labels AND block text): LEA moved the
-    # label OUT of the anchor on 2026-07-17 and this gate went date-blind.
-    dates = fp.lea_price_dates(html)
-    return max(dates) if dates else None
 
 
 def lea_newest_price_date():
-    """Newest price date LEA offers ANYWHERE — portal first (the live feed),
-    SharePoint second. Taking the max means a working source can't be masked by
-    a retired one: the 07-28 migration made the old page return nothing, which
-    would otherwise read as 'unverifiable' forever."""
-    p = portal_newest_price_date()
-    s = sharepoint_newest_price_date()
-    both = [d for d in (p, s) if d]
-    if p and s and p != s:
-        print(f"[freshness] portal says {p}, ena.lt page says {s} — using the newer.")
-    return max(both) if both else None
+    date = portal_newest_price_date()
+    if not price_engine.needs_archive(date):
+        return date
+    try:
+        import lea_archive
+        _, archive_date = lea_archive.latest()
+        return max(date or "", archive_date)
+    except Exception as e:
+        print(f"[freshness] LEA workbook unavailable: {type(e).__name__}: {e}")
+        return date
 
 
 def our_date():
@@ -129,10 +59,6 @@ def our_date():
 # independent hard backstop.
 GAP_MARKER = os.path.join("data", "_lea_gap.json")
 GRACE_MINUTES = 45
-# A real daily publication covers most of the ~800 stations. Anything smaller is
-# a trickle of self-reports (weekends, early morning) and must not be mistaken
-# for "LEA published a newer day".
-MIN_PUBLICATION_STATIONS = 300
 
 
 def _read_gap():

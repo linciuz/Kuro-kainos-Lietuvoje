@@ -25,6 +25,19 @@ class NestePromoTests(unittest.TestCase):
     def test_real_official_empty_index_is_confirmed_without_price(self):
         self.assertEqual(promo.announcement(self.html), {"status": "no_announcement"})
 
+    def test_empty_offers_heading_above_app_download(self):
+        # 2026-12-16: the offers heading remained after the last card disappeared.
+        heading = ('<h3 class="TeaserGroup_heading__5SIZ1 heading-3" '
+                   'id="siuo-metu-vykstancios-akcijos">Šiuo metu vykstančios akcijos</h3>')
+        app = '<div id="atsisiuskite-neste-programele"'
+        page = self.html.replace(app, heading + app, 1)
+        self.assertIn(heading, page)
+        self.assertEqual(promo.announcement(page), {"status": "no_announcement"})
+        for changed in (heading.replace("akcijos</h3>", "nuolaidos</h3>"),
+                        heading + '<img src="https://images.ctfassets.net/new-offer.png">'):
+            with self.subTest(changed=changed), self.assertRaises(RuntimeError):
+                promo.announcement(page.replace(heading, changed))
+
     def test_real_rimi_voucher_index_is_not_a_wednesday_fuel_discount(self):
         self.assertEqual(promo.announcement(self.rimi_html), {"status": "no_announcement"})
 

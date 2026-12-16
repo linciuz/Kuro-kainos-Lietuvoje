@@ -37,7 +37,7 @@ STATIONS = os.path.join("data", "stations.json")
 HISTORY = os.path.join("data", "price_history.json")
 FUELS = ("petrol95", "diesel", "lpg")
 FUEL_LT = {"petrol95": "Benzinas 95", "diesel": "Dyzelinas", "lpg": "Dujos (LPG)"}
-LEA = "https://degalukainos.ena.lt/"
+LEA = "https://www.ena.lt/degalu-kainos-degalinese/"
 DATA_SOURCE = "LEA ir pažymėtos naujesnės operatorių kainos, kai pateiktos"
 ATTRIB = ("Duomenys: Lietuvos energetikos agentura (LEA) ir pažymėti kainų operatoriai. "
           "Rinkinys: Fuelis (https://fuelis.lt).")
@@ -392,7 +392,7 @@ nėra nauja pirminių LEA ar operatorių kainų duomenų licencija.</p>
 <ul>
 <li>Išsaugok kainos šaltinį ir datą, kai duomenis rodai programoje, tyrime ar straipsnyje.</li>
 <li>Nurodyk pirminį šaltinį: <strong>Lietuvos energetikos agentūra (LEA)</strong>,
-<a href="{LEA}">degalukainos.ena.lt</a>, arba įraše pažymėtą operatorių.</li>
+<a href="{LEA}">LEA degalų kainas</a>, arba įraše pažymėtą operatorių.</li>
 <li>Būtume dėkingi už nuorodą į <a href="{SITE}/">fuelis.lt</a>.</li>
 </ul>
 <div class="note warn"><strong>Be garantijų.</strong> Duomenys teikiami tokie, kokie yra. Kainos degalinėje

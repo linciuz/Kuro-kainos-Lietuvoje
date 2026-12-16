@@ -19,8 +19,7 @@ class ComparisonTests(unittest.TestCase):
     def setUpClass(cls):
         fixtures = ROOT / "tests/fixtures"
         raw = gzip.decompress((fixtures / "lea-prices-20261006.json.gz").read_bytes()).decode()
-        with patch("fetch_lea_portal.discover_credentials", return_value=("", "")), \
-             patch("fetch_lea_portal.get", return_value=raw):
+        with patch("fetch_lea_portal.fetch_rows", return_value=json.loads(raw)["data"]):
             cls.stations = price_engine.merge([price_engine.from_portal()])
         cls.saurida = json.loads((fixtures / "saurida-20261006.json").read_text(encoding="utf-8"))
         cls.circlek = json.loads((fixtures / "circlek-20261006.json").read_text(encoding="utf-8"))
