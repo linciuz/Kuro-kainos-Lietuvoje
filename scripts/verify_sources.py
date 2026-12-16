@@ -427,11 +427,38 @@ def check_ev(now):
         return fail(src, f"unreadable ev_chargers.json: {type(e).__name__}: {e}")
     if len(chargers) < 1000:
         fail(src, f"only {len(chargers)} chargers (<1000) — OCPI fetch partially collapsed.")
-    ocpi = d.get("ocpi_count") or 0
+    # Measure price coverage within the official directory. Standalone map
+    # entries must never fill a hole in the OCPI import.
+    official = [c for c in chargers if c.get("source") == "vialietuva-ocpi"]
+    ocpi = len(official)
+
+    def price_ok(value):
+        return type(value) in (float, int) and math.isfinite(value) and value >= 0
+
+    def has_price(site):
+        if not price_ok(site.get("price")):
+            return False
+        extra = [c for c in site.get("connectors") or [] if c.get("price_source")]
+        if not extra:
+            return True
+        for c in extra:
+            try:
+                if price_ok(c.get("price_kwh")) and parse_utc(c["valid_until"]) > now:
+                    return True
+            except (KeyError, ValueError, TypeError, AttributeError):
+                continue
+        return False
+
+    priced = sum(has_price(c) for c in official)
+    if ocpi != d.get("ocpi_count"):
+        fail(src, f"ocpi_count={d.get('ocpi_count')} but found {ocpi} official sites.")
     if ocpi < 500:
         fail(src, f"ocpi_count={ocpi} (<500) — live OCPI AND its fallback gone.")
-    elif (d.get("with_price") or 0) < 0.5 * ocpi:
-        fail(src, f"with_price={d.get('with_price')} < half of ocpi_count={ocpi} — tariff parse broke.")
+    elif priced < 0.5 * ocpi:
+        fail(src, f"only {priced} of {ocpi} official EV sites have energy prices (<50%).")
+    elif not any(price_ok(row.get("price_kwh")) and not row.get("price_source")
+                 for c in official for row in c.get("connectors") or []):
+        fail(src, "no comparable native OCPI connector tariffs — check operator IDs and price parsing.")
     age_h = (now - gen).total_seconds() / 3600
     if age_h > 96:   # 2 runs/business day; 96h clears weekend + holiday Monday
         fail(src, f"ev_chargers.json generated {age_h:.0f}h ago (>96h) - directory refresh failing.")
@@ -446,11 +473,9 @@ def check_ev(now):
         except ValueError:
             continue
         if days > 21:
-            fail(src, f"source '{name}' last fetched LIVE {days:.0f} days ago (>21) - "
-                      f"the app serves only carried-forward {name} data.")
+            fail(src, f"source '{name}' last fetched LIVE {days:.0f} days ago (>21).")
         elif days > 7:
-            warn(src, f"source '{name}' has not answered live in {days:.0f} days - "
-                      f"running on carried-forward data.")
+            warn(src, f"source '{name}' has not answered live in {days:.0f} days.")
 
 
 def check_chain(now):

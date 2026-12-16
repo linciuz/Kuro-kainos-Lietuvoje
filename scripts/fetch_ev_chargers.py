@@ -2,13 +2,15 @@
 """
 EV charging stations in Lithuania.
 
-Two sources, merged:
+Sources, merged:
   * Lithuania's official AFIR National Access Point (Via Lietuva), OCPI 2.3.0
     https://ev.vialietuva.lt/ocpi/2.3.0/locations + /tariffs  — open (CC BY 4.0),
     no key. Gives official locations, connector power, and the €/kWh PRICE (via
     tariff_ids). Each charger keeps its `ocpi_id` so live occupancy can be looked
     up at runtime (the OCPI endpoint blocks browser CORS, so the app reads live
     status through the Cloudflare Worker proxy — see worker/).
+  * For unresolved OCPI references only, Via Lietuva's DATEX II publication
+    (uniform station rate) and the Ignitis ON map (exact physical connector).
   * OpenStreetMap (Overpass) — broader location coverage for chargers not yet on
     the NAP (location + power only, no price/status).
 
@@ -26,6 +28,7 @@ import re
 import ssl
 import sys
 import urllib.request
+import xml.etree.ElementTree as ET
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -45,6 +48,7 @@ OVERPASS_QUERY = ('[out:json][timeout:90];area["ISO3166-1"="LT"][admin_level=2]-
                   'node["amenity"="charging_station"](area.lt);out;')
 OCPI_LOCATIONS = "https://ev.vialietuva.lt/ocpi/2.3.0/locations"
 OCPI_TARIFFS = "https://ev.vialietuva.lt/ocpi/2.3.0/tariffs"
+DATEX_TABLE = "https://ev.vialietuva.lt/publicdata/EnergyInfrastructureTablePublication"
 IGNITIS_MAP = "https://ignitison.lt/zemelapis"
 UA_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
 _CTX = ssl.create_default_context()   # verify TLS — ev.vialietuva.lt presents a valid cert
@@ -92,7 +96,10 @@ def getj_paged(url, page=1000):
         with urllib.request.urlopen(req, timeout=180, context=_CTX) as r:
             if total is None:
                 total = int(r.headers.get("X-Total-Count") or 0)
-            batch = json.load(r).get("data", [])
+            result = json.load(r)
+            if result.get("status_code", 1000) != 1000 or not isinstance(result.get("data"), list):
+                raise ValueError(f"invalid OCPI location page at offset {offset}")
+            batch = result["data"]
         out.extend(batch)
         if not batch or (total and len(out) >= total):
             return out
@@ -171,48 +178,172 @@ def tariff_rates(tariff, now):
 
 def connector_groups(rows):
     counts = {}
-    for standard, kw, price, expiry in rows:
-        key = (standard, kw, price, expiry)
+    for key in rows:
         counts[key] = counts.get(key, 0) + 1
     return [
         {"standard": standard, "power_kw": kw, "price_kwh": price, "count": counts[key],
+         **({"price_source": source} if source else {}),
          **({"valid_until": expiry} if expiry else {})}
         for key in sorted(counts, key=lambda x: (x[0] or "", x[1] or 0,
-                                                x[2] is None, x[2] or 0, x[3] or ""))
-        for standard, kw, price, expiry in [key]
+                                                x[2] is None, x[2] or 0, x[3] or "", x[4] or ""))
+        for standard, kw, price, expiry, source in [key]
     ]
 
 
-def fetch_ocpi():
-    now = dt.datetime.now(dt.timezone.utc)
-    by_tariff_id = {}
-    for t in getj(OCPI_TARIFFS).get("data", []):
-        if t.get("id") is not None:
-            by_tariff_id.setdefault(str(t["id"]), []).append(t)
+def fetch_datex(now=None):
+    """Keep only recent, unconditional public rates uniform across every socket."""
+    req = urllib.request.Request(DATEX_TABLE, headers={"User-Agent": "KuroKainosLietuvoje/1.0"})
+    with urllib.request.urlopen(req, timeout=120, context=_CTX) as r:
+        body = r.read(48 * 1024 * 1024)
+    if len(body) >= 48 * 1024 * 1024 or b"<!DOCTYPE" in body:
+        raise ValueError("unexpected DATEX table")
+    root = ET.fromstring(body)
+    for node in root.iter():
+        node.tag = node.tag.rsplit("}", 1)[-1]
+    now = now or dt.datetime.now(dt.timezone.utc)
+    published = dt.datetime.fromisoformat(root.findtext("publicationTime"))
+    if not dt.timedelta(minutes=-5) <= now - published <= dt.timedelta(hours=96):
+        raise ValueError("DATEX publication outside the freshness window")
+    table, seen = {}, set()
+    for site in root.iter("energyInfrastructureStation"):
+        if not site.get("id", "").startswith("EGI-ST-"):
+            continue
+        oid = site.get("id").removeprefix("EGI-ST-")
+        if oid in seen:
+            table.pop(oid, None)
+            continue
+        seen.add(oid)
+        rates = site.findall("electricEnergyMix/rates")
+        if len(rates) != 1:
+            continue
+        rate = rates[0]
+        period = rate.find("overallPeriod")
+        policy = rate.find("energyPricingPolicy")
+        # Accept the simple published shape only. An extra policy, time window
+        # or unfamiliar fee field must not silently become an all-day rate.
+        if (sorted(x.tag for x in rate) != ["applicableCurrency", "energyPricingPolicy", "overallPeriod"]
+                or rate.findtext("applicableCurrency") != "EUR"
+                or sorted(x.tag for x in policy) != ["additionalInformation", "pricingPolicy"]
+                or policy.findtext("pricingPolicy") != "pricePerDeliveryUnit"
+                or sorted(x.tag for x in period) != ["overallStartTime", "validPeriod"]
+                or len(period.find("validPeriod")) or (period.findtext("validPeriod") or "").strip()):
+            continue
+        values = policy.findall("additionalInformation/values/value")
+        # A list of rates has no individual connector IDs. Never infer their
+        # order, a VAT percentage, or the energy portion of a combined fee.
+        points = site.findall("refillPoint")
+        if (not values or len(values) != len(site.findall("refillPoint/connector"))
+                or any(not point.get("id") for point in points)
+                or len({point.get("id") for point in points}) != len(points)
+                or len({v.text for v in values}) != 1):
+            continue
+        match = re.fullmatch(r"(\d+(?:[.,]\d+)?) €/kWh", values[0].text or "")
+        if not match:
+            continue
+        try:
+            updated = dt.datetime.fromisoformat(site.findtext("lastUpdated"))
+            start = dt.datetime.fromisoformat(period.findtext("overallStartTime"))
+            coords = (float(site.findtext(".//latitude")), float(site.findtext(".//longitude")))
+            expires = min(published, updated) + dt.timedelta(hours=96)
+            if not start <= now < expires or updated > now + dt.timedelta(minutes=5):
+                continue
+        except (ValueError, TypeError):
+            continue
+        price = numeric(match[1].replace(",", "."))
+        if not price or not in_lt(*coords):
+            continue
+        sockets = {(point.get("id"), c.findtext("connectorType"), numeric(c.findtext("maxPowerAtSocket")))
+                   for point in points for c in point.findall("connector")}
+        table[oid] = (site.findtext("energyProvider/name/values/value"), coords, sockets, price,
+                      expires.astimezone(dt.timezone.utc).isoformat())
+    return table
 
-    def rates_for(loc, connector):
+
+def address_key(row):
+    return re.sub(r"[.\s]+", "", (row.get("address") or "").split(",")[0].casefold())
+
+
+def fetch_ocpi(ignitis_rates=None, datex=None):
+    now = dt.datetime.now(dt.timezone.utc)
+    expiry_limit = (now + dt.timedelta(hours=96)).replace(microsecond=0).isoformat()
+    tariffs = {}
+    response = getj(OCPI_TARIFFS)
+    if response.get("status_code", 1000) != 1000 or not response.get("data"):
+        raise ValueError("OCPI tariff feed unavailable")
+    for t in response["data"]:
+        if t.get("id") is not None and t.get("country_code") and t.get("party_id"):
+            key = (t.get("country_code"), t.get("party_id"), str(t["id"]))
+            tariffs.setdefault(key, []).append(t)
+    if not tariffs:
+        raise ValueError("OCPI tariffs have no operator identifiers")
+
+    locations = getj_paged(OCPI_LOCATIONS)
+    labels = {}
+    owners = {}
+    for loc in locations:
+        owner = (loc.get("country_code"), loc.get("party_id"))
+        owners.setdefault(str(loc.get("id")), set()).add(owner)
+        if owner == ("LT", "IGN"):
+            for e in loc.get("evses") or []:
+                for c in e.get("connectors") or []:
+                    labels.setdefault(e.get("physical_reference"), set()).add(
+                        (loc.get("id"), e.get("uid") or e.get("evse_id"), c.get("id")))
+
+    def fallback(loc, e, standard, kw, lat, lon):
+        country, party = loc.get("country_code"), loc.get("party_id")
+        operator = ((loc.get("operator") or {}).get("name") or "").strip()
+        if (country != "LT" or not party or not operator or not standard or not kw
+                or loc.get("publish") is not True or e.get("status") == "REMOVED"
+                or len(owners[str(loc.get("id"))]) != 1):
+            return None, None, None
+        if party == "IGN":
+            label = e.get("physical_reference")
+            item = (ignitis_rates or {}).get(label)
+            if label and item and len(labels[label]) == 1 and operator.casefold() == "ignitis, uab":
+                address, coords, kind, power, price = item
+                if (address and address == address_key(loc) and (kind, power) == (standard, kw)
+                        and haversine(lat, lon, *coords) < 0.001):
+                    return price, expiry_limit, "ignitis"
+            return None, None, None
+        item = (datex or {}).get(str(loc["id"]))
+        if item:
+            name, coords, sockets, price, expiry = item
+            # DATEX point LT-IBG-P-A9MY corresponds to EVSE IBG-P-A9MY-A/B.
+            point, _, suffix = (e.get("evse_id") or "").rpartition("-")
+            kind = "CCS (Combo 2)" if standard == "CCS" else standard
+            if (point.startswith(party + "-") and re.fullmatch("[A-Z]", suffix)
+                    and name and name.strip() == operator and haversine(lat, lon, *coords) < 0.001
+                    and ("LT-" + point, kind, kw) in sockets):
+                return price, expiry, "datex"
+        return None, None, None
+
+    def rates_for(loc, e, connector, standard, kw, lat, lon):
         ids = connector.get("tariff_ids") or connector.get("tariff_id") or []
         if not isinstance(ids, list):
             ids = [ids]
+        if any(tid is None or not str(tid).strip() for tid in ids):
+            return None, None, None, None
         ids = list(dict.fromkeys(str(tid) for tid in ids))
         rates = []
         owner = (loc.get("country_code"), loc.get("party_id"))
         for tid in ids:
-            candidates = by_tariff_id.get(tid, [])
-            if all(owner):
-                scoped = [t for t in candidates if (t.get("country_code"), t.get("party_id")) == owner]
-                candidates = scoped or [t for t in candidates if not t.get("party_id")]
+            candidates = tariffs.get((*owner, tid), [])
+            # An ambiguous, expired or conditional same-owner tariff is never
+            # replaced. A single unresolved reference can be checked elsewhere.
+            if not candidates and len(ids) == 1:
+                price, expiry, source = fallback(loc, e, standard, kw, lat, lon)
+                return price, price, expiry, source
             unique_rates = {tariff_rates(t, now) for t in candidates}
             rates.append(next(iter(unique_rates)) if len(unique_rates) == 1 else (None, None, None))
         raw = min((r[0] for r in rates if r[0] is not None), default=None)
         if not rates or any(r[1] is None for r in rates) or len({r[1] for r in rates}) != 1:
-            return raw, None, None
-        return raw, rates[0][1], min((r[2] for r in rates if r[2]), default=None)
+            return raw, None, None, None
+        return raw, rates[0][1], min((r[2] for r in rates if r[2]), default=None), None
 
     # Location ids repeat across pages (2943 records -> ~1888 sites); merge by id
     # and union the EVSEs so multi-EVSE sites aren't pinned multiple times.
     by_id = {}
-    for loc in getj_paged(OCPI_LOCATIONS):
+    for loc in locations:
         co = loc.get("coordinates") or {}
         try:
             lat, lon = float(co["latitude"]), float(co["longitude"])
@@ -221,7 +352,7 @@ def fetch_ocpi():
         if not in_lt(lat, lon):
             continue
         oid = str(loc.get("id")) if loc.get("id") is not None else None
-        key = oid or f"{round(lat, 6)},{round(lon, 6)}"
+        key = (loc.get("country_code"), loc.get("party_id"), oid or f"{round(lat, 6)},{round(lon, 6)}")
         rec = by_id.get(key)
         if rec is None:
             rec = {
@@ -231,7 +362,7 @@ def fetch_ocpi():
                 "address": (loc.get("address") or "").strip(),
                 "city": (loc.get("city") or "").strip(),
                 "power_kw": None, "price": None, "sockets": None,
-                "ocpi_id": oid, "source": "vialietuva-ocpi",
+                "ocpi_id": oid if oid and len(owners[oid]) == 1 else None, "source": "vialietuva-ocpi",
                 "_evses": set(), "_connectors": {}, "_unkeyed": [],
             }
             by_id[key] = rec
@@ -240,29 +371,35 @@ def fetch_ocpi():
             rec["_evses"].add(eid or ("unkeyed", len(rec["_evses"])))
             connectors = e.get("connectors") or []
             if not connectors:
-                rec["_unkeyed"].append((None, None, None, None))
+                rec["_unkeyed"].append((None, None, None, None, None))
             for c in connectors:
                 mp = numeric(c.get("max_electric_power"))
                 kw = round(mp / 1000, 1) if mp else None
                 standard = connector_type(c.get("standard"))
-                raw, price, expiry = rates_for(loc, c)
-                if raw is not None:
-                    rec["price"] = raw if rec["price"] is None else min(raw, rec["price"])
-                row = (standard, kw, price if standard else None, expiry if price is not None and standard else None)
-                if eid is not None and c.get("id") is not None:
+                if oid and eid not in (None, "") and c.get("id") not in (None, ""):
+                    raw, price, expiry, source = rates_for(loc, e, c, standard, mp / 1000 if mp else None, lat, lon)
+                    if raw is not None and not source:
+                        rec["price"] = raw if rec["price"] is None else min(raw, rec["price"])
+                    row = (standard, kw, price if standard else None, expiry if standard else None, source)
                     rec["_connectors"].setdefault((eid, str(c["id"])), set()).add(row)
                 else:
                     # An unidentifiable connector cannot claim a tariff.
-                    rec["_unkeyed"].append((standard, kw, None, None))
+                    rec["_unkeyed"].append((standard, kw, None, None, None))
     out = []
     for rec in by_id.values():
         rows = rec.pop("_unkeyed")
         for options in rec.pop("_connectors").values():
             # Repeated pages for the same connector are fine; contradictory
             # readings are not resolved by whichever page came first.
-            rows.append(next(iter(options)) if len(options) == 1 else (None, None, None, None))
+            rows.append(next(iter(options)) if len(options) == 1 else (None, None, None, None, None))
         rec["connectors"] = connector_groups(rows)
-        rec["power_kw"] = max((kw for _, kw, _, _ in rows if kw), default=None)
+        # A conflicting observation drops the connector. Do not let a discarded
+        # fallback rate count toward the station's coverage either.
+        for group in rec["connectors"]:
+            if group.get("price_source"):
+                p = group["price_kwh"]
+                rec["price"] = p if rec["price"] is None else min(p, rec["price"])
+        rec["power_kw"] = max((row[1] for row in rows if row[1]), default=None)
         rec["sockets"] = len(rec.pop("_evses")) or None
         out.append(rec)
     return out
@@ -270,7 +407,7 @@ def fetch_ocpi():
 
 # --- Ignitis ON (largest LT network; per-connector €/kWh on its public map) ----
 
-def fetch_ignitis():
+def fetch_ignitis(rates=None):
     req = urllib.request.Request(IGNITIS_MAP, headers={"User-Agent": UA_BROWSER, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=120, context=_CTX) as r:
         html = r.read().decode("utf-8", "replace")
@@ -292,7 +429,8 @@ def fetch_ignitis():
             continue
         # Partner and promotional prices may depend on the app or offer terms.
         partner = loc.get("is_partner") is True
-        comparable = loc.get("is_partner") is False and not loc.get("is_sale")
+        comparable = (loc.get("is_partner") is False and not loc.get("is_sale")
+                      and loc.get("visible", True) is True and loc.get("status", "in_operation") == "in_operation")
         conns = loc.get("connectors") or []
         prices = [n for c in conns if (n := numeric(c.get("price"))) is not None]
         powers = [n for c in conns if (n := numeric(c.get("power")))]
@@ -300,8 +438,16 @@ def fetch_ignitis():
         for c in conns:
             standard = connector_type(c.get("type"))
             price = numeric(c.get("price"))
-            rows.append((standard, numeric(c.get("power")) or None,
-                         round(price, 3) if comparable and standard and price is not None else None, None))
+            kw = numeric(c.get("power")) or None
+            rate = round(price, 3) if comparable and standard and price is not None else None
+            rows.append((standard, kw, rate, None, None))
+            label = c.get("label")
+            if rates is not None and label:
+                if (label in rates or not rate or not kw or loc.get("is_sale") is not False
+                        or loc.get("status") != "in_operation" or loc.get("visible") is not True):
+                    rates[label] = None
+                else:
+                    rates[label] = (address_key(loc), (lat, lon), standard, kw, rate)
         out.append({
             "lat": round(lat, 6), "lon": round(lon, 6),
             "name": (loc.get("label") or "Ignitis ON").strip(),
@@ -387,9 +533,6 @@ def near_any(c, others, km=0.15):
 
 
 def separate_ignitis(official, ignitis):
-    def address_key(row):
-        return re.sub(r"[.\s]+", "", (row.get("address") or "").split(",")[0].casefold())
-
     official_ignitis = [
         o for o in official if (o.get("operator") or "").strip().casefold()
         in {"ignitis on", "ignitis, uab", "uab ignitis", "ignitis"}
@@ -413,10 +556,33 @@ def prev_source_health():
 
 def main():
     live = {}   # source -> did THIS run fetch it from the live upstream?
+    ignitis_rates = {}
     try:
-        ocpi = fetch_ocpi()
+        ignitis = fetch_ignitis(ignitis_rates)
+    except Exception as e:
+        print(f"[warn] Ignitis fetch failed: {e}")
+        ignitis = []
+    live["ignitis"] = bool(ignitis)
+    if not ignitis:
+        ignitis_rates.clear()
+        ignitis = committed("ignitis")
+        print(f"[warn] Ignitis empty — keeping {len(ignitis)} previously-committed Ignitis sites")
+    else:
+        print(f"[ok] Ignitis ON: {len(ignitis)} LT sites")
+
+    try:
+        datex = fetch_datex()
+    except Exception as e:
+        print(f"[warn] DATEX fetch failed: {e}")
+        datex = {}
+    live["datex"] = bool(datex)
+    try:
+        ocpi = fetch_ocpi(ignitis_rates, datex)
         print(f"[ok] OCPI (official, live+price): {len(ocpi)} sites, "
               f"{sum(1 for c in ocpi if c['price'] is not None)} with €/kWh")
+        for source in ("datex", "ignitis"):
+            matched = sum(any(c.get("price_source") == source for c in site["connectors"]) for site in ocpi)
+            print(f"[ok] {source}: {matched} sites with verified fallback rates")
     except Exception as e:
         print(f"[warn] OCPI fetch failed: {e}")
         ocpi = []
@@ -425,18 +591,6 @@ def main():
         ocpi = committed("vialietuva-ocpi")
         if ocpi:
             print(f"[warn] OCPI empty — keeping {len(ocpi)} previously-committed OCPI sites")
-
-    try:
-        ignitis = fetch_ignitis()
-        print(f"[ok] Ignitis ON: {len(ignitis)} LT sites, "
-              f"{sum(1 for c in ignitis if c['price'] is not None)} with €/kWh")
-        live["ignitis"] = len(ignitis) > 0
-    except Exception as e:
-        print(f"[warn] Ignitis fetch failed: {e}")
-        live["ignitis"] = False
-        ignitis = committed("ignitis")
-        if ignitis:
-            print(f"[warn] Ignitis empty — keeping {len(ignitis)} previously-committed Ignitis sites")
 
     try:
         osm = fetch_osm()
@@ -452,8 +606,7 @@ def main():
             print(f"[warn] OSM empty — keeping {len(osm)} previously-committed OSM chargers")
 
     # Locations may be co-located but their tariff identities are independent.
-    # An exact Ignitis site match is retained through the official record only;
-    # neither prices nor connector details are copied between feeds.
+    # Address/proximity is only used for deduplication, never tariff assignment.
     chargers = list(ocpi) + separate_ignitis(ocpi, ignitis)
     ign_added = len(chargers) - len(ocpi)
     for o in osm:
@@ -494,13 +647,17 @@ def main():
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
     prev, prev_gen = prev_source_health()
     health = {}
-    for name in ("ocpi", "ignitis", "osm"):
+    for name in ("ocpi", "datex", "ignitis", "osm"):
         carried = (prev.get(name) or {}).get("last_success_utc") or prev_gen or now_iso
         health[name] = {"live": bool(live.get(name)),
                         "last_success_utc": now_iso if live.get(name) else carried}
     payload = {
         "generated": now_iso,
-        "source": "Via Lietuva (OCPI/AFIR) + Ignitis ON + OpenStreetMap",
+        "source": "Via Lietuva (OCPI + DATEX II) + Ignitis ON + OpenStreetMap",
+        "attribution": "Via Lietuva (https://ev.vialietuva.lt/atviri-duomenys-1, "
+                       "https://creativecommons.org/licenses/by/4.0/). Records filtered, "
+                       "grouped and matched with Ignitis ON connector rates. "
+                       "OpenStreetMap contributors (https://www.openstreetmap.org/copyright).",
         "count": len(chargers),
         "ocpi_count": len(ocpi),
         "with_price": sum(1 for c in chargers if c["price"] is not None),

@@ -1,0 +1,149 @@
+"""Reproduce the cross-operator tariff failures with public records from 16 Dec 2026."""
+import datetime as dt
+import json
+import unittest
+from io import BytesIO
+from pathlib import Path
+from unittest.mock import patch
+
+from scripts import fetch_ev_chargers as ev
+from scripts import verify_sources as gate
+
+
+FIXTURES = Path(__file__).with_name("fixtures")
+NOW = dt.datetime.fromisoformat("2026-12-16T20:45:00+00:00")
+
+
+class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        data = json.loads((FIXTURES / "ev_20261216.json").read_text(encoding="utf-8"))
+        self.ibg, self.ign = data["locations"]
+        self.tariffs = data["tariffs"]
+        self.map_site = data["ignitis"]
+        self.xml = (FIXTURES / "ev_datex_20261216.xml").read_text(encoding="utf-8")
+
+    def datex(self, xml=None):
+        with patch.object(ev.urllib.request, "urlopen", return_value=BytesIO((xml or self.xml).encode())):
+            return ev.fetch_datex(NOW)
+
+    def map_rates(self, sites=None):
+        obj = {"ignitisChargingMap": {"locations": sites or [self.map_site]}}
+        html = '<script data-drupal-selector="drupal-settings-json">' + json.dumps(obj) + '</script>'
+        rates = {}
+        with patch.object(ev.urllib.request, "urlopen", return_value=BytesIO(html.encode())):
+            ev.fetch_ignitis(rates)
+        return rates
+
+    def fetch(self, *sites, **kwargs):
+        with patch.object(ev, "getj", return_value={"status_code": 1000, "data": self.tariffs}), \
+             patch.object(ev, "getj_paged", return_value=sites):
+            return ev.fetch_ocpi(**kwargs)
+
+    def test_foreign_party_ignored_then_exact_rates_recovered(self):
+        rows = self.fetch(self.ibg, self.ign)
+        self.assertTrue(all(o["price"] is None for o in rows))
+        ibg, ign = self.fetch(self.ibg, self.ign, self.ign, datex=self.datex(), ignitis_rates=self.map_rates())
+        self.assertEqual(ibg["connectors"], [{
+            "standard": "Type 2", "power_kw": 4, "price_kwh": .29, "count": 1,
+            "price_source": "datex", "valid_until": "2026-12-20T13:59:15+00:00",
+        }])
+        self.assertEqual([(c["standard"], c["power_kw"], c["price_kwh"]) for c in ign["connectors"]],
+                         [("CCS", 45, .35), ("CHAdeMO", 45, .35), ("Type 2", 43, .29)])
+        self.assertTrue(all(c["price_source"] == "ignitis" and c["valid_until"] for c in ign["connectors"]))
+
+    def test_datex_rejects_mixed_incomplete_conditional_or_stale_tariffs(self):
+        value = '<com:value lang="lt">0.29 €/kWh</com:value>'
+        start = self.xml.index("<egi:connector>")
+        connector = self.xml[start:self.xml.index("</egi:connector>") + len("</egi:connector>")]
+        doubled = self.xml.replace(connector, connector * 2)
+        self.assertTrue(self.datex(doubled.replace(value, value * 2)))
+        self.assertFalse(self.datex(doubled))
+        self.assertFalse(self.datex(doubled.replace(value, value + value.replace("0.29", "0.39"))))
+        for before, after in [
+            ("0.29 €/kWh", "6 €/val. parkavimo mokestis + 0.29 €/kWh"),
+            ("<validPeriod/>", "<validPeriod><recurringTimePeriodOfDay/></validPeriod>"),
+            ("2026-12-16T15:59", "2026-12-10T15:59"), ("2025-08-11", "2027-08-11"),
+            ("EUR", "USD"), ("pricePerDeliveryUnit", "free"),
+            ("</fac:energyPricingPolicy>", "<fee/></fac:energyPricingPolicy>"),
+        ]:
+            with self.subTest(field=after):
+                self.assertFalse(self.datex(self.xml.replace(before, after)))
+        with self.assertRaises(ValueError):
+            self.datex(self.xml.replace("2026-12-16T22:27", "2026-12-08T22:27"))
+
+    def test_datex_requires_the_same_station_point_operator_type_and_power(self):
+        for before, after in [
+            ("EGI-ST-3808", "EGI-ST-3809"), ("LT-IBG-E-0174", "LT-IBG-E-0175"),
+            ("In Balance grid, UAB", "Ignitis, UAB"), ("54.7178030", "54.7188030"),
+            ("Type 2", "CCS (Combo 2)"), (">4</egi:maxPowerAtSocket>", ">22</egi:maxPowerAtSocket>"),
+        ]:
+            with self.subTest(field=before):
+                record, = self.fetch(self.ibg, datex=self.datex(self.xml.replace(before, after)))
+                self.assertIsNone(record["price"])
+                self.assertIsNone(record["connectors"][0]["price_kwh"])
+
+    def test_ignitis_refuses_duplicates_other_operators_and_conditional_sites(self):
+        for fields in ({"is_partner": True}, {"is_sale": True}, {"visible": False},
+                       {"status": "under_repair"}, {"latlng": [54.696, 25.258]}, {"address": "K. Ulvydo g. 4"}):
+            with self.subTest(fields=fields):
+                rates = self.map_rates([{**self.map_site, **fields}])
+                self.assertIsNone(self.fetch(self.ign, ignitis_rates=rates)[0]["price"])
+        duplicate = self.map_rates([self.map_site, self.map_site])
+        self.assertIsNone(self.fetch(self.ign, ignitis_rates=duplicate)[0]["price"])
+        rates = self.map_rates()
+        for fields in ({"party_id": "IBG"}, {"country_code": "LV"}, {"publish": False},
+                       {"operator": self.ibg["operator"]}):
+            self.assertIsNone(self.fetch({**self.ign, **fields}, ignitis_rates=rates)[0]["price"])
+        two = self.fetch(self.ign, {**self.ign, "id": 322}, ignitis_rates=rates)
+        self.assertTrue(all(s["price"] is None for s in two))
+
+    def test_ignitis_requires_exact_physical_connector(self):
+        for change in ({"label": "1002-04"}, {"power": 44.99}, {"type": "type2"}, {"price": None}):
+            with self.subTest(change=change):
+                first, *rest = self.map_site["connectors"]
+                rates = self.map_rates([{**self.map_site, "connectors": [{**first, **change}, *rest]}])
+                site, = self.fetch(self.ign, ignitis_rates=rates)
+                self.assertEqual([c["price_kwh"] for c in site["connectors"]], [.35, None, .29])
+
+    def test_existing_tariffs_are_never_overridden_or_deconditioned(self):
+        rate = next(t for t in self.tariffs if t["id"] == "5")
+        self.tariffs.append({**rate, "party_id": "IGN", "tax_included": "YES"})
+        site, = self.fetch(self.ign, ignitis_rates=self.map_rates())
+        self.assertEqual([c["price_kwh"] for c in site["connectors"]], [.27, .27, .29])
+        self.tariffs[-1]["elements"][0]["restrictions"] = {"max_duration": 900}
+        site, = self.fetch(self.ign, ignitis_rates=self.map_rates())
+        self.assertEqual([c["price_kwh"] for c in site["connectors"]], [None, None, .29])
+        self.ign["evses"][-1]["connectors"][0]["tariff_ids"].append("5")
+        site, = self.fetch(self.ign, ignitis_rates=self.map_rates())
+        self.assertTrue(all(c["price_kwh"] is None for c in site["connectors"]))
+
+    def test_no_operator_or_empty_tariff_feed_cannot_be_used(self):
+        self.tariffs = [{**t, "party_id": None} for t in self.tariffs]
+        with self.assertRaises(ValueError):
+            self.fetch(self.ign, ignitis_rates=self.map_rates())
+        self.tariffs = []
+        with self.assertRaises(ValueError):
+            self.fetch(self.ibg, datex=self.datex())
+
+    def test_conflicting_physical_readings_drop_the_supplement(self):
+        changed = {**self.ibg, "evses": [{**self.ibg["evses"][0], "evse_id": "IBG-E-0175-A"}]}
+        site, = self.fetch(self.ibg, changed, datex=self.datex())
+        self.assertIsNone(site["price"])
+        self.assertIsNone(site["connectors"][0]["price_kwh"])
+
+    def test_coverage_gate_counts_official_records_only_and_requires_native_rates(self):
+        def verify(priced, source, hours=96):
+            ocpi = {"source": "vialietuva-ocpi", "price": .29,
+                    "connectors": [{"price_kwh": .29, "price_source": source,
+                                    "valid_until": (NOW + dt.timedelta(hours=hours)).isoformat()}]}
+            chargers = ([ocpi] * priced + [{**ocpi, "price": None, "connectors": []}] * (1000 - priced)
+                        + [{"source": "ignitis", "price": .35}] * 100)
+            data = {"chargers": chargers, "generated": NOW.isoformat(), "ocpi_count": 1000,
+                    "with_price": priced + 100}
+            with patch.object(gate, "load", return_value=data), patch.object(gate, "FAILURES", []):
+                gate.check_ev(NOW)
+                return gate.FAILURES
+        self.assertFalse(verify(500, None))
+        self.assertIn("<50%", verify(499, None)[0])
+        self.assertIn("native OCPI", verify(600, "datex")[0])
+        self.assertIn("<50%", verify(600, "datex", hours=-1)[0])
