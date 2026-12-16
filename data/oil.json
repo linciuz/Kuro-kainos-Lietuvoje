@@ -3,12 +3,12 @@
   "as_of": "2026-12-16",
   "symbol": "Brent",
   "currency": "USD",
-  "price": 82.25,
-  "week_avg": 86.34,
-  "prev_week_avg": 92.11,
-  "avg_change_pct": -6.3,
-  "week_change_pct": -9.4,
-  "month_change_pct": -11.0,
+  "price": 82.49,
+  "week_avg": 85.08,
+  "prev_week_avg": 90.98,
+  "avg_change_pct": -6.5,
+  "week_change_pct": -8.0,
+  "month_change_pct": -10.8,
   "level": "fall",
   "history": [
     {
@@ -92,8 +92,12 @@
       "close": 84.78
     },
     {
+      "date": "2026-12-15",
+      "close": 83.17
+    },
+    {
       "date": "2026-12-16",
-      "close": 82.25
+      "close": 82.49
     }
   ]
 }
