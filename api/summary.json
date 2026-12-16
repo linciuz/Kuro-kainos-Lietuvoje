@@ -1,50 +1,50 @@
 {
  "$schema_version": 1,
- "price_date": "2026-12-02",
+ "price_date": "2026-12-16",
  "currency": "EUR",
- "stations_with_prices": 749,
+ "stations_with_prices": 746,
  "national": {
   "petrol95": {
-   "min": 1.56,
-   "avg": 1.661,
+   "min": 1.499,
+   "avg": 1.657,
    "max": 1.879,
-   "count": 727
+   "count": 724
   },
   "diesel": {
-   "min": 1.99,
-   "avg": 2.105,
-   "max": 2.3,
-   "count": 729
+   "min": 1.874,
+   "avg": 2.057,
+   "max": 2.21,
+   "count": 726
   },
   "lpg": {
-   "min": 0.94,
-   "avg": 1.045,
-   "max": 1.139,
-   "count": 593
+   "min": 0.89,
+   "avg": 1.028,
+   "max": 1.14,
+   "count": 590
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.56,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Baltų pr. 141A, 47126",
-   "municipality": "Kauno m. sav."
+   "price": 1.499,
+   "network": "UAB Alauša",
+   "address": "Vilnius, Šv. Stepono g. 44, 01312",
+   "municipality": "Vilniaus m. sav."
   },
   "diesel": {
-   "price": 1.99,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Baltų pr. 141A, 47126",
-   "municipality": "Kauno m. sav."
+   "price": 1.874,
+   "network": "UAB Alauša",
+   "address": "Anykščiai, A. Vienuolio g. 32A, 29149",
+   "municipality": "Anykščių r. sav."
   },
   "lpg": {
-   "price": 0.94,
-   "network": "UAB Madalva",
-   "address": "Žygaičių k., Žygaičių g. 2, 73282",
-   "municipality": "Tauragės r. sav."
+   "price": 0.89,
+   "network": "UAB Jozita",
+   "address": "Kaunas, Betygalos g. 8, 47183",
+   "municipality": "Kauno m. sav."
   }
  },
  "source": "LEA ir pažymėtos naujesnės operatorių kainos, kai pateiktos",
- "source_url": "https://degalukainos.ena.lt/",
+ "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
  "compiled_by": "https://fuelis.lt",
  "docs": "https://fuelis.lt/atviri-duomenys.html",
  "attribution": "Duomenys: Lietuvos energetikos agentura (LEA) ir pažymėti kainų operatoriai. Rinkinys: Fuelis (https://fuelis.lt)."
