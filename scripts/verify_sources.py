@@ -528,12 +528,7 @@ def check_scheduler(now):
 
 
 def check_price_engine(now):
-    """The multi-source engine races LEA's channels (portal / spreadsheet) and
-    keeps the freshest price per station. Redundancy hides single-source
-    failures BY DESIGN — which is exactly how a dead channel could rot for
-    weeks unnoticed. So: surviving on one source is a WARNING (users are fine,
-    but the safety margin is gone), and losing them all is already fatal
-    upstream. Also flags a channel that is merely LAGGING the winner."""
+    """Report a failed or lagging channel even if the backup supplied prices."""
     src = "price_engine"
     try:
         d = load("data/stations.json").get("price_engine")
@@ -543,13 +538,7 @@ def check_price_engine(now):
         return warn(src, "no engine metadata in stations.json — published by an "
                          "older fetch_prices? (expected after a rollback)")
     srcs = d.get("sources") or []
-    # A RETIRED channel is a state, not a fault. LEA retired the SharePoint
-    # spreadsheet on 2026-07-28 and has not relinked it (verified 2026-08-10:
-    # zero "sharepoint" occurrences on ena.lt, and /read/prices is the only
-    # endpoint their API exposes — the other four 404). Counting it as "dead"
-    # produced a warning on EVERY run that no action could ever clear, which
-    # trains you to skim past warnings and would have buried the next real one.
-    # It still warns properly if the PORTAL dies, which is the actionable case.
+    # A healthy public map is enough. An unneeded workbook is not polled.
     dead = [x for x in srcs if not x.get("ok") and not x.get("retired")]
     alive = [x for x in srcs if x.get("ok")]
     if len(alive) <= 1 and dead:
@@ -564,34 +553,22 @@ def check_price_engine(now):
 
 
 def check_portal(now):
-    """LEA's portal (degalukainos.ena.lt) — the PRIMARY price source since
-    2026-07-28, when LEA stripped the SharePoint links from ena.lt and price
-    coverage jumped 7% -> 94% overnight (portal prices matched the last Excel
-    to the 3rd decimal). fetch_prices.py reads the API directly; this file is
-    the coordinate payload + an adoption record. The rule therefore guards
-    BOTH: coordinates, and the price coverage that fetch_prices now depends on
-    (a collapse there silently pushes us back onto the retired Excel)."""
+    """Check the official coordinates and coverage from the accepted public map."""
     src = "lea_portal"
     try:
         d = load("data/sources/lea_portal.json")
         gen = parse_utc(d["generated"])
     except FileNotFoundError:
-        # Only the DAILY workflow generates this; the every-15-min one cannot.
-        # A missing file therefore means "the daily job has not run yet", not
-        # "the source rotted" — warn, never fail. Genuine rot is caught by the
-        # 96h age rule below. (Shipping this as a hard fail broke every frequent
-        # run on 2026-07-27 before the first daily run existed.)
-        return warn(src, "lea_portal.json not present yet — the daily workflow "
-                         "generates it; station coordinates fall back to geocoding.")
+        return warn(src, "no map snapshot yet, using cached geocoding")
     except Exception as e:
         return fail(src, f"unreadable lea_portal.json: {type(e).__name__}: {e}")
     if (d.get("with_coords") or 0) < 300:
         fail(src, f"only {d.get('with_coords')} stations with official coords (<300) — "
                   f"portal feed degraded; our pins fall back to geocoding.")
     age_h = (now - gen).total_seconds() / 3600
-    if age_h > 96:      # refreshed by the DAILY workflow only
+    if age_h > 96:
         fail(src, f"lea_portal.json generated {age_h:.0f}h ago (>96h) — the portal fetch "
-                  f"has been failing (token rotated? API moved?).")
+                  f"has been failing or behind the published prices.")
     share = 100 * (d.get("priced") or 0) / max(1, d.get("count") or 1)
     # Since 2026-07-28 fetch_prices depends on this coverage. Sustained collapse
     # means we are quietly running on the fallback (or on nothing) — say so.
@@ -612,13 +589,6 @@ def check_portal(now):
                f"spreadsheet alone; check the portal API. (94% is the healthy steady "
                f"state since 2026-07-28.)")
         # Judge by WHEN THE SNAPSHOT WAS TAKEN, not when this gate happens to run.
-        # lea_portal.json is written by the DAILY workflow only, so the every-15-min
-        # runs replay the same file all day. Testing `now` therefore turned one
-        # pre-publication reading into a red run on EVERY frequent run after 13:00:
-        # measured 2026-08-10, the file was generated 06:57Z (09:57 LT, before LEA
-        # published) at 9%, and the live portal was already back to 94% by the time
-        # the 10:15Z run failed on that stale number. The coverage figure belongs to
-        # the moment it was sampled, so the cutoff has to be applied there.
         lt = gen.astimezone(VILNIUS)
         if is_business_day(gen.date()) and lt.hour >= 13:
             # Sampled past 13:00 LT on a business day — three hours after LEA's

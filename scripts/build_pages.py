@@ -36,7 +36,7 @@ SITE = "https://fuelis.lt"
 OUTDIR = "kainos"
 FUELS = [("petrol95", "Benzinas 95"), ("diesel", "Dyzelinas"), ("lpg", "Dujos (LPG)")]
 FUEL_GENITIVE = {"petrol95": "benzino 95", "diesel": "dyzelino", "lpg": "LPG"}
-LEA = "https://degalukainos.ena.lt/"
+LEA = "https://www.ena.lt/degalu-kainos-degalinese/"
 SAURIDA = "https://www.saurida.lt/kuro-kainos-degalinese/"
 LT = ZoneInfo("Europe/Vilnius")
 

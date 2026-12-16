@@ -150,6 +150,8 @@ def confirmed_no_announcement(html):
         if not reviewed_images_only(card, 1, re.escape(image_path)):
             return False
         body = body.replace(card, "", 1)
+    # 2026-12-16: the empty offers group keeps its heading above the app links.
+    if cards or re.match(r'\s*<h3\b[^>]*\sid="siuo-metu-vykstancios-akcijos"[^>]*>', body):
         expected = "Šiuo metu vykstančios akcijos " + expected
     if text_content(body) != expected:
         return False

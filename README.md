@@ -42,12 +42,12 @@ tools/gen_icons.py           → sugeneruoja PWA ikonas
 ```
 
 ### Duomenų šaltinis
-Pagrindinis šaltinis yra [oficialus LEA portalas](https://degalukainos.ena.lt/) ir jo
-JSON API `/api/v1/read/prices?per_page=3000`. `fetch_prices.py` per `price_engine`
-surenka kainas, išsaugo jų šaltinį bei laiką ir įrašo `data/stations.json` su šalies
-statistika. Viešas portalo prieigos raktas perskaitomas iš paties portalo JavaScript.
-Naujas portalo `/read/prices/latest` formatas 2026-10-06 sutapo su dabartiniu šaltiniu,
-tačiau pakeitė metaduomenų ir laiko formatą; programa kol kas naudoja ankstesnį formatą.
+[LEA dienos kainų puslapis](https://www.ena.lt/degalu-kainos-degalinese/) nukreipia į
+[degalinių žemėlapį](https://degalukainos.ena.lt/). Jo vieša JSON sąsaja
+[`/api/v1/public/prices/latest`](https://api-degalukainos.ena.lt/api/v1/public/prices/latest)
+pateikia vieną įrašą kiekvienai degalinei. `fetch_prices.py` per `price_engine`
+surenka kiekvienos kuro rūšies kainą ir jos pateikimo laiką Lietuvos laiku.
+`verify_freshness.py` pakartotinai tikrina, už kurią dieną pateiktas kainų rinkinys.
 
 LEA portalas pateikia operatorių registruotas GPS koordinates. Jos ir tiesioginiai
 operatorių degalinių katalogai naudojami tikslesnėms vietoms; `geocode.py` yra atsarginis
@@ -57,10 +57,12 @@ registras pateikia ir degalines be kainos; jo SUM rezultatų programa nenaudoja 
 Saurida skelbiamos atskirų degalinių kainos papildo LEA tik ten, kur sutapatinta degalinė
 ir patikrintas duomenų šviežumas bei kainos pobūdis.
 
-[LEA pradiniuose duomenyse](https://www.ena.lt/dk-pr-pr-duomenys/) nuo 2026-09-09
-skelbiamas bendras metų Excel archyvas. 2026-10-06 jo parsisiuntimas grąžino HTTP 403
-(OneDrive atsarginis kelias — 400); turinys ir schema nepatikrinti, archyvas neintegruotas.
-Tikslios patikros ir ribos: [2026-10-06 šaltinių auditas](tools/audit/lea_official_20261006/README.md).
+Jei žemėlapis nepasiekiamas arba vėluoja, `lea_archive.py` iš
+[LEA pradinių duomenų puslapio](https://www.ena.lt/dk-pr-pr-duomenys/) atsisiunčia
+metų „Excel“ failą. Tikrinami tik naujausios dienos duomenys. Šiame 10 val. rinkinyje
+gali trūkti degalinių ir dienos metu pasikeitusių kainų. Jis nepakeičia jau paskelbtų
+tos pačios dienos kainų. 2026 m. gruodžio 3–15 d. trūkstami devyni šalies kainų
+suvestinių įrašai atkurti iš LEA rytinių pranešimų.
 
 ---
 

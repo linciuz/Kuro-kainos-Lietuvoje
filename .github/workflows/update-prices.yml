@@ -56,8 +56,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
 
-      # LEA daily prices. Non-fatal: if the SharePoint file is briefly down, we
-      # keep the last stations.json and still refresh the other sources below.
+      # Public LEA map and coordinates. Only use the annual workbook if needed.
       - name: Fetch LEA prices
         run: python scripts/fetch_prices.py || echo "LEA fetch failed (non-fatal) — keeping last prices"
       # Ground-truth guard: re-check the LIVE ena.lt listing and, if we're behind

@@ -37,10 +37,8 @@ class StationCoverageTests(unittest.TestCase):
         return fetch_prices.station_key(station["network"], station["address"], station["municipality"])
 
     def source_result(self):
-        # Intercept both credential discovery and transport: this test never
-        # calls LEA or uses an authentication token.
-        with patch.object(fetch_lea_portal, "discover_credentials", return_value=("", "")), \
-             patch.object(fetch_lea_portal, "get", return_value=self.raw.decode("utf-8")):
+        # Replay the original per-fuel records after the public map adapter.
+        with patch.object(fetch_lea_portal, "fetch_rows", return_value=self.payload["data"]):
             return price_engine.from_portal()
 
     def apply_overrides(self, stations, document=None):
