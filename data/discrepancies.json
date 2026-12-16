@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T22:02:17Z",
+  "generated": "2026-12-16T01:34:59Z",
   "lea_date": "2026-12-02",
   "threshold": 0.015,
   "sources": [
@@ -109,23 +109,6 @@
         "UAB Saurida"
       ],
       "fuel": "lpg",
-      "lea_min": 1.0,
-      "live": 0.97,
-      "delta": -0.03,
-      "direction": "down",
-      "scope": "per_station",
-      "source": "Saurida",
-      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
-      "stated_date": null,
-      "station_key": "UAB Saurida|Skuodas, Vytauto g. 20, 98123|Skuodo r. sav.",
-      "address": "Skuodas, Vytauto g. 20, 98123"
-    },
-    {
-      "chain": "Saurida",
-      "networks": [
-        "UAB Saurida"
-      ],
-      "fuel": "lpg",
       "lea_min": 1.03,
       "live": 1.0,
       "delta": -0.03,
@@ -227,10 +210,44 @@
       "networks": [
         "UAB Saurida"
       ],
+      "fuel": "lpg",
+      "lea_min": 1.0,
+      "live": 0.97,
+      "delta": -0.03,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Skuodas, Vytauto g. 20, 98123|Skuodo r. sav.",
+      "address": "Skuodas, Vytauto g. 20, 98123"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
       "fuel": "petrol95",
       "lea_min": 1.7,
-      "live": 1.66,
-      "delta": -0.04,
+      "live": 1.64,
+      "delta": -0.06,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Pašvenčio k., 74218|Jurbarko r. sav.",
+      "address": "Pašvenčio k., 74218"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "diesel",
+      "lea_min": 2.08,
+      "live": 2.06,
+      "delta": -0.02,
       "direction": "down",
       "scope": "per_station",
       "source": "Saurida",
@@ -246,8 +263,8 @@
       ],
       "fuel": "petrol95",
       "lea_min": 1.67,
-      "live": 1.64,
-      "delta": -0.03,
+      "live": 1.62,
+      "delta": -0.05,
       "direction": "down",
       "scope": "per_station",
       "source": "Saurida",
@@ -263,7 +280,24 @@
       ],
       "fuel": "diesel",
       "lea_min": 2.1,
-      "live": 2.08,
+      "live": 2.06,
+      "delta": -0.04,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Pašakarnių k. Pašakarnių g. 1, 85271|Akmenės r. sav.",
+      "address": "Pašakarnių k. Pašakarnių g. 1, 85271"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "lpg",
+      "lea_min": 1.01,
+      "live": 0.99,
       "delta": -0.02,
       "direction": "down",
       "scope": "per_station",
