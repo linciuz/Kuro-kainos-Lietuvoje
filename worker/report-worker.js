@@ -185,6 +185,65 @@ function vilniusNowMs() {
   return Date.parse(s.replace(" ", "T"));
 }
 
+// Public Enefit map, 2026-12-17. These charger IDs were read from actual
+// site selections. Do not infer IDs from EVSE numbers or an address alone.
+// Only query when Via Lietuva has not recorded a change for over 24 hours.
+const ENEFIT_IDS = new Map(Object.entries({
+  CH10018: 22540, CH10019: 22542, CH10020: 22626, CH10022: 22543, CH10176: 27225,
+  CH10179: 32141, CH10404: 32847, CH10405: 32846, CH10420: 44187, CH10421: 44188,
+  CH10422: 44189, CH10423: 44190, CH10451: 54142, CH10452: 54172, CH10479: 57323,
+  CH10485: 57353, CH10490: 57383, CH10613: 56873, CH10614: 56903, CH10664: 59184,
+  CH10665: 59214, CH10676: 60042, CH10677: 60043, CH10679: 60044, CH10867: 60109,
+  CH10868: 60110, CH10869: 60107, CH10870: 60108, CH10880: 60071, CH10885: 60148,
+  CH10886: 60147, CH10889: 60146, CH10890: 60145,
+}));
+
+async function checkEnefit(candidates) {
+  if (!candidates.length) return;
+  const ids = candidates.flatMap(c => [...c.counts.keys()].map(ref => ENEFIT_IDS.get(ref)));
+  if (new Set(ids).size !== ids.length) return;
+  const response = await fetch("https://account.enefitvolt.com/stationFacade/findStationsByIds", {
+    method: "POST", redirect: "manual", signal: AbortSignal.timeout(3500),
+    headers: { "Content-Type": "application/json", "Accept": "application/json",
+               "User-Agent": "Fuelis.lt/1.0 (+https://fuelis.lt/)" },
+    body: JSON.stringify({ filterByIds: ids }),
+  });
+  if (!response.ok) return;
+  const { success, data } = await response.json();
+  if (success !== true || !Array.isArray(data) || data.length !== ids.length) return;
+  const rows = new Map(data.map(r => [r.id, r]));
+  if (rows.size !== ids.length || !ids.every(id => rows.has(id))) return;
+  const checked = Date.now();
+  for (const { status, coords, counts } of candidates) {
+    // All active OCPI points at this exact site must be accounted for once.
+    const sockets = new Set();
+    let free = 0, charging = 0;
+    const complete = [...counts].every(([ref, count]) => {
+      const row = rows.get(ENEFIT_IDS.get(ref));
+      if (row.caption !== ref || row.addressCountryIso3Code !== "LTU" ||
+          row.siteStationAccessLevel !== "PUBLIC" || row.isManaged !== true ||
+          row.deleted !== false || row.inMaintenance !== false || row.comingSoon !== false ||
+          !(Math.abs(row.latitude - Number(coords?.latitude)) < 0.00001 &&
+            Math.abs(row.longitude - Number(coords?.longitude)) < 0.00001) ||
+          !Array.isArray(row.stationSockets) || row.stationSockets.length !== count) return false;
+      return row.stationSockets.every(p => {
+        if (!Number.isSafeInteger(p?.id) || sockets.has(p.id) || p.stationId !== row.id ||
+            p.deleted !== false || p.inMaintenance !== false || p.stationInMaintenance !== false ||
+            p.blocked !== false || p.reserved !== false) return false;
+        sockets.add(p.id);
+        if (p.socketStatusId === "AVAILABLE" && row.stationStatusId === "AVAILABLE") free++;
+        else if (p.socketStatusId === "CHARGING") charging++;
+        else if (p.socketStatusId !== "UNKNOWN") return false;
+        return true;
+      });
+    });
+    if (!complete || sockets.size !== status.t) continue;
+    // Keep the OCPI values and age intact for older clients and diagnostics.
+    // checked means a map read, never a new heartbeat from the charger.
+    status.enefit = { a: free, s: free ? "available" : charging === status.t ? "busy" : "unknown", checked };
+  }
+}
+
 async function evStatus() {
   // Via Lietuva groups rows into locations after pagination. A 1000-row
   // request can return 866 locations, but the next offset is still 1000.
@@ -206,6 +265,7 @@ async function evStatus() {
       const id = String(loc.id);
       if (!sites.has(id)) sites.set(id, { evses: new Map(), ts: 0 });
       const slot = sites.get(id);
+      if (loc.party_id === "E85" && loc.country_code === "LT") slot.ene = loc.coordinates;
       for (const e of loc.evses || []) {
         const key = String(e.uid ?? e.evse_id ?? "");
         if (!key) continue;
@@ -213,7 +273,7 @@ async function evStatus() {
         const prev = slot.evses.get(key);
         // Pages can overlap or change while we read them. Retain the newest
         // observation, including removals, before calculating occupancy.
-        if (!prev || t > prev.t) slot.evses.set(key, { status: e.status, t });
+        if (!prev || t > prev.t) slot.evses.set(key, { status: e.status, t, ref: e.physical_reference });
         else if (t === prev.t && prev.status !== e.status)
           prev.status = prev.status === "REMOVED" || e.status === "REMOVED" ? "REMOVED" : "UNKNOWN";
       }
@@ -237,6 +297,7 @@ async function evStatus() {
   }
 
   const out = {};
+  const candidates = [];
   const nowV = vilniusNowMs();
   for (const [id, slot] of sites) {
     const evses = [...slot.evses.values()].filter(e => e.status !== "REMOVED");
@@ -253,8 +314,14 @@ async function evStatus() {
     const o = { a: avail, t: evses.length, s };
     // m = minutes since the operator last updated this site (data freshness).
     if (slot.ts) o.m = Math.max(0, Math.round((nowV - slot.ts) / 60000));
+    if (slot.ene && o.m > 1440 && evses.every(e => ENEFIT_IDS.has(e.ref))) {
+      const counts = new Map();
+      for (const e of evses) counts.set(e.ref, (counts.get(e.ref) || 0) + 1);
+      candidates.push({ status: o, coords: slot.ene, counts });
+    }
     out[id] = o;
   }
+  await checkEnefit(candidates).catch(() => {}); // optional, never lose the national feed
   return out;
 }
 
@@ -346,7 +413,7 @@ export default {
       // Fixed cache key (ignore ?query) — otherwise a ?_=random cache-buster
       // bypasses the edge cache and turns us into an amplifier hammering the
       // upstream OCPI feed on every request.
-      const cacheKey = new Request(url.origin + "/ev-status?v=2");
+      const cacheKey = new Request(url.origin + "/ev-status?v=3");
       let hit = await cache.match(cacheKey);
       if (hit) return hit;
       const data = await evStatus().catch(() => null);

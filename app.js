@@ -518,7 +518,7 @@ async function load() {
     ]);
     // Live EV occupancy is a slow upstream (proxied charger feed) — never block
     // on it; badges fill in when it returns. selectFuel() handles later switches.
-    if (fuelType === "ev" && REPORT_API) loadEvStatus().then(() => { if (fuelType === "ev") render(); });
+    if (fuelType === "ev") loadEvStatus();
     updateChrome();
     render();
     updateFeatureButtons();
@@ -1618,14 +1618,52 @@ function tagChargerMunicipalities() {
 
 // --- EV charging mode (fuelType === "ev") -----------------------------------
 
-// Live occupancy via the Worker proxy (the OCPI source blocks browser CORS).
+// The Worker caches occupancy for 180s. Keep a visible EV tab current
+// without polling from a fuel view or a backgrounded phone.
+const EV_POLL_MS = 180000;
+let evStatusTimer, evStatusPending = false, evStatusChecked = 0;
+
+function refreshEvView() {
+    if (fuelType !== "ev" || document.hidden) return;
+    if (view === "map") return renderMapEv(true);
+    const list = document.getElementById("stations-list");
+    const top = list.scrollTop;
+    const choosing = new Set(Array.from(list.querySelectorAll(".evst-btn.ok"), b => b.dataset.key));
+    renderListEv();
+    if (choosing.size) {
+        for (const b of list.querySelectorAll(".evavail-btn")) {
+            if (choosing.has(b.dataset.key)) evAvailChooser(b.closest(".ev-report-row"), b.dataset.key);
+        }
+    }
+    list.scrollTop = top;
+}
+
 async function loadEvStatus() {
-    if (!REPORT_API) return;
+    clearTimeout(evStatusTimer);
+    if (!REPORT_API || document.hidden || fuelType !== "ev" || evStatusPending) return;
+    const age = Date.now() - evStatusChecked;
+    if (evStatusChecked && age >= 0 && age < EV_POLL_MS) {
+        evStatusTimer = setTimeout(loadEvStatus, EV_POLL_MS - age);
+        return;
+    }
+    evStatusPending = true;
     try {
-        const res = await fetch(REPORT_API + "/ev-status", { cache: "no-cache", signal: fetchTimeout() });
-        EV_STATUS = res.ok ? await res.json() : {};
-    } catch (e) { EV_STATUS = {}; }
-    loadEvReports();   // fire-and-forget; re-render when user complaints arrive
+        const res = await fetch(REPORT_API + "/ev-status", { cache: "no-cache", signal: fetchTimeout(12000) });
+        const next = res.ok ? await res.json() : null;
+        if (!next || typeof next !== "object" || Array.isArray(next) || !Object.keys(next).length)
+            throw new Error("Missing EV statuses");
+        EV_STATUS = next;
+        evStatusChecked = Date.now();
+    } catch (e) {
+        EV_STATUS = {};
+        evStatusChecked = 0;
+    } finally {
+        evStatusPending = false;
+        if (fuelType === "ev" && !document.hidden)
+            evStatusTimer = setTimeout(loadEvStatus, evStatusChecked ? EV_POLL_MS : 60000);
+    }
+    refreshEvView();
+    if (fuelType === "ev" && !document.hidden) loadEvReports();
 }
 
 // User "neveikia/veikia" reports about chargers (48h TTL server-side).
@@ -1634,9 +1672,13 @@ async function loadEvReports() {
     if (!REPORT_API) return;
     try {
         const res = await fetch(REPORT_API + "/ev-reports", { cache: "no-cache", signal: fetchTimeout() });
-        EV_REPORTS = res.ok ? await res.json() : {};
-        if (fuelType === "ev") render();
-    } catch (e) { EV_REPORTS = {}; }
+        if (!res.ok) return;
+        const reports = await res.json();
+        if (reports && typeof reports === "object" && JSON.stringify(reports) !== JSON.stringify(EV_REPORTS)) {
+            EV_REPORTS = reports;
+            refreshEvView();
+        }
+    } catch (e) { /* A temporary read error must not erase a driver's report. */ }
 }
 
 // "prieš 5 min. / prieš 3 val. / prieš 2 d." from an age in minutes.
@@ -1648,7 +1690,16 @@ function agoMin(min) {
 function agoTs(ts) { return agoMin((Date.now() - ts) / 60000); }
 
 function evStatus(c) {
-    return (c.ocpi_id && EV_STATUS[c.ocpi_id]) || null;
+    const st = c.ocpi_id && EV_STATUS[c.ocpi_id];
+    if (!st) return null;
+    const direct = st.enefit;
+    const age = Date.now() - direct?.checked;
+    if (st.m > 1440 && age >= 0 && age <= 2 * EV_POLL_MS &&
+        Number.isInteger(direct.a) && direct.a >= 0 && direct.a <= st.t &&
+        (direct.a ? direct.s === "available" : ["busy", "unknown"].includes(direct.s))) {
+        return { a: direct.a, t: st.t, s: direct.s, checked: direct.checked, viaAge: st.m };
+    }
+    return st;
 }
 
 function evStatusLabel(st) {
@@ -1664,11 +1715,21 @@ function evStatusLabel(st) {
 function evStatusBadge(c) {
     const st = evStatus(c);
     if (!st) return "";
-    // Operator data can go stale (13% of sites are >24h old) — say so instead of
-    // presenting a week-old status as live truth.
-    const stale = (st.m != null && st.m > 1440)
-        ? ` <span class="ev-stale" title="${escAttr(t("ev_stale_hint"))}">⚠️ ${esc(t("ev_updated_ago", { ago: agoMin(st.m) }))}</span>` : "";
-    return `<span class="ev-status ev-${st.s}">${esc(evStatusLabel(st))}</span>${stale}`;
+    const badge = `<span class="ev-status ev-${st.s}">${esc(evStatusLabel(st))}</span>`;
+    if (st.checked) {
+        const time = new Date(st.checked).toLocaleTimeString("lt-LT", { hour: "2-digit", minute: "2-digit" });
+        const detail = "Via Lietuva · " + t("ev_updated_ago", { ago: agoMin(st.viaAge) });
+        return badge + ` <small title="${escAttr(detail)}"><a href="https://account.enefitvolt.com/findCharger" target="_blank" rel="noopener noreferrer">Enefit</a> · ${esc(time)}</small>`;
+    }
+    if (!(st.m > 1440)) return badge;
+    // A site directory alone cannot confirm how many sockets are free.
+    const link = {
+        "In Balance grid, UAB": ["Inbalance", "https://www.inbalancegrid.com/map/"],
+        "Ignitis, UAB": ["Ignitis ON", "https://ignitison.lt/zemelapis"],
+        "Enefit, UAB": ["Enefit", "https://account.enefitvolt.com/findCharger"],
+    }[c.operator];
+    const hint = `<span class="ev-stale" title="${escAttr(t("ev_stale_hint"))}">⚠️ ${esc(t("ev_updated_ago", { ago: agoMin(st.m) }))}</span>`;
+    return badge + " " + hint + (link ? ` <small><a href="${link[1]}" target="_blank" rel="noopener noreferrer">${link[0]}</a></small>` : "");
 }
 
 // Latest user complaint for a charger ("broken" newer than any "ok" counter-report).
@@ -1920,10 +1981,10 @@ function evSharedPopup(group, marker, selected) {
     return wrap;
 }
 
-function renderMapEv() {
+function renderMapEv(preserveView = false) {
     ensureMap();
     if (!map) return;
-    setTimeout(() => map.invalidateSize(), 0);
+    if (!preserveView) setTimeout(() => map.invalidateSize(), 0);
     // Both live status and driver reports can arrive after a pin was opened.
     // Keep the selected charger by identity, even when the status order changes.
     const openKey = markersLayer.getLayers().find(m => m.isPopupOpen())?.evKey;
@@ -1941,13 +2002,16 @@ function renderMapEv() {
         groups.get(key).push(c);
     }
     const bounds = [];
-    const rank = c => ({ available: 0, busy: 1, down: 2, unknown: 3 }[evStatus(c)?.s] ?? 4);
+    const rank = c => {
+        const st = evStatus(c);
+        return st?.m > 1440 ? 4 : ({ available: 0, busy: 1, down: 2, unknown: 3 }[st?.s] ?? 5);
+    };
     groups.forEach(group => {
         // A busy or unreported unit must not obscure an available one.
         group.sort((a, b) => rank(a) - rank(b));
         const c = group[0];
         const st = evStatus(c);
-        const pinCls = st ? `ev-pin ev-${st.s}` : "ev-pin";
+        const pinCls = st ? `ev-pin ev-${st.m > 1440 ? "unknown" : st.s}` : "ev-pin";
         const count = group.length > 1 ? `<span class="ev-pin-count">${group.length}</span>` : "";
         const icon = L.divIcon({ className: "", html: `<div class="${pinCls}">⚡${count}</div>`, iconSize: null, iconAnchor: [11, 11] });
         const marker = L.marker([c.lat, c.lon], { icon });
@@ -1960,8 +2024,8 @@ function renderMapEv() {
         bounds.push([c.lat, c.lon]);
     });
     if (reopen) reopen.openPopup();
-    else if (!userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
-    addUserMarker();   // keep the "you are here" pin on top of the charger pins
+    else if (!preserveView && !userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+    if (!preserveView) addUserMarker();
 }
 
 // An active report = reported AFTER the latest official LEA snapshot.
@@ -2132,6 +2196,7 @@ function onSearchInput() {
 
 function selectFuel(f) {
     fuelType = f;
+    if (f !== "ev") clearTimeout(evStatusTimer);
     document.querySelectorAll(".fuel-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
     const fbtn = document.getElementById("btn-" + f);
     fbtn.classList.add("active");
@@ -2141,7 +2206,7 @@ function selectFuel(f) {
     if (f === "ev") {
         // Show cached results immediately and re-render after any refresh.
         ensureEvLoaded().then(() => { if (fuelType === "ev") render(); });
-        if (REPORT_API) loadEvStatus().then(() => { if (fuelType === "ev") render(); });   // live occupancy
+        loadEvStatus();
     }
 }
 
@@ -2618,7 +2683,15 @@ window.addEventListener("load", load);
 // foreground (throttled to once per 10 min) so prices don't go silently stale.
 let _lastLoad = Date.now();
 document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && Date.now() - _lastLoad > 10 * 60 * 1000) {
+    if (document.hidden) {
+        clearTimeout(evStatusTimer);
+        return;
+    }
+    if (fuelType === "ev") {
+        refreshEvView();
+        loadEvStatus();
+    }
+    if (Date.now() - _lastLoad > 10 * 60 * 1000) {
         _lastLoad = Date.now();
         load();
     }

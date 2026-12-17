@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-17T11:55:21Z",
-  "last_success_utc": "2026-12-17T11:55:21Z",
-  "chains_live": 3,
-  "count": 497,
+  "generated": "2026-12-17T11:22:10Z",
+  "last_success_utc": "2026-12-17T11:22:09Z",
+  "chains_live": 5,
+  "count": 501,
   "networks": [
     "Baltic Petroleum",
     "Circle K",
@@ -10,37 +10,40 @@
     "Neste",
     "Viada"
   ],
+  "source_health": {
+    "Baltic Petroleum": {
+      "mode": "direct",
+      "count": 97,
+      "last_success_utc": "2026-12-17T11:22:06Z"
+    },
+    "Emsi": {
+      "mode": "direct",
+      "count": 81,
+      "last_success_utc": "2026-12-17T11:22:07Z"
+    },
+    "Neste": {
+      "mode": "direct",
+      "count": 86,
+      "last_success_utc": "2026-12-17T11:22:08Z"
+    },
+    "Circle K": {
+      "mode": "direct",
+      "count": 96,
+      "last_success_utc": "2026-12-17T11:22:09Z"
+    },
+    "Viada": {
+      "mode": "direct",
+      "count": 141,
+      "last_success_utc": "2026-12-17T11:22:09Z"
+    }
+  },
   "stations": [
     {
       "network": "Baltic Petroleum",
-      "address": "Marijampolė, P.Armino g. 69",
-      "city": "Marijampolė",
-      "lat": 54.533904,
-      "lon": 23.353163,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Respublikos g. 113 B, Rokiškis,  Lietuva",
-      "city": "Rokiškis",
-      "lat": 55.946755,
-      "lon": 25.590818,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Druskininkai, Leipalingio g. 26",
-      "city": "Druskininkai",
-      "lat": 54.030364,
-      "lon": 23.983674,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Metalo g. 4B",
-      "city": "Vilnius",
-      "lat": 54.640438,
-      "lon": 25.267512,
+      "address": "Marijampolės r., Pietarių k., Kauno g. 164",
+      "city": "Pietarių k.",
+      "lat": 54.586919,
+      "lon": 23.384638,
       "source": "fscc-api"
     },
     {
@@ -53,18 +56,26 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Nida, Nidos - Smiltynės pl. 6",
-      "city": "Nida",
-      "lat": 55.300905,
-      "lon": 20.979956,
+      "address": "Širvintos, Musninkų g. 21",
+      "city": "Širvintos",
+      "lat": 55.032222,
+      "lon": 24.967251,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Kaunas, Jonavos g. 60A",
-      "city": "Kaunas",
-      "lat": 54.905045,
-      "lon": 23.89955,
+      "address": "Jurbarkas, Muitinės g. 22A",
+      "city": "Jurbarkas",
+      "lat": 55.078109,
+      "lon": 22.744778,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Pakruojis, Statybininkų g. 28",
+      "city": "Pakruojis",
+      "lat": 55.974508,
+      "lon": 23.86893,
       "source": "fscc-api"
     },
     {
@@ -77,66 +88,114 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Prienų r. sav., Veiverių k.",
-      "city": "Veiverių k.",
-      "lat": 54.760985,
-      "lon": 23.713228,
+      "address": "Anykščiai, Mindaugo g. 23",
+      "city": "Anykščiai",
+      "lat": 55.508475,
+      "lon": 25.09633,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Jonava, Žemaitės g. 1",
-      "city": "Jonava",
-      "lat": 55.082541,
-      "lon": 24.270744,
+      "address": "Mažeikių r., Užežerės k., Gardenio g. 39",
+      "city": "Užežerės k.",
+      "lat": 56.163959,
+      "lon": 22.101525,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Klaipėdos r., Sav., Gargždai, Dariaus ir Girėno g.",
-      "city": "Gargždai",
-      "lat": 55.7076,
-      "lon": 21.38056,
+      "address": "Panevežys, Velžio kelias 74",
+      "city": "Panevežys",
+      "lat": 55.721941,
+      "lon": 24.391535,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Skuodas, Vytauto g. 22",
-      "city": "Skuodas",
-      "lat": 56.259168,
-      "lon": 21.530562,
+      "address": "Klaipėdos r. sav., Priekulė, Klaipėdos g. 61",
+      "city": "Priekulė",
+      "lat": 55.562062,
+      "lon": 21.308618,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Kaunas, H. ir O. Minkovskiu g. 132",
-      "city": "Kaunas",
-      "lat": 54.885791,
-      "lon": 23.912009,
+      "address": "Marijampolė, P.Armino g. 69",
+      "city": "Marijampolė",
+      "lat": 54.533904,
+      "lon": 23.353163,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Kelmė, V. Putvinskio g. 29",
-      "city": "Kelmė",
-      "lat": 55.641154,
-      "lon": 22.92719,
+      "address": "Trakai, Vilniaus g. 33",
+      "city": "Trakai",
+      "lat": 54.62727,
+      "lon": 24.948711,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Alytaus r., Likiškėlių k., Senojo Plento g. 1G",
-      "city": "Likiškėlių k.",
-      "lat": 54.387895,
-      "lon": 23.996028,
+      "address": "Kauno r. Garliavos sen., Pagirių k., Marijampolės g. 1",
+      "city": "Pagirių k.",
+      "lat": 54.814628,
+      "lon": 23.87254,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Telšių r. sav., Varnių sen., Ožtakių k., Dariaus ir Girėno g. 77",
-      "city": "Ožtakių k.",
-      "lat": 55.730402,
-      "lon": 22.376796,
+      "address": "Druskininkai, Leipalingio g. 26",
+      "city": "Druskininkai",
+      "lat": 54.030364,
+      "lon": 23.983674,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Jonavos r., Gudžioniu k., Plento g. 24",
+      "city": "Gudžioniu k.",
+      "lat": 55.099135,
+      "lon": 24.31627,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kupiškio r., Noriūnų k., Parko g. 3A",
+      "city": "Noriūnų k.",
+      "lat": 55.796541,
+      "lon": 24.888993,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Druskininkų r., Leipalingis, Merkinės g. 37",
+      "city": "Leipalingis",
+      "lat": 54.094631,
+      "lon": 23.871494,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Šilalės raj., Laukuvos sen., Bučių k.",
+      "city": "Šilalės raj., Laukuvos sen.",
+      "lat": 55.57018,
+      "lon": 22.17651,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Rietavas, Dariaus ir Girėno g. 19",
+      "city": "Rietavas",
+      "lat": 55.719508,
+      "lon": 21.928083,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Rinktinės g. 59",
+      "city": "Vilnius",
+      "lat": 54.702833,
+      "lon": 25.288126,
       "source": "fscc-api"
     },
     {
@@ -149,6 +208,278 @@
     },
     {
       "network": "Baltic Petroleum",
+      "address": "Palanga, Ganyklų g. 28C",
+      "city": "Palanga",
+      "lat": 55.923324,
+      "lon": 21.075206,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Raseinių r. sav., Kalnujų sen., Kalnujų k. 1",
+      "city": "Kalnujų k. 1",
+      "lat": 55.335647,
+      "lon": 23.102326,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kelmė, V. Putvinskio g. 29",
+      "city": "Kelmė",
+      "lat": 55.641154,
+      "lon": 22.92719,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Respublikos g. 113 B, Rokiškis,  Lietuva",
+      "city": "Rokiškis",
+      "lat": 55.946755,
+      "lon": 25.590818,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kaišiadorių r., Triliškiu k., Kauno pl. 5",
+      "city": "Triliškiu k.",
+      "lat": 54.816962,
+      "lon": 24.436618,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Molėtai, Vilniaus g. 104",
+      "city": "Molėtai",
+      "lat": 55.217337,
+      "lon": 25.403375,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Ukmergė, Kauno g. 49",
+      "city": "Ukmergė",
+      "lat": 55.240854,
+      "lon": 24.73959,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Plungė, S. Dariaus ir S. Girėno g. 31",
+      "city": "Plungė",
+      "lat": 55.919827,
+      "lon": 21.856983,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Savanorių pr. 121",
+      "city": "Vilnius",
+      "lat": 54.660926,
+      "lon": 25.233389,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilniaus r. sav., Avižienių sen., Užubalių k., Senasis Ukmergės kelias 4",
+      "city": "Užubalių k.",
+      "lat": 54.768547,
+      "lon": 25.195795,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Klaipėda, Tilžės g. 90",
+      "city": "Klaipėda",
+      "lat": 55.700992,
+      "lon": 21.200408,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Kalvarijų g. 161A",
+      "city": "Vilnius",
+      "lat": 54.723999,
+      "lon": 25.282324,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Marijampolė, Vasaros g. 15",
+      "city": "Marijampolė",
+      "lat": 54.555636,
+      "lon": 23.375454,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Zarasų r. sav., Sarakiškių k., Vytauto g. 61",
+      "city": "Sarakiškių k.",
+      "lat": 55.737287,
+      "lon": 26.272834,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kėdainiai, J. Basanavičiaus 95B",
+      "city": "Kėdainiai",
+      "lat": 55.276904,
+      "lon": 23.955788,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Palanga, Klaipėdos pl. 44",
+      "city": "Palanga",
+      "lat": 55.915491,
+      "lon": 21.078212,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Plungės r. sav., Plateliai, Žemaičių Kalvarijos g. 1A",
+      "city": "Plateliai",
+      "lat": 56.043869,
+      "lon": 21.815653,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Prienai, Vilniaus g. 3A",
+      "city": "Prienai",
+      "lat": 54.628393,
+      "lon": 23.958325,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Utena, J. Basanavičiaus 1B",
+      "city": "Utena",
+      "lat": 55.49533,
+      "lon": 25.575028,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "N. Akmenė, V. Kudirkos g. 21A",
+      "city": "N. Akmenė",
+      "lat": 56.318461,
+      "lon": 22.885615,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Radviliškio r. sav., Užuovėjos k.",
+      "city": "Užuovėjos k.",
+      "lat": 55.763309,
+      "lon": 23.74254,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Metalo g. 4B",
+      "city": "Vilnius",
+      "lat": 54.640438,
+      "lon": 25.267512,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kaunas, H. ir O. Minkovskiu g. 132",
+      "city": "Kaunas",
+      "lat": 54.885791,
+      "lon": 23.912009,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Visalaukio g. 2",
+      "city": "Vilnius",
+      "lat": 54.779287,
+      "lon": 25.341874,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Šalčininkai, Vilniaus g. 5A",
+      "city": "Šalčininkai",
+      "lat": 54.317842,
+      "lon": 25.381712,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Klaipėdos r., Sav., Gargždai, Dariaus ir Girėno g.",
+      "city": "Gargždai",
+      "lat": 55.7076,
+      "lon": 21.38056,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Telšių r. sav., Varnių sen., Ožtakių k., Dariaus ir Girėno g. 77",
+      "city": "Ožtakių k.",
+      "lat": 55.730402,
+      "lon": 22.376796,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kaunas, Raudondvario pl. 82",
+      "city": "Kaunas",
+      "lat": 54.907738,
+      "lon": 23.874252,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Bernardo Brazdžionio g. 2",
+      "city": "Vilnius",
+      "lat": 54.6133,
+      "lon": 25.308675,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Alytaus r., Likiškėlių k., Senojo Plento g. 1G",
+      "city": "Likiškėlių k.",
+      "lat": 54.387895,
+      "lon": 23.996028,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Nida, Nidos - Smiltynės pl. 6",
+      "city": "Nida",
+      "lat": 55.300905,
+      "lon": 20.979956,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Skuodas, Vytauto g. 22",
+      "city": "Skuodas",
+      "lat": 56.259168,
+      "lon": 21.530562,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Radviliškis, Miško g. 64",
+      "city": "Radviliškis",
+      "lat": 55.800801,
+      "lon": 23.565702,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Zujūnų g. 2A",
+      "city": "Vilnius",
+      "lat": 54.710932,
+      "lon": 25.161516,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
       "address": "Pasvalio r. sav., Aukštikalnių k., Mūšos g. 19",
       "city": "Aukštikalnių k.",
       "lat": 56.070646,
@@ -157,18 +488,18 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Radviliškis, Šiauliu g. 1A",
-      "city": "Radviliškis",
-      "lat": 55.825541,
-      "lon": 23.523356,
+      "address": "Šiauliai, Kupiškio g. 4",
+      "city": "Šiauliai",
+      "lat": 55.957544,
+      "lon": 23.316059,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Jonavos r., Spanėnų k., Plento g. 46",
-      "city": "Spanėnų k.",
-      "lat": 55.058167,
-      "lon": 24.263538,
+      "address": "Šakiai, Sodų g. 1",
+      "city": "Šakiai",
+      "lat": 54.945754,
+      "lon": 23.04613,
       "source": "fscc-api"
     },
     {
@@ -181,10 +512,90 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Klaipeda, Šilutes pl. 1",
-      "city": "Klaipeda",
-      "lat": 55.704933,
-      "lon": 21.163291,
+      "address": "Kaunas, Vaidoto g. 153",
+      "city": "Kaunas",
+      "lat": 54.861298,
+      "lon": 23.958563,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kaunas, Taikos pr. 120",
+      "city": "Kaunas",
+      "lat": 54.917432,
+      "lon": 24.034789,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Molėtų pl. 27A",
+      "city": "Vilnius",
+      "lat": 54.767745,
+      "lon": 25.272406,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Varėnos r. sav., Merkinė, Vilniaus g. 87",
+      "city": "Merkinė",
+      "lat": 54.169021,
+      "lon": 24.207974,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilnius, Gerosios Vilties g. 33",
+      "city": "Vilnius",
+      "lat": 54.666834,
+      "lon": 25.251065,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Jonava, Žemaitės g. 1",
+      "city": "Jonava",
+      "lat": 55.082541,
+      "lon": 24.270744,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Biržų r., Valantiškio k.",
+      "city": "Valantiškio k.",
+      "lat": 56.197343,
+      "lon": 24.709643,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vilniaus r. sav., Šatrininkų sen., Grigaičiai, Pavilnės g. 1",
+      "city": "Grigaičiai",
+      "lat": 54.681567,
+      "lon": 25.412533,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Radviliškis, Šiauliu g. 1A",
+      "city": "Radviliškis",
+      "lat": 55.825541,
+      "lon": 23.523356,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Šilutė, Klaipėdos g. 4A",
+      "city": "Šilutė",
+      "lat": 55.352837,
+      "lon": 21.462853,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Šilalė, Rytinio kelio g. 2",
+      "city": "Šilalė",
+      "lat": 55.490035,
+      "lon": 22.199784,
       "source": "fscc-api"
     },
     {
@@ -205,174 +616,6 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Marijampolė, Vasaros g. 15",
-      "city": "Marijampolė",
-      "lat": 54.555636,
-      "lon": 23.375454,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Visalaukio g. 2",
-      "city": "Vilnius",
-      "lat": 54.779287,
-      "lon": 25.341874,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Kalvarijų g. 161A",
-      "city": "Vilnius",
-      "lat": 54.723999,
-      "lon": 25.282324,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Šilalė, Rytinio kelio g. 2",
-      "city": "Šilalė",
-      "lat": 55.490035,
-      "lon": 22.199784,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Savanorių pr. 121",
-      "city": "Vilnius",
-      "lat": 54.660926,
-      "lon": 25.233389,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Rokiškio r. sav., Pandėlio k., Elektrinės g. 1",
-      "city": "Pandėlio k.",
-      "lat": 56.0192,
-      "lon": 25.222228,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Klaipėdos r. sav., Priekulė, Klaipėdos g. 61",
-      "city": "Priekulė",
-      "lat": 55.562062,
-      "lon": 21.308618,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Varėnos r. sav., Merkinė, Vilniaus g. 87",
-      "city": "Merkinė",
-      "lat": 54.169021,
-      "lon": 24.207974,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Ukmergė, Kauno g. 49",
-      "city": "Ukmergė",
-      "lat": 55.240854,
-      "lon": 24.73959,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kauno r. Garliavos sen., Pagirių k., Marijampolės g. 1",
-      "city": "Pagirių k.",
-      "lat": 54.814628,
-      "lon": 23.87254,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Plungės r. sav., Plateliai, Žemaičių Kalvarijos g. 1A",
-      "city": "Plateliai",
-      "lat": 56.043869,
-      "lon": 21.815653,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Radviliškis, Miško g. 64",
-      "city": "Radviliškis",
-      "lat": 55.800801,
-      "lon": 23.565702,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vienuolio g. 34A, Anykšciai,  Lietuva",
-      "city": "Anykščiai",
-      "lat": 55.522582,
-      "lon": 25.08799,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Palanga, Ganyklų g. 28C",
-      "city": "Palanga",
-      "lat": 55.923324,
-      "lon": 21.075206,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Trakai, Vilniaus g. 33",
-      "city": "Trakai",
-      "lat": 54.62727,
-      "lon": 24.948711,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Zarasų r. sav., Sarakiškių k., Vytauto g. 61",
-      "city": "Sarakiškių k.",
-      "lat": 55.737287,
-      "lon": 26.272834,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Rinktinės g. 59",
-      "city": "Vilnius",
-      "lat": 54.702833,
-      "lon": 25.288126,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kaunas, Raudondvario pl. 82",
-      "city": "Kaunas",
-      "lat": 54.907738,
-      "lon": 23.874252,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Raseinių r., Sav., Girkalnio sen., Girkalnio k., Žemaičių g. 39",
-      "city": "Girkalnio k.",
-      "lat": 55.318307,
-      "lon": 23.210769,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Šalčininkai, Vilniaus g. 5A",
-      "city": "Šalčininkai",
-      "lat": 54.317842,
-      "lon": 25.381712,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Rietavas, Dariaus ir Girėno g. 19",
-      "city": "Rietavas",
-      "lat": 55.719508,
-      "lon": 21.928083,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
       "address": "Šakių r. sav., Griškabūdis, A. Skelčio g. 4",
       "city": "Griškabūdis",
       "lat": 54.852382,
@@ -381,226 +624,10 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Vilnius, Gerosios Vilties g. 33",
-      "city": "Vilnius",
-      "lat": 54.666834,
-      "lon": 25.251065,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Šiauliai, Kupiškio g. 4",
-      "city": "Šiauliai",
-      "lat": 55.957544,
-      "lon": 23.316059,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Jurbarko r. sav., Klišių k., Pievų g. 2",
-      "city": "Klišių k.",
-      "lat": 55.098482,
-      "lon": 22.772921,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Molėtai, Vilniaus g. 104",
-      "city": "Molėtai",
-      "lat": 55.217337,
-      "lon": 25.403375,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilniaus r. sav., Šatrininkų sen., Grigaičiai, Pavilnės g. 1",
-      "city": "Grigaičiai",
-      "lat": 54.681567,
-      "lon": 25.412533,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Radviliškio r. sav., Užuovėjos k.",
-      "city": "Užuovėjos k.",
-      "lat": 55.763309,
-      "lon": 23.74254,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Širvintos, Musninkų g. 21",
-      "city": "Širvintos",
-      "lat": 55.032222,
-      "lon": 24.967251,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Šilutė, Klaipėdos g. 4A",
-      "city": "Šilutė",
-      "lat": 55.352837,
-      "lon": 21.462853,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilniaus r. sav., Avižienių sen., Užubalių k., Senasis Ukmergės kelias 4",
-      "city": "Užubalių k.",
-      "lat": 54.768547,
-      "lon": 25.195795,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Jurbarkas, Muitinės g. 22A",
-      "city": "Jurbarkas",
-      "lat": 55.078109,
-      "lon": 22.744778,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Bernardo Brazdžionio g. 2",
-      "city": "Vilnius",
-      "lat": 54.6133,
-      "lon": 25.308675,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Mažeikių r., Užežerės k., Gardenio g. 39",
-      "city": "Užežerės k.",
-      "lat": 56.163959,
-      "lon": 22.101525,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Pakruojis, Statybininkų g. 28",
-      "city": "Pakruojis",
-      "lat": 55.974508,
-      "lon": 23.86893,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, S. Batoro g. 15",
-      "city": "Vilnius",
-      "lat": 54.692192,
-      "lon": 25.346693,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Zarasų r. sav., Padustėlio k., Vytauto Striogos g. 4A",
-      "city": "Padustėlio k.",
-      "lat": 55.740159,
-      "lon": 25.852449,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kėdainiai, J. Basanavičiaus 95B",
-      "city": "Kėdainiai",
-      "lat": 55.276904,
-      "lon": 23.955788,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Klaipėda, Tilžės g. 90",
-      "city": "Klaipėda",
-      "lat": 55.700992,
-      "lon": 21.200408,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Zujūnų g. 2A",
-      "city": "Vilnius",
-      "lat": 54.710932,
-      "lon": 25.161516,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kauno r. sav., Ringaudų sen., Ringaudų k., Gėlių g. 1A",
-      "city": "Ringaudų k.",
-      "lat": 54.890013,
-      "lon": 23.806236,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Utena, J. Basanavičiaus 1B",
-      "city": "Utena",
-      "lat": 55.49533,
-      "lon": 25.575028,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kaunas, Chemijos g. 6",
-      "city": "Kaunas",
-      "lat": 54.9032,
-      "lon": 23.982769,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilniaus r. sav., Nemenčinės sen., Vilkaraisčio k.",
-      "city": "Vilkaraisčio k.",
-      "lat": 54.863291,
-      "lon": 25.490933,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Jonavos r., Gudžioniu k., Plento g. 24",
-      "city": "Gudžioniu k.",
-      "lat": 55.099135,
-      "lon": 24.31627,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kaišiadorių r., Triliškiu k., Kauno pl. 5",
-      "city": "Triliškiu k.",
-      "lat": 54.816962,
-      "lon": 24.436618,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Šakiai, Sodų g. 1",
-      "city": "Šakiai",
-      "lat": 54.945754,
-      "lon": 23.04613,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Vilnius, Molėtų pl. 27A",
-      "city": "Vilnius",
-      "lat": 54.767745,
-      "lon": 25.272406,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "N. Akmenė, V. Kudirkos g. 21A",
-      "city": "N. Akmenė",
-      "lat": 56.318461,
-      "lon": 22.885615,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Varėna, Čiurlionio g. 63",
-      "city": "Varėna",
-      "lat": 54.218274,
-      "lon": 24.566177,
+      "address": "Jonavos r., Spanėnų k., Plento g. 46",
+      "city": "Spanėnų k.",
+      "lat": 55.058167,
+      "lon": 24.263538,
       "source": "fscc-api"
     },
     {
@@ -613,42 +640,42 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Kaunas, Vaidoto g. 153",
-      "city": "Kaunas",
-      "lat": 54.861298,
-      "lon": 23.958563,
+      "address": "Raseinių r., Sav., Girkalnio sen., Girkalnio k., Žemaičių g. 39",
+      "city": "Girkalnio k.",
+      "lat": 55.318307,
+      "lon": 23.210769,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Mažeikių r., Sav., Tirkšliai, Laukų g. 10",
-      "city": "Tirkšliai",
-      "lat": 56.262555,
-      "lon": 22.310453,
+      "address": "Rokiškio r. sav., Pandėlio k., Elektrinės g. 1",
+      "city": "Pandėlio k.",
+      "lat": 56.0192,
+      "lon": 25.222228,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Šilalės raj., Laukuvos sen., Bučių k.",
-      "city": "Šilalės raj., Laukuvos sen.",
-      "lat": 55.57018,
-      "lon": 22.17651,
+      "address": "Vilniaus r. sav., Nemenčinės sen., Vilkaraisčio k.",
+      "city": "Vilkaraisčio k.",
+      "lat": 54.863291,
+      "lon": 25.490933,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Biržų r., Valantiškio k.",
-      "city": "Valantiškio k.",
-      "lat": 56.197343,
-      "lon": 24.709643,
+      "address": "Klaipeda, Šilutes pl. 1",
+      "city": "Klaipeda",
+      "lat": 55.704933,
+      "lon": 21.163291,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Telšiai, Šiauliu pl. 12",
-      "city": "Telšiai",
-      "lat": 56.004156,
-      "lon": 22.24464,
+      "address": "Kalvarijos r. sav, Salaperaugio k., Europos g. 9",
+      "city": "Salaperaugio k.",
+      "lat": 54.324245,
+      "lon": 23.144647,
       "source": "fscc-api"
     },
     {
@@ -661,66 +688,10 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Raseinių r. sav., Kalnujų sen., Kalnujų k. 1",
-      "city": "Kalnujų k. 1",
-      "lat": 55.335647,
-      "lon": 23.102326,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kupiškio r., Noriūnų k., Parko g. 3A",
-      "city": "Noriūnų k.",
-      "lat": 55.796541,
-      "lon": 24.888993,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Mažeikiai, M. Daukšos g. 17",
-      "city": "Mažeikiai",
-      "lat": 56.3051,
-      "lon": 22.350699,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Panevėžys, Smėlynės g. 169",
-      "city": "Panevėžys",
-      "lat": 55.757611,
-      "lon": 24.367739,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Marijampolės r., Pietarių k., Kauno g. 164",
-      "city": "Pietarių k.",
-      "lat": 54.586919,
-      "lon": 23.384638,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Palanga, Klaipėdos pl. 44",
-      "city": "Palanga",
-      "lat": 55.915491,
-      "lon": 21.078212,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Klaipėda, Liepu g. 79A",
-      "city": "Klaipėda",
-      "lat": 55.720835,
-      "lon": 21.152538,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Druskininkų r., Leipalingis, Merkinės g. 37",
-      "city": "Leipalingis",
-      "lat": 54.094631,
-      "lon": 23.871494,
+      "address": "Vilnius, S. Batoro g. 15",
+      "city": "Vilnius",
+      "lat": 54.692192,
+      "lon": 25.346693,
       "source": "fscc-api"
     },
     {
@@ -733,26 +704,98 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Prienai, Vilniaus g. 3A",
-      "city": "Prienai",
-      "lat": 54.628393,
-      "lon": 23.958325,
+      "address": "Mažeikiai, M. Daukšos g. 17",
+      "city": "Mažeikiai",
+      "lat": 56.3051,
+      "lon": 22.350699,
       "source": "fscc-api"
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Anykščiai, Mindaugo g. 23",
-      "city": "Anykščiai",
-      "lat": 55.508475,
-      "lon": 25.09633,
-      "source": "fscc-api"
-    },
-    {
-      "network": "Baltic Petroleum",
-      "address": "Kaunas, Taikos pr. 120",
+      "address": "Kaunas, Chemijos g. 6",
       "city": "Kaunas",
-      "lat": 54.917432,
-      "lon": 24.034789,
+      "lat": 54.9032,
+      "lon": 23.982769,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Varėna, Čiurlionio g. 63",
+      "city": "Varėna",
+      "lat": 54.218274,
+      "lon": 24.566177,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Prienų r. sav., Veiverių k.",
+      "city": "Veiverių k.",
+      "lat": 54.760985,
+      "lon": 23.713228,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Klaipėda, Liepu g. 79A",
+      "city": "Klaipėda",
+      "lat": 55.720835,
+      "lon": 21.152538,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Mažeikių r., Sav., Tirkšliai, Laukų g. 10",
+      "city": "Tirkšliai",
+      "lat": 56.262555,
+      "lon": 22.310453,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Vienuolio g. 34A, Anykšciai,  Lietuva",
+      "city": "Anykščiai",
+      "lat": 55.522582,
+      "lon": 25.08799,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Kauno r. sav., Ringaudų sen., Ringaudų k., Gėlių g. 1A",
+      "city": "Ringaudų k.",
+      "lat": 54.890013,
+      "lon": 23.806236,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Jurbarko r. sav., Klišių k., Pievų g. 2",
+      "city": "Klišių k.",
+      "lat": 55.098482,
+      "lon": 22.772921,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Telšiai, Šiauliu pl. 12",
+      "city": "Telšiai",
+      "lat": 56.004156,
+      "lon": 22.24464,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Zarasų r. sav., Padustėlio k., Vytauto Striogos g. 4A",
+      "city": "Padustėlio k.",
+      "lat": 55.740159,
+      "lon": 25.852449,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Baltic Petroleum",
+      "address": "Panevėžys, Smėlynės g. 169",
+      "city": "Panevėžys",
+      "lat": 55.757611,
+      "lon": 24.367739,
       "source": "fscc-api"
     },
     {
@@ -765,10 +808,10 @@
     },
     {
       "network": "Baltic Petroleum",
-      "address": "Panevežys, Velžio kelias 74",
-      "city": "Panevežys",
-      "lat": 55.721941,
-      "lon": 24.391535,
+      "address": "Kaunas, Jonavos g. 60A",
+      "city": "Kaunas",
+      "lat": 54.905045,
+      "lon": 23.89955,
       "source": "fscc-api"
     },
     {
@@ -2877,1115 +2920,1131 @@
     },
     {
       "network": "Viada",
-      "address": "Lazdijai, Turistų g. 32",
-      "city": "",
-      "lat": 54.228639,
-      "lon": 23.528411,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Rokiškis, Panevėžio g. 5",
-      "city": "",
-      "lat": 55.944519,
-      "lon": 25.585662,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Vilkpėdės g. 2",
-      "city": "",
-      "lat": 54.665036,
-      "lon": 25.246407,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kelmės r., Kuršukų k., Plento g. 1",
-      "city": "",
-      "lat": 55.618239,
-      "lon": 22.901322,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Ateities g. 17B",
-      "city": "",
-      "lat": 54.735655,
-      "lon": 25.258598,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Dariaus ir Girėno g. 30A",
-      "city": "",
-      "lat": 54.652826,
-      "lon": 25.272062,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kėdainių r., Dotnuva, Tilto g. 2a",
-      "city": "",
-      "lat": 55.374389,
-      "lon": 23.879683,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Kirtimų g. 29",
-      "city": "",
-      "lat": 54.633263,
-      "lon": 25.150814,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Laisvės pr. 8",
-      "city": "",
-      "lat": 54.674293,
-      "lon": 25.222756,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Naugarduko g. 74",
-      "city": "",
-      "lat": 54.671095,
-      "lon": 25.262262,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Nemenčinės pl. 5",
-      "city": "",
-      "lat": 54.726381,
-      "lon": 25.326531,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Olandų g. 57",
-      "city": "",
-      "lat": 54.681942,
-      "lon": 25.314018,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Ozo g. 12",
-      "city": "",
-      "lat": 54.713628,
-      "lon": 25.277135,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Pilaitės pr. 28",
-      "city": "",
-      "lat": 54.701431,
-      "lon": 25.203618,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Trakų r., Aukštųjų Semeniukų k., Logistikos g. 9",
-      "city": "",
-      "lat": 54.7018,
-      "lon": 25.00856,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Pilaitės pr. 13",
-      "city": "",
-      "lat": 54.702992,
-      "lon": 25.204186,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Ukmergės r., Šventupė, Beržų g. 13",
-      "city": "",
-      "lat": 55.314052,
-      "lon": 24.86977,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Saltoniškių g. 12",
-      "city": "",
-      "lat": 54.699175,
-      "lon": 25.26008,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Sodų g. 22",
-      "city": "",
-      "lat": 54.669526,
-      "lon": 25.27915,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Ateities pl. 37A",
-      "city": "",
-      "lat": 54.918202,
-      "lon": 24.039726,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kauno r., Giraitės k., Automagistralės g. 4",
-      "city": "",
-      "lat": 54.959162,
-      "lon": 23.864342,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Islandijos pl. 61A",
-      "city": "",
-      "lat": 54.933537,
-      "lon": 23.968512,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, K. Baršausko g. 64",
-      "city": "",
-      "lat": 54.897772,
-      "lon": 23.958195,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Karaliaus Mindaugo pr. 54",
-      "city": "",
-      "lat": 54.88737,
-      "lon": 23.921353,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kauno r., Margavos k.",
-      "city": "",
-      "lat": 54.958815,
-      "lon": 24.039164,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Mažeikiai, Žemaitijos g. 75",
-      "city": "",
-      "lat": 56.300252,
-      "lon": 22.360673,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, P. Lukšio g. 66A",
-      "city": "",
-      "lat": 54.9249,
-      "lon": 23.942603,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Raudondvario pl. 288",
-      "city": "",
-      "lat": 54.921398,
-      "lon": 23.810331,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Statybininkų g. 3A",
-      "city": "",
-      "lat": 54.919993,
-      "lon": 23.948992,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Elektrėnai, Dubijos g. 36",
-      "city": "",
-      "lat": 54.786851,
-      "lon": 24.713782,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, T. Masiulio g. 22B",
-      "city": "",
-      "lat": 54.880985,
-      "lon": 24.009786,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Veiverių g. 124B",
-      "city": "",
-      "lat": 54.883351,
-      "lon": 23.89362,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kauno raj., Kampiškių k., Baltijos g. 41",
-      "city": "",
-      "lat": 54.842387,
-      "lon": 23.849624,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kauno r., Kumpių k., Verslo g. 13A",
-      "city": "",
-      "lat": 54.95897,
-      "lon": 23.866724,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Klaipėda, Liepojos g. 242",
-      "city": "",
-      "lat": 55.753699,
-      "lon": 21.131399,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Klaipėda, Priestočio g. 28",
-      "city": "",
-      "lat": 55.719252,
-      "lon": 21.141439,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Klaipėdos r., Sudmantų k., Vilniaus pl. 6",
-      "city": "",
-      "lat": 55.704435,
-      "lon": 21.221757,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Klaipėda, Taikos pr. 70A",
-      "city": "",
-      "lat": 55.68327,
-      "lon": 21.160516,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Klaipėda, Šilutės pl. 52",
-      "city": "",
-      "lat": 55.681852,
-      "lon": 21.185393,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
       "address": "Panevėžys, J. Janonio g. 28A",
-      "city": "",
-      "lat": 55.738781,
-      "lon": 24.310191,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Panevėžys, Navadolio g. 31",
-      "city": "",
-      "lat": 55.71465,
-      "lon": 24.335082,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Panevėžys, Ramygalos g. 186G",
-      "city": "",
-      "lat": 55.709283,
-      "lon": 24.373641,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Panevėžys, Venslaviškio g. 16",
-      "city": "",
-      "lat": 55.736987,
-      "lon": 24.387165,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiauliai, J. Basanavičiaus g. 122A",
-      "city": "",
-      "lat": 55.95475,
-      "lon": 23.315799,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiauliai, Dubijos g. 1C",
-      "city": "",
-      "lat": 55.926413,
-      "lon": 23.307517,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiauliai, Gegužių g. 26",
-      "city": "",
-      "lat": 55.905387,
-      "lon": 23.260267,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiauliai, Tilžės g. 274",
-      "city": "",
-      "lat": 55.944117,
-      "lon": 23.33112,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kupiškio r., Kerelių k. 1A",
-      "city": "",
-      "lat": 55.856593,
-      "lon": 25.173694,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiauliai, Užmiesčio g. 2",
-      "city": "",
-      "lat": 55.922716,
-      "lon": 23.357888,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Marijampolė, Geležinkelio g. 5",
-      "city": "",
-      "lat": 54.554417,
-      "lon": 23.362278,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Varėnos r., Valkininkai, Vilniaus g. 6",
-      "city": "",
-      "lat": 54.364881,
-      "lon": 24.837355,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Marijampolė, J. Ambrazevičiaus g. 2",
-      "city": "",
-      "lat": 54.567798,
-      "lon": 23.33954,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Panevėžio r., Ramygala, Vienkiemio g. 1B",
-      "city": "",
-      "lat": 55.52123,
-      "lon": 24.312942,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kazlų Rūdos r., Ąžuolų Būdos k., Marijampolės g. 53",
-      "city": "",
-      "lat": 54.698178,
-      "lon": 23.517555,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Alytus, Naujoji g. 27",
-      "city": "",
-      "lat": 54.413986,
-      "lon": 24.010062,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Alytus, Ulonų g. 33B",
-      "city": "",
-      "lat": 54.385069,
-      "lon": 24.050295,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Biržai, Parodos g. 2",
-      "city": "",
-      "lat": 56.201428,
-      "lon": 24.748893,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Marvelės g. 132",
-      "city": "",
-      "lat": 54.903891,
-      "lon": 23.835379,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Elektrėnai, Elektrinės g. 6",
-      "city": "",
-      "lat": 54.784677,
-      "lon": 24.654136,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Gargždai, Vilniaus pl. 65",
-      "city": "",
-      "lat": 55.732312,
-      "lon": 21.376033,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilniaus m. sav., Grigiškės, Kovo 11-osios g. 75",
-      "city": "",
-      "lat": 54.669271,
-      "lon": 25.104758,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Ignalina, Turistų g. 28A",
-      "city": "",
-      "lat": 55.338921,
-      "lon": 26.145658,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Jonava, Darbininkų g. 4D",
-      "city": "",
-      "lat": 55.092675,
-      "lon": 24.281952,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Joniškis, Vilniaus g. 51",
-      "city": "",
-      "lat": 56.224483,
-      "lon": 23.600756,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaišiadorys, Gedimino g. 135",
-      "city": "",
-      "lat": 54.855237,
-      "lon": 24.441801,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kėdainių r., Gudžiūnų mst., Baisogalos g. 5",
-      "city": "",
-      "lat": 55.518623,
-      "lon": 23.773686,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kalvarija, Dariaus ir Girėno g. 81",
-      "city": "",
-      "lat": 54.424482,
-      "lon": 23.232087,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Tauragė, Dariaus ir Girėno g. 138A",
-      "city": "",
-      "lat": 55.266503,
-      "lon": 22.311473,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kupiškis, Pergalės g. 15",
-      "city": "",
-      "lat": 55.844616,
-      "lon": 24.979101,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Panevėžio r., Tičkūnų k., Tičkūnų g. 31",
-      "city": "",
-      "lat": 55.778825,
-      "lon": 24.364255,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Panevėžys, Senamiesčio g. 116A",
-      "city": "",
-      "lat": 55.748535,
-      "lon": 24.393312,
-      "source": "viada-web"
+      "city": "Panevėžys",
+      "lat": 55.738756,
+      "lon": 24.310305,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Panevėžys, Pušaloto g. 193A",
-      "city": "",
-      "lat": 55.75316,
-      "lon": 24.312296,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kalvarija, Pelucmurgių k., Muitinės g. 35",
-      "city": "",
-      "lat": 54.3392,
-      "lon": 23.163159,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šalčininkų r., Jašiūnai, Lydos g. 13",
-      "city": "",
-      "lat": 54.439646,
-      "lon": 25.327296,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Zarasų r., Juodalaukių k.",
-      "city": "",
-      "lat": 55.717891,
-      "lon": 26.21375,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Anykščiai, A. Vienuolio g. 34",
-      "city": "",
-      "lat": 55.521814,
-      "lon": 25.086034,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kretinga, Kretingsodžio k.",
-      "city": "",
-      "lat": 55.896081,
-      "lon": 21.220954,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Rokiškis, Žemaitės g. 2C",
-      "city": "",
-      "lat": 55.934343,
-      "lon": 25.585701,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kretingalė, Klaipėdos g. 1A",
-      "city": "",
-      "lat": 55.827582,
-      "lon": 21.185074,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kuršėnai, Vilniaus g. 38A",
-      "city": "",
-      "lat": 56.000001,
-      "lon": 22.947693,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Mažeikiai, Montuotojų g. 2A",
-      "city": "",
-      "lat": 56.315942,
-      "lon": 22.302418,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Molėtų r., Gojaus k., Utenos g. 16",
-      "city": "",
-      "lat": 55.214689,
-      "lon": 25.437878,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Pabradė, Vilniaus g. 116B",
-      "city": "",
-      "lat": 54.975126,
-      "lon": 25.745001,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Pakruojis, Vytauto Didžiojo g. 98",
-      "city": "",
-      "lat": 55.98042,
-      "lon": 23.857616,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Pasvalio r., Brazdigalos k. 1",
-      "city": "",
-      "lat": 56.042226,
-      "lon": 24.378448,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Pasvalys, Vilniaus g. 50",
-      "city": "",
-      "lat": 56.055978,
-      "lon": 24.407271,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Plungė, J. Tumo-Vaižganto g. 102",
-      "city": "",
-      "lat": 55.902952,
-      "lon": 21.830134,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Prienai, Mačiūnų k., Kauno pl. 40",
-      "city": "",
-      "lat": 54.659001,
-      "lon": 23.947111,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Raseinių r., Viduklės sen., Vejukų k. 5",
-      "city": "",
-      "lat": 55.385937,
-      "lon": 22.901688,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiaulių r., Draugystės 2 , Kužiai",
-      "city": "",
-      "lat": 55.979081,
-      "lon": 23.136134,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šilutė, Tilžės g. 59",
-      "city": "",
-      "lat": 55.34274,
-      "lon": 21.496553,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vievis, Kauno g. 55A",
-      "city": "",
-      "lat": 54.775194,
-      "lon": 24.810293,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Skuodas, Vilniaus g. 50",
-      "city": "",
-      "lat": 56.270144,
-      "lon": 21.547151,
-      "source": "viada-web"
+      "city": "Panevėžys",
+      "lat": 55.753222,
+      "lon": 24.312172,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Tauragė, Pramonės g. 1",
-      "city": "",
-      "lat": 55.240879,
-      "lon": 22.305234,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Telšiai, Pramonės g. 2",
-      "city": "",
-      "lat": 55.993413,
-      "lon": 22.240148,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Ukmergės r., Dukstynos k., Vytauto g. 131",
-      "city": "",
-      "lat": 55.269227,
-      "lon": 24.810176,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Alytaus r., Daugų k., Neveiglo g. 25",
-      "city": "",
-      "lat": 54.366827,
-      "lon": 24.337458,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Ukmergė, Žiedo g. 15",
-      "city": "",
-      "lat": 55.245907,
-      "lon": 24.743056,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Utena, Gedimino k., Vyturio g. 2",
-      "city": "",
-      "lat": 55.477844,
-      "lon": 25.581493,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilkaviškis, Vytauto g. 105",
-      "city": "",
-      "lat": 54.647593,
-      "lon": 23.029146,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Visaginas, Statybininkų g. 1",
-      "city": "",
-      "lat": 55.594607,
-      "lon": 26.438792,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Molėtai, Vilniaus g. 101",
-      "city": "",
-      "lat": 55.223871,
-      "lon": 25.405884,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Liepkalnio g. 128A",
-      "city": "",
-      "lat": 54.647457,
-      "lon": 25.304067,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilniaus r., Avižieniai, Ožiarūčių g. 1A",
-      "city": "",
-      "lat": 54.76388,
-      "lon": 25.19763,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Verkių g. 52",
-      "city": "",
-      "lat": 54.721488,
-      "lon": 25.295135,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Gariūnų g. 16A",
-      "city": "",
-      "lat": 54.667155,
-      "lon": 25.17435,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vilnius, Justiniškių g. 12",
-      "city": "",
-      "lat": 54.702535,
-      "lon": 25.218837,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Vievis, Kauno g. 26",
-      "city": "",
-      "lat": 54.771212,
-      "lon": 24.820776,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šilalės r. sav., Traksėdžio sen., Kuodaičių k.",
-      "city": "",
-      "lat": 55.568675,
-      "lon": 22.1775,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Baltijos g. 90B",
-      "city": "",
-      "lat": 54.917943,
-      "lon": 23.873742,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Biruliškių pl. 18A",
-      "city": "",
-      "lat": 54.911393,
-      "lon": 24.021123,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Didžioji g. 84",
-      "city": "",
-      "lat": 54.855157,
-      "lon": 24.013174,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, A. Juozapavičiaus pr. 90",
-      "city": "",
-      "lat": 54.879029,
-      "lon": 23.933678,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Utena, Pramonės g. 23",
-      "city": "",
-      "lat": 55.490155,
-      "lon": 25.650845,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Marijampolės pl. 29",
-      "city": "",
-      "lat": 54.849536,
-      "lon": 23.966766,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Miežėnų g. 18",
-      "city": "",
-      "lat": 54.917558,
-      "lon": 23.863454,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Švenčionių r., Kaltanėnai, Utenos g. 1",
-      "city": "",
-      "lat": 55.255178,
-      "lon": 25.990643,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Ateities pl. 105",
-      "city": "",
-      "lat": 54.927483,
-      "lon": 24.043117,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Pramonės pr. 44",
-      "city": "",
-      "lat": 54.927182,
-      "lon": 23.974693,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kaunas, Veiverių g. 117",
-      "city": "",
-      "lat": 54.884491,
-      "lon": 23.89482,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kauno r., Zapyškis, Vytauto g. 20A",
-      "city": "",
-      "lat": 54.927013,
-      "lon": 23.662037,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Klaipėda, Nemuno g. 139",
-      "city": "",
-      "lat": 55.675209,
-      "lon": 21.153005,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Kretinga, Vytauto g. 163",
-      "city": "",
-      "lat": 55.890543,
-      "lon": 21.278423,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Šiaulių r., Aukštelkės k. Ilgoji g. 1",
-      "city": "",
-      "lat": 55.881956,
-      "lon": 23.205613,
-      "source": "viada-web"
-    },
-    {
-      "network": "Viada",
-      "address": "Utena, Metalo g. 8",
-      "city": "",
-      "lat": 55.497257,
-      "lon": 25.630563,
-      "source": "viada-web"
+      "city": "Tauragė",
+      "lat": 55.240848,
+      "lon": 22.305187,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Švenčionys, Vilniaus g. 50A",
-      "city": "",
-      "lat": 55.125425,
-      "lon": 26.145594,
-      "source": "viada-web"
+      "city": "Švenčionys",
+      "lat": 55.1255,
+      "lon": 26.145306,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Švenčionių r., Švenčionėliai, Žemutinė g. 51A",
-      "city": "",
-      "lat": 55.16851,
-      "lon": 26.015011,
-      "source": "viada-web"
+      "address": "Pasvalys, Vilniaus g. 50",
+      "city": "Pasvalys",
+      "lat": 56.05599,
+      "lon": 24.407427,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Širvintos, Plento g. 4",
-      "city": "",
-      "lat": 55.045727,
-      "lon": 24.942613,
-      "source": "viada-web"
+      "address": "Elektrėnai, Elektrinės g. 6",
+      "city": "Elektrėnai",
+      "lat": 54.784573,
+      "lon": 24.654176,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Anykščiai, Piliakalnio g. 9",
-      "city": "",
-      "lat": 55.541219,
-      "lon": 25.134763,
-      "source": "viada-web"
+      "address": "Pakruojis, Vytauto Didžiojo g. 98",
+      "city": "Pakruojis",
+      "lat": 55.98039,
+      "lon": 23.857805,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Visaginas, Taikos pr. 23B",
-      "city": "",
-      "lat": 55.594795,
-      "lon": 26.456705,
-      "source": "viada-web"
+      "address": "Vievis, Kauno g. 55A",
+      "city": "Vievis",
+      "lat": 54.775231,
+      "lon": 24.810208,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Prienų r., Grigaliūnų k. 11",
-      "city": "",
-      "lat": 54.713978,
-      "lon": 23.64982,
-      "source": "viada-web"
+      "address": "Kaunas, Biruliškių g. 18A",
+      "city": "Kaunas",
+      "lat": 54.91169,
+      "lon": 24.021818,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Dariaus ir Girėno g. 30A",
+      "city": "Vilnius",
+      "lat": 54.652882,
+      "lon": 25.272116,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kėdainių r., Gudžiūnų k., Baisogalos g. 5",
+      "city": "Kėdainių r., Gudžiūnų k.",
+      "lat": 55.518636,
+      "lon": 23.773689,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Ukmergės r., Šventupės k., Beržų g. 13",
+      "city": "Ukmergės r., Šventupės k.",
+      "lat": 55.32017,
+      "lon": 24.8747,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vievis, Kauno g. 26A",
+      "city": "Vievis",
+      "lat": 54.771261,
+      "lon": 24.820701,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kauno r., Margavos k.",
+      "city": "Kauno r., Margavos k.",
+      "lat": 54.959361,
+      "lon": 24.039192,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Gariūnų g. 16A",
+      "city": "Vilnius",
+      "lat": 54.66727,
+      "lon": 25.17402,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kauno r. Kampiškių k., Baltijos g. 41",
+      "city": "Kauno r. Kampiškių k.",
+      "lat": 54.842329,
+      "lon": 23.848586,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Šiaulių r., Ginkūnų k., Aušros g. 26",
-      "city": "",
-      "lat": 55.956317,
-      "lon": 23.342812,
-      "source": "viada-web"
+      "city": "Šiaulių r., Ginkūnų k.",
+      "lat": 55.956211,
+      "lon": 23.342773,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Panevėžio r., Krekenava, Tilto g. 35",
-      "city": "",
-      "lat": 55.541632,
-      "lon": 24.107633,
-      "source": "viada-web"
+      "address": "Kuršukų k., Kelmės r., Plento g. 1",
+      "city": "Kuršukų k., Kelmės r.",
+      "lat": 55.618409,
+      "lon": 22.901379,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Kauno r., Ilgakiemio k., Prienų g. 22",
-      "city": "",
-      "lat": 54.774119,
-      "lon": 23.889722,
-      "source": "viada-web"
+      "address": "Švenčionių r., Švenčionėliai, Žemutinė g. 51A",
+      "city": "Švenčionių r., Švenčionėliai",
+      "lat": 55.168589,
+      "lon": 26.014965,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Molėtų r., Čiulėnų k., Smėlinkos vs. 1",
+      "city": "Molėtų r., Čiulėnų k.",
+      "lat": 55.264312,
+      "lon": 25.490177,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, P. Lukšio g. 66A",
+      "city": "Kaunas",
+      "lat": 54.92493,
+      "lon": 23.942566,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kretingalė, Klaipėdos g. 1A",
+      "city": "Kretingalė",
+      "lat": 55.827491,
+      "lon": 21.185085,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Liepkalnio g. 128A",
+      "city": "Vilnius",
+      "lat": 54.647488,
+      "lon": 25.303844,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Panevėžys, Ramygalos g. 155",
-      "city": "",
-      "lat": 55.703742,
-      "lon": 24.38079,
-      "source": "viada-web"
+      "city": "Panevėžys",
+      "lat": 55.70396,
+      "lon": 24.380958,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiaulių r., Kuršėnai, Vilniaus g. 38A",
+      "city": "Šiaulių r., Kuršėnai",
+      "lat": 55.999972,
+      "lon": 22.947613,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kretinga, Vytauto g. 163",
+      "city": "Kretinga",
+      "lat": 55.890565,
+      "lon": 21.278297,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Ukmergė, Žiedo g. 15",
+      "city": "Ukmergė",
+      "lat": 55.245955,
+      "lon": 24.743035,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Miežėnų g. 18",
+      "city": "Kaunas",
+      "lat": 54.917625,
+      "lon": 23.863202,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Molėtai, Vilniaus g. 101",
+      "city": "Molėtai",
+      "lat": 55.223919,
+      "lon": 25.405592,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Molėtų r., Gojaus k., Utenos g. 16",
+      "city": "Molėtų r., Gojaus k.",
+      "lat": 55.214635,
+      "lon": 25.437845,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiauliai, Užmiesčio g. 2",
+      "city": "Šiauliai",
+      "lat": 55.922698,
+      "lon": 23.357951,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilniaus r., Avižienių k., Ožiarūčių g. 1A",
+      "city": "Vilniaus r.,  Avižienių k.",
+      "lat": 54.763986,
+      "lon": 25.196503,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Pilaitės pr. 28",
+      "city": "Vilnius",
+      "lat": 54.701109,
+      "lon": 25.203649,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Jonava, Darbininkų g. 4D",
+      "city": "Jonava",
+      "lat": 55.093745,
+      "lon": 24.28268,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Utena, Pramonės g. 23",
+      "city": "Utena",
+      "lat": 55.490089,
+      "lon": 25.650927,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Naugarduko g. 74",
+      "city": "Vilnius",
+      "lat": 54.671112,
+      "lon": 25.262265,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kupiškio r., Kerelių k. 1A",
+      "city": "Kupiškio r., Kerelių k. 1A",
+      "lat": 55.856593,
+      "lon": 25.173694,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kalvarijos r., Pelucmurgių k., Muitinės g. 35",
+      "city": "Kalvarijos r., Pelucmurgių k.",
+      "lat": 54.339823,
+      "lon": 23.163092,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Ateities g. 17B",
+      "city": "Vilnius",
+      "lat": 54.735665,
+      "lon": 25.258576,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Islandijos pl. 61A",
+      "city": "Kaunas",
+      "lat": 54.933504,
+      "lon": 23.968469,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kauno r., Zapyškis, Vytauto g. 20A",
+      "city": "Kauno r., Zapyškis",
+      "lat": 54.926974,
+      "lon": 23.661985,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Švenčionių r., Pabradė, Vilniaus g. 116B",
+      "city": "Švenčionių r., Pabradė",
+      "lat": 54.975125,
+      "lon": 25.744828,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Utenos r., Gedimino k., Vyturio g. 2",
+      "city": "Utenos r., Gedimino k.",
+      "lat": 55.477815,
+      "lon": 25.581478,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžio r., Krekenava, Tilto g. 35",
+      "city": "Panevėžio r., Krekenava",
+      "lat": 55.541634,
+      "lon": 24.107564,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Širvintos, Plento g. 4",
+      "city": "Širvintos",
+      "lat": 55.045712,
+      "lon": 24.942578,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Pilaitės pr. 13",
+      "city": "Vilnius",
+      "lat": 54.703376,
+      "lon": 25.20448,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šilalės r. sav., Kuodaičių k.",
+      "city": "Šilalės r. sav., Kuodaičių k.",
+      "lat": 55.568731,
+      "lon": 22.17778,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Raudondvario pl. 288",
+      "city": "Kaunas",
+      "lat": 54.921287,
+      "lon": 23.810526,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžio r., Tičkūnų k., Tičkūnų g. 31",
+      "city": "Panevėžio r.,  Tičkūnų k.",
+      "lat": 55.778833,
+      "lon": 24.364704,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Anykščiai, A. Vienuolio g. 34",
+      "city": "Anykščiai",
+      "lat": 55.521712,
+      "lon": 25.086177,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėda, Taikos pr. 70A-1",
+      "city": "Klaipėda",
+      "lat": 55.68327,
+      "lon": 21.160515,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Veiverių g. 124B",
+      "city": "Kaunas",
+      "lat": 54.883351,
+      "lon": 23.893813,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Prienų r., Grigaliūnų kaimas 11",
+      "city": "Prienų r.,  Grigaliūnų kaimas 11",
+      "lat": 54.714008,
+      "lon": 23.649542,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Saltoniškių g. 12",
+      "city": "Vilnius",
+      "lat": 54.699164,
+      "lon": 25.260159,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Kirtimų g. 29",
+      "city": "Vilnius",
+      "lat": 54.633251,
+      "lon": 25.15091,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kalvarija, Dariaus ir Girėno g. 81",
+      "city": "Kalvarija",
+      "lat": 54.424433,
+      "lon": 23.231997,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiaulių r., Aukštelkės k., Ilgoji g. 1",
+      "city": "Šiaulių r., Aukštelkės k.",
+      "lat": 55.881843,
+      "lon": 23.205421,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Tauragė, Dariaus ir Girėno g. 138A",
+      "city": "Tauragė",
+      "lat": 55.266502,
+      "lon": 22.311472,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Ignalina, Turistų g. 28A",
+      "city": "Ignalina",
+      "lat": 55.33896,
+      "lon": 26.145555,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžys, Senamiesčio g. 116A",
+      "city": "Panevėžys",
+      "lat": 55.748562,
+      "lon": 24.3932,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Raseinių r., Vejukų k. 5",
+      "city": "Raseinių r., Vejukų k. 5",
+      "lat": 55.386564,
+      "lon": 22.901335,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Ozo g. 12",
+      "city": "Vilnius",
+      "lat": 54.713645,
+      "lon": 25.277174,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Anykščiai, Piliakalnio g. 9",
+      "city": "Anykščiai",
+      "lat": 55.541219,
+      "lon": 25.134763,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Ukmergės r., Dukstynos k., Vytauto g. 131",
+      "city": "Ukmergės r.,  Dukstynos k.",
+      "lat": 55.269172,
+      "lon": 24.810264,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Visaginas, Statybininkų g. 1",
+      "city": "Visaginas",
+      "lat": 55.594491,
+      "lon": 26.438611,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Elektrėnai, Dubijos g. 36",
+      "city": "Elektrėnai",
+      "lat": 54.78679,
+      "lon": 24.713959,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Varėnos r., Valkininkai, Vilniaus g. 6",
+      "city": "Varėnos r., Valkininkai",
+      "lat": 54.364895,
+      "lon": 24.837377,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Mažeikiai, Žemaitijos g. 75",
+      "city": "Mažeikiai",
+      "lat": 56.300281,
+      "lon": 22.360747,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Didžioji g. 84",
+      "city": "Kaunas",
+      "lat": 54.855161,
+      "lon": 24.013276,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Rokiškis, Panevėžio g. 5",
+      "city": "Rokiškis",
+      "lat": 55.944646,
+      "lon": 25.585552,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kauno r., Kumpių k., Verslo g. 13A",
+      "city": "Kauno r., Kumpių k.",
+      "lat": 54.959077,
+      "lon": 23.867226,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Telšiai, Pramonės g. 2A",
+      "city": "Telšiai",
+      "lat": 55.993205,
+      "lon": 22.24032,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Grigiškės, Kovo 11-osios g. 75",
+      "city": "Grigiškės",
+      "lat": 54.669219,
+      "lon": 25.104721,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžys, Navadolio g. 31",
+      "city": "Panevėžys",
+      "lat": 55.71442,
+      "lon": 24.335199,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėdos r., Gargždai, Vilniaus pl. 65",
+      "city": "Klaipėdos r., Gargždai",
+      "lat": 55.732192,
+      "lon": 21.375968,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Alytus, Ulonų g. 33B",
+      "city": "Alytus",
+      "lat": 54.384646,
+      "lon": 24.050163,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Plungė, J. Tumo-Vaižganto g. 102",
+      "city": "Plungė",
+      "lat": 55.903047,
+      "lon": 21.830289,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Biržai, Pasvalio g. 1B",
-      "city": "",
-      "lat": 56.202143,
-      "lon": 24.737832,
-      "source": "viada-web"
+      "city": "Biržai",
+      "lat": 56.202034,
+      "lon": 24.737765,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Plungė, Žaltakalnio g. 10",
-      "city": "",
-      "lat": 55.898651,
-      "lon": 21.840158,
-      "source": "viada-web"
+      "address": "Kaunas, Pramonės pr. 44",
+      "city": "Kaunas",
+      "lat": 54.927182,
+      "lon": 23.974693,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
-      "address": "Panevėžio r., Šilagalis, Aplinkkelio g. 5",
-      "city": "",
-      "lat": 55.670113,
-      "lon": 24.349612,
-      "source": "viada-web"
+      "address": "Vilnius, Laisvės pr. 8",
+      "city": "Vilnius",
+      "lat": 54.674222,
+      "lon": 25.222734,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Rokiškis, Žemaitės g. 2C",
+      "city": "Rokiškis",
+      "lat": 55.934168,
+      "lon": 25.58568,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, T. Masiulio g. 22B",
+      "city": "Kaunas",
+      "lat": 54.880954,
+      "lon": 24.009885,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šalčininkų r., Jašiūnai, Lydos g. 13",
+      "city": "Šalčininkų r.,  Jašiūnai",
+      "lat": 54.439654,
+      "lon": 25.327381,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Lazdijai, Turistų g. 32",
+      "city": "Lazdijai",
+      "lat": 54.228722,
+      "lon": 23.528346,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kretingos r., Kretingsodžio k.",
+      "city": "Kretingos r., Kretingsodžio k.",
+      "lat": 55.896035,
+      "lon": 21.220972,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Pasvalio r., Brazdigalos k. 1",
+      "city": "Pasvalio r.,  Brazdigalos k. 1",
+      "lat": 56.04215,
+      "lon": 24.378387,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Statybininkų g. 3A",
+      "city": "Kaunas",
+      "lat": 54.920176,
+      "lon": 23.948821,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Marijampolės pl. 29",
+      "city": "Kaunas",
+      "lat": 54.849398,
+      "lon": 23.966899,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžio r., Šilagalio k., Panevėžio aplinkl. 5",
+      "city": "Panevėžio r., Šilagalio k.",
+      "lat": 55.670498,
+      "lon": 24.349548,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kazlų Rūdos r., Ąžuolų Būdos k., Marijampolės g. 53",
+      "city": "Kazlų Rūdos r.,  Ąžuolų Būdos k.",
+      "lat": 54.698157,
+      "lon": 23.517623,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Olandų g. 57",
+      "city": "Vilnius",
+      "lat": 54.682038,
+      "lon": 25.313844,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kupiškis, Pergalės g. 15",
+      "city": "Kupiškis",
+      "lat": 55.844576,
+      "lon": 24.979033,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Skuodas, Vilniaus g. 50",
+      "city": "Skuodas",
+      "lat": 56.269993,
+      "lon": 21.547185,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Alytaus r., Daugų k., Neveiglo g. 25",
+      "city": "Alytaus r., Daugų k.",
+      "lat": 54.366827,
+      "lon": 24.337458,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Prienų r., Mačiūnų k., Kauno pl. 40",
+      "city": "Prienų r., Mačiūnų k.",
+      "lat": 54.658995,
+      "lon": 23.947149,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiauliai, Gegužių g. 26",
+      "city": "Šiauliai",
+      "lat": 55.905374,
+      "lon": 23.260143,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Utena, Metalo g. 8",
+      "city": "Utena",
+      "lat": 55.497116,
+      "lon": 25.63066,
+      "source": "fscc-api"
     },
     {
       "network": "Viada",
       "address": "Kelmė, Kęstučio g. 1B",
-      "city": "",
-      "lat": 55.633679,
-      "lon": 22.942879,
-      "source": "viada-web"
+      "city": "Kelmė",
+      "lat": 55.634793,
+      "lon": 22.945431,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Ateities pl. 105",
+      "city": "Kaunas",
+      "lat": 54.927366,
+      "lon": 24.042995,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Marvelės g. 132",
+      "city": "Kaunas",
+      "lat": 54.903986,
+      "lon": 23.835662,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžio r., Ramygala, Vienkiemio g. 1B",
+      "city": "Panevėžio r., Ramygala",
+      "lat": 55.521156,
+      "lon": 24.312733,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiaulių r., Kužiai, Draugystės g. 2",
+      "city": "Šiaulių r., Kužiai",
+      "lat": 55.979151,
+      "lon": 23.136246,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilkaviškis, Vytauto g. 105",
+      "city": "Vilkaviškis",
+      "lat": 54.647662,
+      "lon": 23.029146,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėdos r., Sudmantų k., Vilniaus pl. 6",
+      "city": "Klaipėdos r., Sudmantų k.",
+      "lat": 55.70433,
+      "lon": 21.221737,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Alytus, Naujoji g. 27",
+      "city": "Alytus",
+      "lat": 54.414001,
+      "lon": 24.01002,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Justiniškių g. 12",
+      "city": "Vilnius",
+      "lat": 54.70256,
+      "lon": 25.219027,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kėdainių r., Dotnuva, Tilto g. 2A",
+      "city": "Kėdainių r., Dotnuva",
+      "lat": 55.374762,
+      "lon": 23.880889,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kelmės r., Tytuvėnai, Žemaitės g. 14",
+      "city": "Kelmės r., Tytuvėnai",
+      "lat": 55.594122,
+      "lon": 23.179608,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžys, Ramygalos g. 186G",
+      "city": "Panevėžys",
+      "lat": 55.709147,
+      "lon": 24.37348,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiauliai, J. Basanavičiaus g. 122A",
+      "city": "Šiauliai",
+      "lat": 55.954674,
+      "lon": 23.316153,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Trakų r., Aukštųjų Semeniukų k., Logistikos g. 9",
+      "city": "Trakų r.,  Aukštųjų Semeniukų k.",
+      "lat": 54.702086,
+      "lon": 25.009349,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėda, Nemuno g. 139",
+      "city": "Klaipėda",
+      "lat": 55.675209,
+      "lon": 21.153004,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiauliai, Dubijos g. 1C",
+      "city": "Šiauliai",
+      "lat": 55.926382,
+      "lon": 23.30745,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Zarasų r., Juodalaukių k. 2",
+      "city": "Zarasų r., Juodalaukių k. 2",
+      "lat": 55.717778,
+      "lon": 26.213765,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Visaginas, Taikos pr. 23B",
+      "city": "Visaginas",
+      "lat": 55.59488,
+      "lon": 26.456496,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, A. Juozapavičiaus pr. 90",
+      "city": "Kaunas",
+      "lat": 54.878612,
+      "lon": 23.934291,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Karaliaus Mindaugo pr. 54",
+      "city": "Kaunas",
+      "lat": 54.887367,
+      "lon": 23.921299,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kauno r., Giraitės k., Automagistralės g. 4",
+      "city": "Kauno r., Giraitės k.",
+      "lat": 54.959029,
+      "lon": 23.863348,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Veiverių g. 117",
+      "city": "Kaunas",
+      "lat": 54.866526,
+      "lon": 23.889264,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Švenčionių r., Kaltanėnai, Utenos g. 1",
+      "city": "Švenčionių r., Kaltanėnai",
+      "lat": 55.255185,
+      "lon": 25.990675,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Vilkpėdės g. 2",
+      "city": "Vilnius",
+      "lat": 54.665035,
+      "lon": 25.246332,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kauno r., Ilgakiemio k., Prienų g. 22",
+      "city": "Kauno r., Ilgakiemio k.",
+      "lat": 54.774101,
+      "lon": 23.889748,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Joniškis, Vilniaus g. 51",
+      "city": "Joniškis",
+      "lat": 56.224624,
+      "lon": 23.601087,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šiauliai, Tilžės g. 274",
+      "city": "Šiauliai",
+      "lat": 55.944079,
+      "lon": 23.331112,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaišiadorys, Gedimino g. 135",
+      "city": "Kaišiadorys",
+      "lat": 54.855176,
+      "lon": 24.441932,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, K. Baršausko g. 64",
+      "city": "Kaunas",
+      "lat": 54.897563,
+      "lon": 23.95808,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Ateities pl. 37A",
+      "city": "Kaunas",
+      "lat": 54.918186,
+      "lon": 24.03998,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Marijampolė, Geležinkelio g. 5",
+      "city": "Marijampolė",
+      "lat": 54.554229,
+      "lon": 23.362244,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Mažeikiai, Montuotojų g. 2A",
+      "city": "Mažeikiai",
+      "lat": 56.315904,
+      "lon": 22.302419,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Sodų g. 22",
+      "city": "Vilnius",
+      "lat": 54.669536,
+      "lon": 25.279165,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Šilutė, Tilžės g. 59",
+      "city": "Šilutė",
+      "lat": 55.342928,
+      "lon": 21.496704,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Biržai, Parodos g. 2",
+      "city": "Biržai",
+      "lat": 56.201297,
+      "lon": 24.748846,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Marijampolė, J. Ambrazevičiaus-Brazaičio g. 2",
+      "city": "Marijampolė",
+      "lat": 54.567736,
+      "lon": 23.339448,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Panevėžys, Venslaviškio g. 16",
+      "city": "Panevėžys",
+      "lat": 55.736825,
+      "lon": 24.387146,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėda, Priestočio g. 28",
+      "city": "Klaipėda",
+      "lat": 55.719228,
+      "lon": 21.141141,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Nemenčinės pl. 5",
+      "city": "Vilnius",
+      "lat": 54.72644,
+      "lon": 25.326443,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėda, Liepojos g. 242",
+      "city": "Klaipėda",
+      "lat": 55.753758,
+      "lon": 21.131369,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Kaunas, Baltijos g. 90B",
+      "city": "Kaunas",
+      "lat": 54.917942,
+      "lon": 23.873741,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Plungė, Žaltakalnio g. 10",
+      "city": "Plungė",
+      "lat": 55.898564,
+      "lon": 21.840054,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Vilnius, Verkių g. 52",
+      "city": "Vilnius",
+      "lat": 54.721552,
+      "lon": 25.295063,
+      "source": "fscc-api"
+    },
+    {
+      "network": "Viada",
+      "address": "Klaipėda, Šilutės pl. 52",
+      "city": "Klaipėda",
+      "lat": 55.681724,
+      "lon": 21.18516,
+      "source": "fscc-api"
     }
   ]
 }

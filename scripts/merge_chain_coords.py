@@ -192,6 +192,10 @@ def main():
 
     by_net = {}
     for c in directory:
+        # A LEA-only addition goes through apply_portal_coords below. It
+        # cannot corroborate its own location or displace a precise pin.
+        if c.get("source") == "lea-portal":
+            continue
         by_net.setdefault(c["network"], []).append(c)
 
     stations = lea["stations"]

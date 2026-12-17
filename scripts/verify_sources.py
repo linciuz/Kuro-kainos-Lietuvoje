@@ -497,6 +497,58 @@ def check_chain(now):
     age_h = (now - gen).total_seconds() / 3600
     if age_h > 96:
         fail(src, f"chain_stations.json generated {age_h:.0f}h ago (>96h) - daily refresh failing.")
+    # Other operators' successful downloads must not conceal a silent outage.
+    # This file provides optional coordinates. Keep validated old points
+    # through a brief failure and report which operator is affected.
+    health = d.get("source_health", {})
+    for name in ("Baltic Petroleum", "Viada", "Emsi", "Neste", "Circle K"):
+        state = health.get(name, {})
+        count = sum(s.get("network") == name for s in d.get("stations", []))
+        if not count or state.get("count") != count:
+            fail(src, f"{name}: directory missing or count mismatch ({count} rows).")
+            continue
+        mode = state.get("mode")
+        if mode not in ("direct", "lea", "cached"):
+            fail(src, f"{name}: no valid source mode.")
+            continue
+        if mode == "lea" or (mode == "cached" and state.get("lea_checked_utc")):
+            # FSCC can refuse hosted runners. A live LEA listing can verify
+            # coverage, but cannot renew the age of an operator's own pins.
+            try:
+                checked = parse_utc(state["lea_checked_utc"])
+                submitted = parse_utc(state["lea_submitted_utc"])
+                last = parse_utc(state["last_success_utc"]) if state.get("last_success_utc") else None
+                age = (now - checked).total_seconds() / 3600
+                counts = [state[k] for k in ("lea_exact", "lea_nearby_unconfirmed", "lea_added")]
+                added = sum(s.get("network") == name and s.get("source") == "lea-portal"
+                            for s in d["stations"])
+                if (name not in ("Baltic Petroleum", "Viada")
+                        or not all(type(n) is int and n >= 0 for n in counts)
+                        or sum(counts) != state["lea_count"] or added != state["lea_added"]
+                        or state["lea_count"] < max(80 if name == "Baltic Petroleum" else 120,
+                                                    0.9 * (count - added))
+                        or (last and last > now + dt.timedelta(minutes=6))
+                        or (mode == "lea" and not dt.timedelta(0) <= gen - checked <= dt.timedelta(hours=1))
+                        or not dt.timedelta(0) <= checked - submitted <= dt.timedelta(hours=96)
+                        or not -0.1 <= age <= 96):
+                    raise ValueError("coverage, counts or timestamps")
+            except (KeyError, AttributeError, TypeError, ValueError) as exc:
+                fail(src, f"{name}: invalid or stale LEA directory ({exc}).")
+                continue
+            if mode == "cached":
+                warn(src, f"{name}: relying on cached LEA listings from {age:.0f}h ago.")
+            elif not last or now - last > dt.timedelta(days=21):
+                warn(src, f"{name}: current LEA coverage, direct coordinates over 21 days old or absent.")
+            continue
+        try:
+            age = (now - parse_utc(state["last_success_utc"])).total_seconds() / 3600
+        except (KeyError, AttributeError, TypeError, ValueError):
+            fail(src, f"{name}: missing or invalid last operator observation.")
+            continue
+        if age < -0.1 or age > 21 * 24:
+            fail(src, f"{name}: last operator observation {age:.0f}h ago, outside freshness limits.")
+        elif state.get("mode") == "cached" or age > 96:
+            warn(src, f"{name}: keeping {count} stations, last operator observation {age:.0f}h ago.")
     ls = d.get("last_success_utc")
     if ls:
         try:
