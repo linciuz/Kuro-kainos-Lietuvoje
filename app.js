@@ -1703,6 +1703,10 @@ function evStatus(c) {
 }
 
 function evStatusLabel(st, c) {
+    if (st.m > 1440 && st.s === "available") return "⚪ " + t("ev_last_free", { a: st.a, t: st.t });
+    if (st.m > 1440 && st.s === "down" && c?.operator === "Ignitis, UAB" &&
+        c.source === "vialietuva-ocpi" && c.name?.endsWith("(decommissioned)") &&
+        !c.ignitis_service && st.t === c.sockets) return "⚫ " + t("ev_marked_retired");
     const m = {
         available: ["🟢", t("ev_status_free", { a: st.a, t: st.t })],
         busy:      ["🔴", t("ev_status_busy", { t: st.t })],
@@ -1715,7 +1719,8 @@ function evStatusLabel(st, c) {
 function evStatusBadge(c) {
     const st = evStatus(c);
     if (!st) return "";
-    const badge = `<span class="ev-status ev-${st.s}">${esc(evStatusLabel(st, c))}</span>`;
+    const color = st.m > 1440 ? "unknown" : st.s;
+    const badge = `<span class="ev-status ev-${color}">${esc(evStatusLabel(st, c))}</span>`;
     if (st.checked) {
         const time = new Date(st.checked).toLocaleTimeString("lt-LT", { hour: "2-digit", minute: "2-digit" });
         const detail = "Via Lietuva · " + t("ev_updated_ago", { ago: agoMin(st.viaAge) });
@@ -1729,7 +1734,20 @@ function evStatusBadge(c) {
         "Enefit, UAB": ["Enefit", "https://account.enefitvolt.com/findCharger"],
     }[c.operator];
     const hint = `<span class="ev-stale" title="${escAttr(t("ev_stale_hint"))}">⚠️ ${esc(t("ev_updated_ago", { ago: agoMin(st.m) }))}</span>`;
-    return badge + " " + hint + (link ? ` <small><a href="${link[1]}" target="_blank" rel="noopener noreferrer">${link[0]}</a></small>` : "");
+    let service = "";
+    if (c.ignitis_service && c.operator === "Ignitis, UAB" && c.source === "vialietuva-ocpi" && st.t === c.sockets) {
+        const { ignitis, ocpi } = EV.source_health || {};
+        const age = (Date.now() - Date.parse(ignitis?.last_success_utc)) / 60000;
+        if (ignitis?.live === true && ocpi?.live === true && ignitis.last_success_utc === ocpi.last_success_utc &&
+            age >= 0 && age < 1440) {
+            const operating = c.ignitis_service === "in_operation" && ["available", "unknown"].includes(st.s);
+            const repair = c.ignitis_service === "under_repair" && st.s === "down";
+            if (operating || repair) {
+                service = " · " + esc(t(operating ? "ev_site_operating" : "ev_site_repair", { ago: agoMin(age) }));
+            }
+        }
+    }
+    return badge + " " + hint + (link ? ` <small><a href="${link[1]}" target="_blank" rel="noopener noreferrer">${link[0]}</a>${service}</small>` : "");
 }
 
 // Latest user complaint for a charger ("broken" newer than any "ok" counter-report).
@@ -1885,15 +1903,16 @@ function evInfo(c) {
 function evAddress(c) {
     const addr = (c.address || "").trim();
     const city = (c.city || "").trim();
-    if (!addr || !city || addr.split(",").some(part => part.trim().toLowerCase() === city.toLowerCase())) return addr;
+    if (!addr || !city || /^(undefined|null)$/i.test(city) ||
+        addr.split(",").some(part => part.trim().toLowerCase() === city.toLowerCase())) return addr;
     return addr + ", " + city;
 }
 
 function evNav(c) {
     const ll = `${c.lat},${c.lon}`;
-    // Navigate by address when we have one; otherwise fall back to the exact
-    // coordinates so chargers with no street address still get directions.
-    const addr = encodeURIComponent(evAddress(c));
+    // A town, postal code or unnumbered street can send drivers far from the pin.
+    const numbered = /\d/.test((c.address || "").replace(/\b(?:LT[- ]?)?\d{5}\b/gi, ""));
+    const addr = numbered ? encodeURIComponent(evAddress(c)) : "";
     const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${addr || ll}`;
     const waze = addr ? `https://waze.com/ul?q=${addr}&navigate=yes` : `https://waze.com/ul?ll=${ll}&navigate=yes`;
     return `<a class="nav-btn nav-gmaps" href="${gmaps}" target="_blank" rel="noopener">🗺️ Google Maps</a>

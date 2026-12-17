@@ -31,6 +31,7 @@ import ssl
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 import requests
@@ -310,7 +311,38 @@ def active_locations(locations):
             yield {**loc, "evses": points}
 
 
-def fetch_ocpi(ignitis_rates=None, datex=None):
+def ignitis_site_status(site, pages, labels, services):
+    """Match the entire public station. Service state never implies a free socket."""
+    points = {}
+    for loc in pages:
+        coords = loc.get("coordinates") or {}
+        lat, lon = numeric(coords.get("latitude")), numeric(coords.get("longitude"))
+        if (loc.get("publish") is not True or (loc.get("operator") or {}).get("name") != "Ignitis, UAB"
+                or not lat or not lon or (round(lat, 6), round(lon, 6)) != (site["lat"], site["lon"])
+                or address_key(loc) != address_key(site)):
+            return None
+        for e in loc["evses"]:
+            uid = e.get("uid") or e.get("evse_id")
+            ref = e.get("physical_reference")
+            connectors = e.get("connectors") or []
+            if not uid or not ref or len(labels.get(ref, ())) != 1 or len(connectors) != 1:
+                return None
+            c = connectors[0]
+            watts = numeric(c.get("max_electric_power"))
+            if not watts or not c.get("id"):
+                return None
+            point = (ref, connector_type(c.get("standard")), watts / 1000)
+            if points.setdefault(uid, point) != point:
+                return None
+    match = services.get(frozenset(points.values()))
+    if match and len(points) == site["sockets"]:
+        address, coords, status = match
+        if address == address_key(site) and haversine(site["lat"], site["lon"], *coords) < 0.001:
+            return status
+    return None
+
+
+def fetch_ocpi(ignitis_rates=None, datex=None, services=None):
     now = dt.datetime.now(dt.timezone.utc)
     expiry_limit = (now + dt.timedelta(hours=96)).replace(microsecond=0).isoformat()
     tariffs = {}
@@ -327,10 +359,12 @@ def fetch_ocpi(ignitis_rates=None, datex=None):
     locations = list(active_locations(getj_paged(OCPI_LOCATIONS)))
     labels = {}
     owners = {}
+    ignitis_pages = {}
     for loc in locations:
         owner = (loc.get("country_code"), loc.get("party_id"))
         owners.setdefault(str(loc.get("id")), set()).add(owner)
         if owner == ("LT", "IGN"):
+            ignitis_pages.setdefault(str(loc.get("id")), []).append(loc)
             for e in loc.get("evses") or []:
                 for c in e.get("connectors") or []:
                     labels.setdefault(e.get("physical_reference"), set()).add(
@@ -448,13 +482,18 @@ def fetch_ocpi(ignitis_rates=None, datex=None):
                 rec["price"] = p if rec["price"] is None else min(p, rec["price"])
         rec["power_kw"] = max((row[1] for row in rows if row[1]), default=None)
         rec["sockets"] = len(rec.pop("_evses")) or None
+        pages = ignitis_pages.get(rec["ocpi_id"])
+        if services and pages:
+            status = ignitis_site_status(rec, pages, labels, services)
+            if status:
+                rec["ignitis_service"] = status
         out.append(rec)
     return out
 
 
 # --- Ignitis ON (largest LT network; per-connector €/kWh on its public map) ----
 
-def fetch_ignitis(rates=None, hidden=None):
+def fetch_ignitis(rates=None, hidden=None, services=None):
     req = urllib.request.Request(IGNITIS_MAP, headers={"User-Agent": UA_BROWSER, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=120, context=_CTX) as r:
         html = r.read().decode("utf-8", "replace")
@@ -462,6 +501,8 @@ def fetch_ignitis(rates=None, hidden=None):
     if not m:
         return []
     locs = ((json.loads(m.group(1)).get("ignitisChargingMap") or {}).get("locations")) or []
+    # Even hidden or foreign stations can make a connector label ambiguous.
+    label_counts = Counter(c.get("label") for loc in locs for c in loc.get("connectors") or [])
     out = []
     for loc in locs:
         ll = loc.get("latlng") or []
@@ -479,6 +520,12 @@ def fetch_ignitis(rates=None, hidden=None):
         comparable = (loc.get("is_partner") is False and not loc.get("is_sale")
                       and loc.get("visible", True) is True and loc.get("status", "in_operation") == "in_operation")
         conns = loc.get("connectors") or []
+        if (services is not None and loc.get("visible") is True and in_lt(lat, lon)
+                and loc.get("status") in ("in_operation", "under_repair") and address_key(loc) and conns):
+            points = frozenset((c.get("label"), connector_type(c.get("type")), numeric(c.get("power")))
+                               for c in conns)
+            if all(ref and label_counts[ref] == 1 and kind and kw for ref, kind, kw in points):
+                services[points] = (address_key(loc), (lat, lon), loc["status"])
         prices = [n for c in conns if (n := numeric(c.get("price"))) is not None]
         powers = [n for c in conns if (n := numeric(c.get("power")))]
         rows = []
@@ -667,15 +714,17 @@ def main(prices_only=False):
         return
     live = {}   # source -> did THIS run fetch it from the live upstream?
     ignitis_rates = {}
+    services = {}
     hidden = []
     try:
-        ignitis = fetch_ignitis(ignitis_rates, hidden)
+        ignitis = fetch_ignitis(ignitis_rates, hidden, services)
     except Exception as e:
         print(f"[warn] Ignitis fetch failed: {e}")
         ignitis = []
     live["ignitis"] = bool(ignitis)
     if not ignitis:
         ignitis_rates.clear()
+        services.clear()
         hidden.clear()
         ignitis = committed("ignitis")
         print(f"[warn] Ignitis empty — keeping {len(ignitis)} previously-committed Ignitis sites")
@@ -689,7 +738,7 @@ def main(prices_only=False):
         datex = {}
     live["datex"] = bool(datex)
     try:
-        ocpi = fetch_ocpi(ignitis_rates, datex)
+        ocpi = fetch_ocpi(ignitis_rates, datex, services)
         print(f"[ok] OCPI (official, live+price): {len(ocpi)} sites, "
               f"{sum(1 for c in ocpi if c['price'] is not None)} with €/kWh")
         for source in ("datex", "ignitis"):
@@ -703,6 +752,8 @@ def main(prices_only=False):
         raise ValueError("incomplete EV price refresh, keeping previous snapshot")
     if not ocpi:
         ocpi = committed("vialietuva-ocpi")
+        for site in ocpi:
+            site.pop("ignitis_service", None)
         if ocpi:
             print(f"[warn] OCPI empty — keeping {len(ocpi)} previously-committed OCPI sites")
 
@@ -784,7 +835,7 @@ def main(prices_only=False):
         "source": "Via Lietuva (OCPI + DATEX II) + Ignitis ON + OpenStreetMap",
         "attribution": "Via Lietuva (https://ev.vialietuva.lt/atviri-duomenys-1, "
                        "https://creativecommons.org/licenses/by/4.0/). Records filtered, "
-                       "grouped and matched with Ignitis ON connector rates. "
+                       "grouped and matched with Ignitis ON connector rates and site status. "
                        "OpenStreetMap contributors (https://www.openstreetmap.org/copyright).",
         "count": len(chargers),
         "ocpi_count": len(ocpi),
