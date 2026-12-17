@@ -51,11 +51,6 @@ app works exactly as before.
   for known charger IDs from [Enefit's map](https://account.enefitvolt.com/findCharger).
   Only extend the ID table after matching every active physical reference,
   position and socket count. An unsuccessful check leaves the stale warning.
-- `GET /directories/bp` and `GET /directories/viadalt` return the two public
-  operator directory snapshots. The existing weekday triggers populate them.
-  Only a complete, brand-checked response advances `fetched_utc`. Check
-  `status` and `checked_utc` separately. The daily collector tries each
-  operator directly before using a successful recent snapshot.
 - `POST /hit`   → increments the visitor counter, returns `{ total, today }`. The
   app calls this at most once per device per day.
 - `GET  /count` → reads `{ total, today }` WITHOUT incrementing (owner check:

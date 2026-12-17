@@ -51,7 +51,7 @@ FSCC = {
     "Baltic Petroleum": ("bp", "111703588", 80),
     "Viada": ("viadalt", "178715423", 120),
 }
-DIRECTORY_URL = "https://kk-reports.fuelis.workers.dev/directories/"
+LEA = os.path.join("data", "sources", "lea_portal.json")
 
 
 def parse_fscc(name, payload):
@@ -103,26 +103,88 @@ def require_complete(rows, previous):
     return rows
 
 
-def collect(name, fetch, previous, last_success, now):
+# LEA publishes operator-registered locations including franchisees. These are
+# directory records, not an independent correction for the same LEA map pin.
+LEA_BRANDS = {"Baltic Petroleum": {"baltic petroleum"}, "Viada": {"viada", "viada lt"}}
+
+
+def lea_directory(name, doc, previous, now):
+    if __package__:
+        from .merge_chain_coords import haversine, match_chain_addresses
+    else:
+        from merge_chain_coords import haversine, match_chain_addresses
+
+    checked = timestamp(doc["generated"])
+    stations = doc["stations"]
+    if (doc["source_url"] != "https://degalukainos.ena.lt/" or len(stations) != doc["count"]
+            or len(stations) < 500 or not dt.timedelta(0) <= now - checked <= dt.timedelta(minutes=30)):
+        raise ValueError("incomplete or stale LEA map")
+    selected = [s for s in stations if s["brand"].strip().casefold() in LEA_BRANDS[name]]
+    if len(selected) < max(FSCC[name][2], len(previous) * 0.9):
+        raise ValueError(f"only {len(selected)} LEA brand listings")
+
+    identities, points, recent = set(), set(), []
+    for s in selected:
+        key = tuple(" ".join(s[k].casefold().split()) for k in ("company", "address", "municipality"))
+        xy = s["lat"], s["lon"]
+        if (not all(key) or key in identities or xy in points
+                or not all(type(n) in (float, int) for n in xy) or not in_lt(*xy)):
+            raise ValueError("invalid or duplicate LEA location")
+        identities.add(key)
+        points.add(xy)
+        if s.get("submitted_at"):
+            stamp = timestamp(s["submitted_at"])
+            if stamp > checked:
+                raise ValueError("future LEA observation")
+            if checked - stamp <= dt.timedelta(hours=96):
+                recent.append(stamp)
+    if len(recent) < len(selected) * 0.9:
+        raise ValueError("insufficient recent submissions for this brand")
+
+    # Rebuild LEA-only additions each time. Do not lose franchisees listed
+    # under another brand, or move a reviewed point onto a bad LEA coordinate.
+    operator = [s for s in previous if s["source"] != "lea-portal"]
+    matches, stats = match_chain_addresses(selected, operator)
+    if stats["ambiguous"] or stats["collision"]:
+        raise ValueError("conflicting station identities")
+    matched = {i for i, _ in matches}
+    additions = []
+    for i, s in enumerate(selected):
+        if i in matched:
+            continue
+        # A nearby site with a different spelling is for review only. Never
+        # join by distance or use such a point as new address evidence.
+        if any(haversine(s["lat"], s["lon"], e["lat"], e["lon"]) < 0.15 for e in operator):
+            continue
+        additions.append({"network": name, "address": s["address"], "city": "",
+                          "company": s["company"], "municipality": s["municipality"],
+                          "lat": s["lat"], "lon": s["lon"], "source": "lea-portal"})
+    return operator + additions, {
+        "lea_checked_utc": iso(checked), "lea_submitted_utc": iso(max(recent)),
+        "lea_count": len(selected), "lea_exact": len(matched), "lea_added": len(additions),
+        "lea_nearby_unconfirmed": len(selected) - len(matched) - len(additions),
+    }
+
+
+def collect(name, fetch, previous, prior, now):
     try:
-        return require_complete(fetch(), previous), "direct", iso(now)
+        rows = require_complete(fetch(), previous)
+        return rows, {"mode": "direct", "last_success_utc": iso(now)}
     except Exception as exc:
         print(f"[warn] {name} direct: {exc}")
 
-    if name in FSCC:
+    last = prior.get("last_success_utc")
+    if name in LEA_BRANDS:
         try:
-            doc = http_json(DIRECTORY_URL + FSCC[name][0], UA_API)
-            stamp = timestamp(doc["fetched_utc"])
-            if (doc["status"] != "ok" or timestamp(doc["checked_utc"]) != stamp
-                    or not dt.timedelta(0) <= now - stamp <= dt.timedelta(hours=24)
-                    or (last_success and stamp < timestamp(last_success))):
-                raise ValueError("stale or unsuccessful operator snapshot")
-            rows = require_complete(parse_fscc(name, doc), previous)
-            return rows, "cloudflare", iso(stamp)
+            with open(LEA, encoding="utf-8") as f:
+                rows, evidence = lea_directory(name, json.load(f), previous, now)
+            if any(prior.get(k) and timestamp(evidence[k]) < timestamp(prior[k])
+                   for k in ("lea_checked_utc", "lea_submitted_utc")):
+                raise ValueError("older LEA observation")
+            return rows, {"mode": "lea", "last_success_utc": last, **evidence}
         except Exception as exc:
-            print(f"[warn] {name} snapshot: {exc}")
-
-    return previous, "cached", last_success
+            print(f"[warn] {name} LEA: {exc}")
+    return previous, {**prior, "mode": "cached", "last_success_utc": last}
 
 
 def fetch_emsi():
@@ -216,13 +278,18 @@ def main():
     stations, health = [], {}
     for name, fetch in CHAINS:
         prev = existing.get(name, [])
-        last = old.get("source_health", {}).get(name, {}).get("last_success_utc")
+        prior = old.get("source_health", {}).get(name, {})
         now = dt.datetime.now(dt.timezone.utc)
-        rows, mode, observed = collect(name, fetch, prev, last, now)
-        health[name] = {"mode": mode, "count": len(rows), "last_success_utc": observed}
+        rows, state = collect(name, fetch, prev, prior, now)
+        health[name] = {**state, "count": len(rows)}
         stations.extend(rows)
+        mode = state["mode"]
         level = "warn" if mode == "cached" else "ok"
-        print(f"[{level}] {name}: {len(rows)} stations, {mode}, operator observation {observed}")
+        print(f"[{level}] {name}: {len(rows)} stations, {mode}, last direct {state['last_success_utc']}")
+        if mode == "lea":
+            print(f"[ok] {name} LEA: {state['lea_count']} listed, {state['lea_exact']} exact, "
+                  f"{state['lea_nearby_unconfirmed']} nearby only, {state['lea_added']} new, "
+                  f"checked {state['lea_checked_utc']}")
 
     if len(stations) < 50:
         sys.exit(f"[error] only {len(stations)} chain stations, leaving directory untouched")
@@ -232,7 +299,8 @@ def main():
     payload = {
         "generated": iso(dt.datetime.now(dt.timezone.utc)),
         "last_success_utc": max(observed, default=old.get("last_success_utc")),
-        "chains_live": sum(h["mode"] != "cached" for h in health.values()),
+        "chains_live": sum(h["mode"] == "direct" for h in health.values()),
+        "chains_via_lea": sum(h["mode"] == "lea" for h in health.values()),
         "count": len(stations),
         "networks": sorted({s["network"] for s in stations}),
         "source_health": health,

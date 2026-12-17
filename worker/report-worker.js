@@ -173,51 +173,6 @@ async function refreshViadaCache(env) {
   await env.REPORTS.put("viada_probe", JSON.stringify(probe), { expirationTtl: 3 * 86400 });
 }
 
-// Only scheduled reads of the two public operator directories. Do not publish
-// raw app responses (they also contain unrelated retail and device metadata).
-const DIRECTORIES = { bp: ["111703588", 80], viadalt: ["178715423", 120] };
-
-async function refreshDirectory(env, slug) {
-  const [brand, floor] = DIRECTORIES[slug];
-  const key = "directory:" + slug;
-  const old = await env.REPORTS.get(key, "json");
-  const now = new Date();
-  const retryMs = old?.status === "ok" ? 3 * 3600000 : 25 * 60000;
-  if (now.getTime() - Date.parse(old?.checked_utc) < retryMs) return;
-  const snapshot = { ...old, checked_utc: now.toISOString(), status: "unavailable" };
-  try {
-    const r = await fetch("https://mobileapi.fscc.lt/" + slug + "/api/stations?pageSize=500", {
-      headers: { "Accept": "application/json", "User-Agent": "Fuelis.lt/1.0 (+https://fuelis.lt/)" },
-      // This Worker's compatibility date does not support redirect: "error".
-      // r.ok below rejects 3xx without following another host.
-      redirect: "manual", signal: AbortSignal.timeout(12000),
-    });
-    if (!r.ok) {
-      snapshot.status = "HTTP " + r.status;
-    } else {
-      const { data, total } = await r.json();
-      snapshot.status = "incomplete";
-      if (Array.isArray(data) && data.length === total && total >= floor && total <= 500 &&
-          total >= (old?.total || 0) * 0.9 && data.every(s =>
-            s?.brand?.code === brand && typeof s.address === "string" && s.address.trim() &&
-            typeof s.location?.latitude === "number" && s.location.latitude >= 53.7 && s.location.latitude <= 56.6 &&
-            typeof s.location.longitude === "number" && s.location.longitude >= 20.8 && s.location.longitude <= 27 &&
-            (!s.city || typeof s.city === "string")) &&
-          new Set(data.map(s => s.address.trim())).size === total &&
-          new Set(data.map(s => [s.location.latitude, s.location.longitude].join(","))).size === total) {
-        snapshot.data = data.map(({ address, city, location }) => ({
-          address, city: city || "", brand: { code: brand },
-          location: { latitude: location.latitude, longitude: location.longitude },
-        }));
-        snapshot.total = total;
-        snapshot.fetched_utc = snapshot.checked_utc;
-        snapshot.status = "ok";
-      }
-    }
-  } catch { /* preserve the previous successful snapshot and its actual date */ }
-  await env.REPORTS.put(key, JSON.stringify(snapshot), { expirationTtl: 7 * 86400 });
-}
-
 // Live EV occupancy proxy: the Lithuania NAP OCPI endpoint is open but blocks
 // browser CORS, so we fetch it here and return a compact {ocpi_id: {a,t,s}} map
 // (a=available, t=total charging points, s=overall status). Edge-cached 180s.
@@ -485,11 +440,6 @@ export default {
       return resp;
     };
 
-    const directory = /^\/directories\/(bp|viadalt)$/.exec(url.pathname);
-    if (directory && req.method === "GET") {
-      return cachedKv("directory:" + directory[1], 120);
-    }
-
     if (url.pathname === "/reports" && req.method === "GET") {
       return cachedKv(KEY, 30);
     }
@@ -644,12 +594,6 @@ export default {
     // again. LEA does not publish on weekends.
     const dow = new Date(event.scheduledTime || Date.now()).getUTCDay();
     if (dow === 0 || dow === 6) return;
-
-    // Independent of the dispatch path. Reuse existing morning and midday
-    // triggers, including a retry slot if one of the triggers is missed.
-    const at = new Date(event.scheduledTime || Date.now());
-    if ([4, 5, 11, 12].includes(at.getUTCHours()) && [0, 30].includes(at.getUTCMinutes()))
-      ctx.waitUntil(Promise.allSettled(Object.keys(DIRECTORIES).map(slug => refreshDirectory(env, slug))));
 
     // Refresh the Viada promo-page KV cache BEFORE poking the workflow, so the
     // run that this poke triggers already finds today's pages in /proxy/viada.
