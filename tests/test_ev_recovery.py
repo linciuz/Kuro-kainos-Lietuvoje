@@ -1,10 +1,10 @@
-"""Reproduce the cross-operator tariff failures with public records from 16 Dec 2026."""
+"""Exercise EV tariff identity and location refreshes with public December 2026 records."""
 import datetime as dt
 import json
 import unittest
 from io import BytesIO
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from scripts import fetch_ev_chargers as ev
 from scripts import verify_sources as gate
@@ -12,6 +12,71 @@ from scripts import verify_sources as gate
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = dt.datetime.fromisoformat("2026-12-16T20:45:00+00:00")
+
+
+class OverpassTests(unittest.TestCase):
+    # Two nodes from the 17 Dec 2026 Lithuania query, with nonessential tags omitted.
+    nodes = [
+        {"type": "node", "id": 1979357302, "lat": 54.7251076, "lon": 25.3421792,
+         "tags": {"amenity": "charging_station", "access": "private"}},
+        {"type": "node", "id": 3355421670, "lat": 54.6686506, "lon": 25.2345584,
+         "tags": {"amenity": "charging_station", "name": "Fakto auto", "operator": "Fakto auto"}},
+    ]
+    count = {"type": "count", "id": 0, "tags": {"nodes": "2", "total": "2"}}
+
+    @staticmethod
+    def reply(rows, **fields):
+        response = Mock()
+        response.json.return_value = {"elements": rows, "osm3s": {
+            "timestamp_osm_base": dt.datetime.now(dt.timezone.utc).isoformat()}, **fields}
+        return response
+
+    def test_bad_or_truncated_result_tries_the_next_mirror(self):
+        complete = self.nodes + [self.count]
+        for bad in (self.reply([]), self.reply(self.nodes), self.reply(complete[1:]),
+                    self.reply([self.nodes[0], self.nodes[0], self.count]),
+                    self.reply([{**self.nodes[0], "type": "way"}, *complete[1:]]),
+                    self.reply([{**self.nodes[0], "lat": 56.6}, *complete[1:]]),
+                    self.reply(complete, remark="runtime error"), ev.requests.Timeout()):
+            with self.subTest(bad=bad), patch.object(ev.requests, "post",
+                                                     side_effect=[bad, self.reply(complete)]) as post:
+                public, = ev.fetch_osm()
+                self.assertEqual(public["name"], "Fakto auto")
+                self.assertEqual(public["source"], "osm")
+                self.assertIsNone(public["price"])
+                self.assertEqual([call.args[0] for call in post.call_args_list], ev.OVERPASS_MIRRORS[:2])
+                query = post.call_args.kwargs["data"]["data"]
+                self.assertIn('["ISO3166-1"="LT"]', query)
+                self.assertTrue(query.endswith("node.stations(area.lt);out;out count;"))
+
+    def test_old_or_future_extract_is_not_a_live_refresh(self):
+        complete = self.nodes + [self.count]
+        for age in (dt.timedelta(days=8), dt.timedelta(minutes=-6)):
+            reply = self.reply(complete, osm3s={"timestamp_osm_base": (NOW - age).isoformat()})
+            with self.subTest(age=age), patch.object(ev.requests, "post", return_value=reply):
+                with self.assertRaisesRegex(ValueError, "timestamp"):
+                    ev.overpass(NOW)
+
+    def test_partial_responses_are_never_a_live_success(self):
+        with patch.object(ev.requests, "post", return_value=self.reply(self.nodes[:1] + [self.count])):
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                ev.fetch_osm()
+
+    def test_hidden_ignitis_location_cannot_reappear_through_an_unmarked_osm_pin(self):
+        # ABB at Parko g. 37 in Avižieniai, December 17 map snapshots.
+        hidden = []
+        loc = {"label": 'UAB "ABB" (Not public)', "visible": False,
+               "latlng": ["54.762874", "25.1971619"]}
+        doc = {"ignitisChargingMap": {"locations": [loc]}}
+        html = '<script data-drupal-selector="drupal-settings-json">' + json.dumps(doc) + '</script>'
+        node = {"id": 3571119693, "lat": 54.7627068, "lon": 25.1985082,
+                "tags": {"amenity": "charging_station", "operator": "ABB"}}
+        with patch.object(ev.urllib.request, "urlopen", return_value=BytesIO(html.encode())):
+            self.assertEqual(ev.fetch_ignitis(hidden=hidden), [])
+        with patch.object(ev, "overpass", return_value=[node, self.nodes[1]]):
+            self.assertEqual([s["name"] for s in ev.fetch_osm(hidden)], ["Fakto auto"])
+            node["tags"]["access"] = "yes"
+            self.assertEqual(len(ev.fetch_osm(hidden)), 2)
 
 
 class RecoveryTests(unittest.TestCase):
@@ -27,17 +92,41 @@ class RecoveryTests(unittest.TestCase):
             return ev.fetch_datex(NOW)
 
     def map_rates(self, sites=None):
+        return self.map_data(sites)[1]
+
+    def map_data(self, sites):
         obj = {"ignitisChargingMap": {"locations": sites or [self.map_site]}}
         html = '<script data-drupal-selector="drupal-settings-json">' + json.dumps(obj) + '</script>'
         rates = {}
         with patch.object(ev.urllib.request, "urlopen", return_value=BytesIO(html.encode())):
-            ev.fetch_ignitis(rates)
-        return rates
+            locations = ev.fetch_ignitis(rates)
+        return locations, rates
+
+    def test_hidden_map_records_never_add_a_pin_or_allow_an_ambiguous_label(self):
+        hidden = {**self.map_site, "visible": False}
+        self.assertEqual(self.map_data([hidden])[0], [])
+        for records in ([hidden, self.map_site], [self.map_site, hidden]):
+            pins, rates = self.map_data(records)
+            self.assertEqual(len(pins), 1)
+            self.assertTrue(rates)
+            self.assertTrue(all(rate is None for rate in rates.values()))
 
     def fetch(self, *sites, **kwargs):
         with patch.object(ev, "getj", return_value={"status_code": 1000, "data": self.tariffs}), \
              patch.object(ev, "getj_paged", return_value=sites):
             return ev.fetch_ocpi(**kwargs)
+
+    def test_short_ocpi_pages_must_reach_the_announced_count(self):
+        def page(rows):
+            response = BytesIO(json.dumps({"data": rows, "status_code": 1000}).encode())
+            response.headers = {"X-Total-Count": "2"}
+            return response
+
+        with patch.object(ev.urllib.request, "urlopen", side_effect=[page([self.ibg]), page([])]):
+            with self.assertRaisesRegex(ValueError, "1 of 2"):
+                ev.getj_paged(ev.OCPI_LOCATIONS)
+        with patch.object(ev.urllib.request, "urlopen", side_effect=[page([self.ibg]), page([self.ign])]):
+            self.assertEqual(ev.getj_paged(ev.OCPI_LOCATIONS), [self.ibg, self.ign])
 
     def test_foreign_party_ignored_then_exact_rates_recovered(self):
         rows = self.fetch(self.ibg, self.ign)

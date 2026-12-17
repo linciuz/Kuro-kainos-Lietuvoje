@@ -30,6 +30,8 @@ import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 
+import requests
+
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8")
@@ -40,12 +42,18 @@ OUT = os.path.join("data", "sources", "ev_chargers.json")
 EV_OVERRIDES = os.path.join("data", "ev_overrides.json")
 LT_BBOX = (53.7, 56.45, 20.8, 27.0)   # Lithuania's northernmost point is ~56.45N; 56.6 leaked LV chargers
 OVERPASS_MIRRORS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://ovp.dresel.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.vk.com/osm/tools/overpass/api/interpreter",
 ]
-OVERPASS_QUERY = ('[out:json][timeout:90];area["ISO3166-1"="LT"][admin_level=2]->.lt;'
-                  'node["amenity"="charging_station"](area.lt);out;')
+# Lithuania is OSM relation 72596. Narrow to charging nodes first so the
+# expensive border test runs on a few hundred candidates, not an entire country.
+OVERPASS_QUERY = (
+    '[out:json][timeout:90];area(3600072596)["ISO3166-1"="LT"][admin_level=2]->.lt;'
+    'node["amenity"="charging_station"]'
+    f'({LT_BBOX[0]},{LT_BBOX[2]},{LT_BBOX[1]},{LT_BBOX[3]})->.stations;'
+    'node.stations(area.lt);out;out count;'
+)
 OCPI_LOCATIONS = "https://ev.vialietuva.lt/ocpi/2.3.0/locations"
 OCPI_TARIFFS = "https://ev.vialietuva.lt/ocpi/2.3.0/tariffs"
 DATEX_TABLE = "https://ev.vialietuva.lt/publicdata/EnergyInfrastructureTablePublication"
@@ -78,16 +86,15 @@ def haversine(a, b, c, d):
     return 2 * R * math.asin(math.sqrt(h))
 
 
-def getj(url, data=None):
-    req = urllib.request.Request(url, data=data,
+def getj(url):
+    req = urllib.request.Request(url,
                                  headers={"User-Agent": "KuroKainosLietuvoje/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=120, context=_CTX) as r:
         return json.load(r)
 
 
 def getj_paged(url, page=1000):
-    """Walk an OCPI list endpoint via offset paging until X-Total-Count is reached
-    (or a page comes back empty). The NAP serves only ~94 of 2943 rows by default."""
+    """A short page is normal, but never accept fewer rows than advertised."""
     offset, out, total = 0, [], None
     while True:
         sep = "&" if "?" in url else "?"
@@ -101,6 +108,8 @@ def getj_paged(url, page=1000):
                 raise ValueError(f"invalid OCPI location page at offset {offset}")
             batch = result["data"]
         out.extend(batch)
+        if not batch and total and len(out) < total:
+            raise ValueError(f"incomplete OCPI locations: {len(out)} of {total} rows")
         if not batch or (total and len(out) >= total):
             return out
         offset += len(batch)
@@ -340,8 +349,8 @@ def fetch_ocpi(ignitis_rates=None, datex=None):
             return raw, None, None, None
         return raw, rates[0][1], min((r[2] for r in rates if r[2]), default=None), None
 
-    # Location ids repeat across pages (2943 records -> ~1888 sites); merge by id
-    # and union the EVSEs so multi-EVSE sites aren't pinned multiple times.
+    # Location IDs repeat across pages. Merge within each operator and union
+    # the EVSEs so multi-EVSE sites aren't pinned multiple times.
     by_id = {}
     for loc in locations:
         co = loc.get("coordinates") or {}
@@ -407,7 +416,7 @@ def fetch_ocpi(ignitis_rates=None, datex=None):
 
 # --- Ignitis ON (largest LT network; per-connector €/kWh on its public map) ----
 
-def fetch_ignitis(rates=None):
+def fetch_ignitis(rates=None, hidden=None):
     req = urllib.request.Request(IGNITIS_MAP, headers={"User-Agent": UA_BROWSER, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=120, context=_CTX) as r:
         html = r.read().decode("utf-8", "replace")
@@ -448,6 +457,12 @@ def fetch_ignitis(rates=None):
                     rates[label] = None
                 else:
                     rates[label] = (address_key(loc), (lat, lon), standard, kw, rate)
+        # Hidden sites can share a connector label, so let them invalidate
+        # ambiguous matches above, but never offer navigation to them.
+        if loc.get("visible") is False:
+            if hidden is not None:
+                hidden.append({"lat": lat, "lon": lon})
+            continue
         out.append({
             "lat": round(lat, 6), "lon": round(lon, 6),
             "name": (loc.get("label") or "Ignitis ON").strip(),
@@ -466,11 +481,31 @@ def fetch_ignitis(rates=None):
 
 # --- OpenStreetMap (broader coverage; location + power) ----------------------
 
-def overpass():
+def overpass(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
     last = None
     for url in OVERPASS_MIRRORS:
         try:
-            return getj(url, data=OVERPASS_QUERY.encode())
+            response = requests.post(url, data={"data": OVERPASS_QUERY}, timeout=(10, 110),
+                                     headers={"User-Agent": "KuroKainosLietuvoje/1.0", "Accept": "application/json"})
+            response.raise_for_status()
+            payload = response.json()
+            # Some mirrors serve daily extracts. A stalled extract must not
+            # indefinitely reset the seven-day source freshness check.
+            stamp = dt.datetime.fromisoformat(payload["osm3s"]["timestamp_osm_base"])
+            if not dt.timedelta(minutes=-5) <= now - stamp <= dt.timedelta(days=7):
+                raise ValueError("unexpected Overpass dataset timestamp")
+            # Overpass can return HTTP 200 after aborting a query. Only accept
+            # a complete list followed by the server's own count.
+            rows = payload["elements"]
+            if (payload.get("remark") or len(rows) < 2 or rows[-1].get("type") != "count"
+                    or int(rows[-1]["tags"]["nodes"]) != len(rows) - 1
+                    or int(rows[-1]["tags"]["total"]) != len(rows) - 1
+                    or len({row["id"] for row in rows[:-1]}) != len(rows) - 1
+                    or any(row.get("type") != "node" or not in_lt(row["lat"], row["lon"])
+                           or row["tags"].get("amenity") != "charging_station" for row in rows[:-1])):
+                raise ValueError("incomplete or unexpected Overpass charging-station response")
+            return rows[:-1]
         except Exception as e:
             print(f"[warn] overpass mirror failed ({url}): {e}")
             last = e
@@ -491,13 +526,13 @@ def osm_power_kw(tags):
     return round(best, 1) if best else None
 
 
-def fetch_osm():
+def fetch_osm(hidden=()):
     out = []
-    for el in overpass().get("elements", []):
-        if el.get("type") != "node":
-            continue
+    for el in overpass():
         t = el.get("tags", {})
-        if t.get("access") == "private":
+        # A map pin with no access information must not reintroduce a
+        # hidden Ignitis site previously caught by proximity deduplication.
+        if t.get("access") in ("private", "no") or (not t.get("access") and near_any(el, hidden)):
             continue
         operator = t.get("operator") or t.get("network") or t.get("brand") or ""
         if re.search(r"ignitis", operator, re.I):
@@ -557,14 +592,16 @@ def prev_source_health():
 def main():
     live = {}   # source -> did THIS run fetch it from the live upstream?
     ignitis_rates = {}
+    hidden = []
     try:
-        ignitis = fetch_ignitis(ignitis_rates)
+        ignitis = fetch_ignitis(ignitis_rates, hidden)
     except Exception as e:
         print(f"[warn] Ignitis fetch failed: {e}")
         ignitis = []
     live["ignitis"] = bool(ignitis)
     if not ignitis:
         ignitis_rates.clear()
+        hidden.clear()
         ignitis = committed("ignitis")
         print(f"[warn] Ignitis empty — keeping {len(ignitis)} previously-committed Ignitis sites")
     else:
@@ -593,7 +630,7 @@ def main():
             print(f"[warn] OCPI empty — keeping {len(ocpi)} previously-committed OCPI sites")
 
     try:
-        osm = fetch_osm()
+        osm = fetch_osm(hidden)
         print(f"[ok] OSM: {len(osm)} chargers")
     except Exception as e:
         print(f"[warn] OSM fetch failed: {e}")
