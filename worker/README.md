@@ -49,8 +49,12 @@ app works exactly as before.
   The timestamp is the map read time in Unix milliseconds. The original
   national fields stay intact. The optional lookup uses one read-only batch
   for known charger IDs from [Enefit's map](https://account.enefitvolt.com/findCharger).
-  Only extend the ID table after matching every active physical reference,
-  position and socket count. An unsuccessful check leaves the stale warning.
+  The December 17, 2026 review matched 336 chargers with 688 sockets at
+  164 public sites. One private site and an operator-only location without
+  a national ID are excluded. Only extend the ID table after matching every
+  active physical reference, position and socket count. An unsuccessful
+  check leaves the stale warning. Both location and EVSE timestamps more
+  than five minutes in the future are ignored for age calculations.
 - `POST /hit`   → increments the visitor counter, returns `{ total, today }`. The
   app calls this at most once per device per day.
 - `GET  /count` → reads `{ total, today }` WITHOUT incrementing (owner check:

@@ -55,6 +55,18 @@
       "power_kw": null,
       "price": null,
       "note": "Elinta network; missing from AFIR/OSM (found via PlugShare diff)"
+    },
+    {
+      "operator": "Enefit, UAB",
+      "name": "Norfa XL Taikos g. 9, Radviliškis",
+      "address": "Taikos g. 9",
+      "city": "Radviliškis",
+      "lat": 55.8012095,
+      "lon": 23.562891,
+      "power_kw": 240,
+      "sockets": 4,
+      "price": null,
+      "note": "Enefit public map https://account.enefitvolt.com/findCharger on 2026-12-17. Site 18791 has CH10654 and CH10655, each with two CCS sockets up to 240 kW. No OCPI record. Do not copy temporary prices or occupancy."
     }
   ]
 }

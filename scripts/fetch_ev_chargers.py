@@ -648,6 +648,18 @@ def apply_streetlights(ocpi, sites):
             c["streetlight_only"] = True
 
 
+def covered_by_registry(manual, ocpi):
+    """Retire a manual pin when the same operator publishes that site."""
+    operator = norm_operator(manual["operator"])
+    for c in ocpi:
+        if c.get("operator") != operator:
+            continue
+        km = haversine(manual["lat"], manual["lon"], c["lat"], c["lon"])
+        if km < 0.001 or (km < 0.05 and address_key(manual) and address_key(c) == address_key(manual)):
+            return True
+    return False
+
+
 def main(prices_only=False):
     prev, prev_gen = prev_source_health()
     if prices_only and not prices_due(prev, dt.datetime.now(dt.timezone.utc)):
@@ -737,6 +749,7 @@ def main(prices_only=False):
         overrides = json.loads(Path(EV_OVERRIDES).read_bytes()).get("stations", [])
     except (FileNotFoundError, json.JSONDecodeError):
         overrides = []
+    overrides = [m for m in overrides if not covered_by_registry(m, ocpi)]
     for m in overrides:
         chargers = [c for c in chargers
                     if not (c.get("source") == "osm" and haversine(m["lat"], m["lon"], c["lat"], c["lon"]) < 0.4)]
