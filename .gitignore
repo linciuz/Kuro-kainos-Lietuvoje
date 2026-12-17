@@ -4,6 +4,8 @@ __pycache__/
 
 # LEA fetcher / investigation temp files
 _*.xlsx
+# A forcibly interrupted price refresh must never stage an incomplete export.
+/data/sources/ev_chargers.tmp
 
 # OS
 .DS_Store

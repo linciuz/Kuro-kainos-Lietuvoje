@@ -1,13 +1,10 @@
 name: Update prices (frequent)
 
-# Fast-changing PRICE data only (no heavy chain/EV directory fetches — those run
-# once a day in update-fuel-prices.yml). Runs HOURLY through the Lithuanian
-# morning so we grab LEA's once-a-day file within ~1h of it being published
-# (and survive GitHub's flaky scheduler), then a couple of afternoon refreshes.
+# Price data only. Full chain and OpenStreetMap imports stay in update-fuel-prices.yml.
+# Recheck EV tariffs on the first successful run after :10 and :40.
+# This uses the existing LEA publication window and afternoon runs.
 #
-# GitHub cron is UTC-only. Lithuania is UTC+3 (summer) / UTC+2 (winter), so the
-# 04:15-10:15 UTC band = ~06:15-13:15 local, covering the 7-12 LT morning in
-# both seasons. LEA publishes on working days, so Mon-Fri.
+# Slots below use UTC. Lithuania is UTC+3 in summer, UTC+2 in winter.
 on:
   schedule:
     # 2026-07-25: the Cloudflare Worker cron is no longer treated as the SOLE
@@ -90,6 +87,8 @@ jobs:
         run: python scripts/fetch_oil.py || echo "oil failed (non-fatal)"
       - name: LT electricity market price
         run: python scripts/fetch_electricity.py || echo "electricity failed (non-fatal)"
+      - name: Refresh EV prices when due (keep the full map check separate)
+        run: timeout 90s python scripts/fetch_ev_chargers.py --prices-if-due || echo "::warning::EV price refresh failed, keeping previous data"
 
       # Public JSON/CSV endpoints + RSS + the documented open-data page. These
       # are the linkable asset: a citable URL is the one kind of backlink you can

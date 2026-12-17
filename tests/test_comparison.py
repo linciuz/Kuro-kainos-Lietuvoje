@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import compare
 import price_engine
+import verify_sources
 
 
 class ComparisonTests(unittest.TestCase):
@@ -44,6 +45,19 @@ class ComparisonTests(unittest.TestCase):
         for field, value in (("stale_kept", True), ("fetched", None)):
             failed = {**self.saurida, field: value}
             self.assertEqual(compare.compare_source(failed, self.stations, now=self.now), [])
+
+    def test_saurida_warning_excludes_an_exact_two_cent_gap(self):
+        # 17 December 2026. Yesterday's €1.57 snapshot vs today's €1.55 minimum.
+        source = {"fetched": "2026-12-16T21:56:19Z", "summary": {"petrol95": {"min": 1.57}}}
+        now = dt.datetime.fromisoformat("2026-12-17T08:31:00Z")
+        for price, expected in ((1.55, False), (1.54, True)):
+            data = {"stations": [{"network": "UAB Saurida", "petrol95": price}]}
+            with self.subTest(price=price), patch.object(verify_sources, "load", side_effect=[source, data]), \
+                    patch.object(verify_sources, "WARNINGS", []) as warnings:
+                verify_sources.check_saurida(now)
+                self.assertEqual(bool(warnings), expected)
+                if expected:
+                    self.assertIn(source["fetched"], warnings[0])
 
     def test_network_lowest_remains_a_network_comparison(self):
         for item in compare.compare_source(self.circlek, self.stations, now=self.now):

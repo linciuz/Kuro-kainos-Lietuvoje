@@ -29,8 +29,14 @@ import ssl
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 import requests
+
+if __package__:
+    from .verify_sources import ev_price_problems
+else:
+    from verify_sources import ev_price_problems
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -557,7 +563,7 @@ def fetch_osm(hidden=()):
 def committed(source):
     """Last-committed chargers for one source, to fall back on if a fetch fails."""
     try:
-        return [c for c in json.load(open(OUT, encoding="utf-8")).get("chargers", [])
+        return [c for c in json.loads(Path(OUT).read_bytes()).get("chargers", [])
                 if c.get("source") == source]
     except (FileNotFoundError, json.JSONDecodeError):
         return []
@@ -583,13 +589,27 @@ def separate_ignitis(official, ignitis):
 def prev_source_health():
     """Previously-committed per-source health, for carry-forward on fallback runs."""
     try:
-        p = json.load(open(OUT, encoding="utf-8"))
+        p = json.loads(Path(OUT).read_bytes())
         return p.get("source_health") or {}, p.get("generated")
     except (FileNotFoundError, json.JSONDecodeError):
         return {}, None
 
 
-def main():
+def prices_due(health, now):
+    """Recheck after the observed :07 and :37 changes, once per window."""
+    try:
+        last = dt.datetime.fromisoformat(health["ocpi"]["last_success_utc"])
+        window = now.replace(second=0, microsecond=0) - dt.timedelta(minutes=(now.minute - 10) % 30)
+        return last > now or last < window
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
+def main(prices_only=False):
+    prev, prev_gen = prev_source_health()
+    if prices_only and not prices_due(prev, dt.datetime.now(dt.timezone.utc)):
+        print("[ok] EV prices already checked for this half-hour window")
+        return
     live = {}   # source -> did THIS run fetch it from the live upstream?
     ignitis_rates = {}
     hidden = []
@@ -624,22 +644,28 @@ def main():
         print(f"[warn] OCPI fetch failed: {e}")
         ocpi = []
     live["ocpi"] = len(ocpi) > 0
+    if prices_only and not all(live.values()):
+        raise ValueError("incomplete EV price refresh, keeping previous snapshot")
     if not ocpi:
         ocpi = committed("vialietuva-ocpi")
         if ocpi:
             print(f"[warn] OCPI empty — keeping {len(ocpi)} previously-committed OCPI sites")
 
-    try:
-        osm = fetch_osm(hidden)
-        print(f"[ok] OSM: {len(osm)} chargers")
-    except Exception as e:
-        print(f"[warn] OSM fetch failed: {e}")
-        osm = []
-    live["osm"] = len(osm) > 0
-    if not osm:
-        # Overpass is flaky (often 504s from CI). Keep last-committed OSM locations.
+    if prices_only:
+        # Map-only pins do not carry prices. Keep the last full map check.
         osm = committed("osm")
-        if osm:
+        if not osm or not (prev.get("osm") or {}).get("last_success_utc"):
+            raise ValueError("no prior OSM directory, full refresh required")
+    else:
+        try:
+            osm = fetch_osm(hidden)
+            print(f"[ok] OSM: {len(osm)} chargers")
+        except Exception as e:
+            print(f"[warn] OSM fetch failed: {e}")
+            osm = []
+        live["osm"] = bool(osm)
+        if not osm:
+            osm = committed("osm")
             print(f"[warn] OSM empty — keeping {len(osm)} previously-committed OSM chargers")
 
     # Locations may be co-located but their tariff identities are independent.
@@ -655,7 +681,7 @@ def main():
     # Manually-verified stations the public feeds miss (e.g. Elinta's own HQ
     # charger). A nearby fuzzy OSM node is dropped in favour of the verified point.
     try:
-        overrides = json.load(open(EV_OVERRIDES, encoding="utf-8")).get("stations", [])
+        overrides = json.loads(Path(EV_OVERRIDES).read_bytes()).get("stations", [])
     except (FileNotFoundError, json.JSONDecodeError):
         overrides = []
     for m in overrides:
@@ -682,9 +708,8 @@ def main():
     # dead upstream can't hide behind carried-forward data + a fresh run stamp
     # (verify_sources warns >7 days since last success, fails >21).
     now_iso = dt.datetime.now(dt.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z"
-    prev, prev_gen = prev_source_health()
-    health = {}
-    for name in ("ocpi", "datex", "ignitis", "osm"):
+    health = dict(prev)
+    for name in live:
         carried = (prev.get(name) or {}).get("last_success_utc") or prev_gen or now_iso
         health[name] = {"live": bool(live.get(name)),
                         "last_success_utc": now_iso if live.get(name) else carried}
@@ -701,11 +726,21 @@ def main():
         "source_health": health,
         "chargers": chargers,
     }
+    if prices_only:
+        issues = list(ev_price_problems(payload, dt.datetime.now(dt.timezone.utc)))
+        if issues:
+            raise ValueError(", ".join(issues))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(payload, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    # A timeout during serialization must not leave the publisher a partial file.
+    tmp = Path(OUT).with_suffix(".tmp")
+    try:
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(OUT)
+    finally:
+        tmp.unlink(missing_ok=True)
     print(f"[ok] wrote {OUT}: {len(chargers)} chargers "
           f"({payload['with_price']} with €/kWh, {len(ocpi)} support live status)")
 
 
 if __name__ == "__main__":
-    main()
+    main(prices_only="--prices-if-due" in sys.argv)

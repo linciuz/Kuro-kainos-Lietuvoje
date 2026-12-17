@@ -50,3 +50,46 @@ assert.match(summary.innerHTML, /Stotelės su palyginamomis jungčių kainomis: 
 for (const key of ["ev_tariff_unknown", "ev_connector_unknown", "ev_comparable_count"]) {
     assert.equal(Object.keys(i18n[key]).length, 11);
 }
+
+// Two real versions of the same connectors at Taikos pr. 80, Visaginas.
+async function checkReload() {
+    const snapshot = (generated, price_kwh) => ({
+        generated, count: 1, chargers: [{ocpi_id: "3186", lat: 55.594741, lon: 26.4526,
+            connectors: [{standard: "Type 2", power_kw: 22, price_kwh, count: 2}]}],
+    });
+    const first = snapshot("2026-12-17T06:13:49Z", .348);
+    const second = snapshot("2026-12-17T08:14:09Z", .384);
+    let response = first, requests = 0, clock = Date.parse(first.generated);
+    const env = vm.createContext({
+        EV: {chargers: []}, DATA: {stations: []}, Date: {now: () => clock, parse: Date.parse},
+        fetchTimeout: () => undefined,
+        fetch: async () => {
+            requests++;
+            if (response instanceof Error) throw response;
+            return {ok: !!response, json: async () => response};
+        },
+    });
+    vm.runInContext(app.slice(app.indexOf("let _evChecked"), app.indexOf("// --- EV charging mode")), env);
+    await Promise.all([env.ensureEvLoaded(), env.ensureEvLoaded()]);
+    assert.equal(requests, 1);
+    assert.equal(env.EV, first);
+    clock += 599999;
+    await env.ensureEvLoaded();
+    assert.equal(requests, 1);
+    clock = Date.parse(second.generated);
+    for (response of [null, new Error("offline"), {...second, chargers: []}, {...second, count: 2},
+                      {...second, chargers: [null]},
+                      {...second, generated: "invalid"}]) {
+        await env.ensureEvLoaded();
+        assert.equal(env.EV, first);
+    }
+    response = second;
+    await env.ensureEvLoaded();
+    assert.equal(env.EV, second);
+    clock += 600000;
+    response = first;
+    await env.ensureEvLoaded();
+    assert.equal(env.EV, second);
+    assert.equal(requests, 9);
+}
+checkReload().catch(e => { console.error(e); process.exitCode = 1; });

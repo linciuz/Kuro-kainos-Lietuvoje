@@ -453,7 +453,7 @@ async function load() {
     }
     dedupePricelessStations();
     seedNewLoyaltyNetworks();   // a network added since the user enabled discounts joins once
-    // EV data is heavy (~680 KB) — only on the critical path when we BOOT into
+    // EV data is heavy — only on the critical path when we BOOT into
     // EV mode (shared link / restored state); everyone else gets it lazily.
     if (fuelType === "ev") await ensureEvLoaded();
 
@@ -1571,25 +1571,30 @@ async function loadElectricity() {
     } catch (e) { ELEC = null; }
 }
 
+// Revalidate on the same ten-minute cadence as the foreground price check.
+// Share one request across idle prefetch, tab switches and returning to the app.
+let _evChecked = 0, _evLoading = null;
 async function loadEv() {
     try {
         const res = await fetch("data/sources/ev_chargers.json", { cache: "no-cache", signal: fetchTimeout(15000) });
-        EV = res.ok ? await res.json() : { chargers: [] };
-    } catch (e) { EV = { chargers: [] }; }
+        if (!res.ok) return;
+        const next = await res.json();
+        const generated = Date.parse(next?.generated);
+        if (!Array.isArray(next?.chargers) || !next.chargers.length ||
+            next.count !== next.chargers.length || !Number.isFinite(generated) ||
+            generated < Date.parse(EV.generated) || next.chargers.some(c =>
+                !Number.isFinite(c?.lat) || !Number.isFinite(c.lon))) return;
+        EV = next;
+        _evChecked = Date.now();
+    } catch (e) {
+        return; // Keep the previous directory and allow the next tap to retry.
+    }
     tagChargerMunicipalities();
 }
 
-// ev_chargers.json is the app's single heaviest asset (~680 KB raw) and most
-// users never open EV mode — so it loads lazily: on EV select, on an EV shared
-// link, or via idle prefetch. One in-flight promise, retried on failure.
-let _evLoaded = false, _evLoading = null;
 function ensureEvLoaded() {
-    if (_evLoaded) return Promise.resolve();
-    if (_evLoading) return _evLoading;
-    _evLoading = loadEv().then(() => {
-        if ((EV.chargers || []).length) _evLoaded = true;   // empty = failed fetch -> retry next time
-        _evLoading = null;
-    });
+    if (_evChecked && Date.now() - _evChecked < 10 * 60 * 1000) return Promise.resolve();
+    if (!_evLoading) _evLoading = loadEv().finally(() => { _evLoading = null; });
     return _evLoading;
 }
 
@@ -2064,7 +2069,7 @@ function selectFuel(f) {
     render();
     scrollListTop();
     if (f === "ev") {
-        // Charger data is lazy-loaded; render again once it lands (first tap only).
+        // Show cached results immediately and re-render after any refresh.
         ensureEvLoaded().then(() => { if (fuelType === "ev") render(); });
         if (REPORT_API) loadEvStatus().then(() => { if (fuelType === "ev") render(); });   // live occupancy
     }
