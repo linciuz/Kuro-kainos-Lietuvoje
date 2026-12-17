@@ -152,7 +152,7 @@ def merge(results):
     # attach provenance: newest stamp across the station's fuels
     for k, s in merged.items():
         s["fuels"] = [f for f in FUELS if f in s["fuels"]]
-        if s["fuels"] and not any(s[f] is not None for f in FUELS):
+        if not any(s[f] is not None for f in FUELS):
             s["no_price"] = True
         stamps = [(prov[(k, f)][0], prov[(k, f)][1]) for f in FUELS if (k, f) in prov]
         if stamps:
@@ -303,6 +303,8 @@ def poll_lea():
             print(f"[engine] {name}: OK, date {r['date']}, {len(r['stations'])} stations")
         except Exception as e:
             r = _result(name, False, error=f"{type(e).__name__}: {e}")
+            if name == "portal":
+                print("::warning::LEA public map failed. Checking the daily archive for a usable publication.")
             print(f"[engine] {name}: FAILED — {r['error']}")
         results.append(r)
         if name == "portal" and not needs_archive(r["date"]):

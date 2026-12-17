@@ -14,6 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import fetch_lea_portal as portal
+import fetch_lea_powerbi as registry
 import fetch_prices as fp
 import lea_archive
 import price_engine as engine
@@ -81,6 +82,59 @@ class LeaPublicTests(unittest.TestCase):
         emsi = next(s for s in data["stations"] if "Ramygalos g. 186A" in s["address"])
         self.assertEqual((emsi["lat"], emsi["lon"], emsi["prices"]["diesel"]), (55.710171, 24.372473, 1.999))
 
+    def test_removed_topgas_fuel_does_not_break_map_or_restore_old_registry_fuels(self):
+        # 17 Dec 07:34 UTC. Only fuel_types changed for this station since
+        # the 16 Dec capture. The LPG quote remained in the prices object.
+        item = next(s for s in self.payload["data"] if s["address"] == "Kaišiadorys, Paukštininkų g. 13, 56161")
+        self.assertEqual(item["prices"], {"snd": {"price": 1, "submitted_at": "2026-12-16 10:00:00"}})
+        item["fuel_types"] = []
+        with patch.object(lea_archive, "latest") as archive:
+            results = engine.poll_lea()
+            stations, date, meta = engine.resolve(results)
+            self.assertEqual(freshness.lea_newest_price_date(), DAY)
+            archive.assert_not_called()
+        self.assertEqual((date, meta["selected"], len(stations)), (DAY, "portal", 759))
+        self.assertEqual(meta["winner_counts"], {"portal": 745, "unpriced": 14})
+        with tempfile.TemporaryDirectory() as tmp:
+            out, cache = Path(tmp) / "stations.json", Path(tmp) / "map.json"
+            out.write_text(json.dumps({"stations": stations}), encoding="utf-8")
+            with patch.object(portal, "OUT", cache):
+                portal.write_snapshot(results[0]["rows"])
+            with patch.object(registry, "STATIONS", out), patch.object(sys, "argv", ["test", "--merge-only"]), \
+                    patch.object(registry, "committed_pbi", return_value=[
+                        {"address": item["address"], "company": item["company"]["name"],
+                         "municipality": item["municipality"], "fuels": ["diesel", "petrol95", "lpg"]}]):
+                registry.main()
+            station, = [s for s in json.loads(out.read_bytes())["stations"] if s["address"] == item["address"]]
+            loc, = [s for s in json.loads(cache.read_bytes())["stations"] if s["address"] == item["address"]]
+        self.assertTrue(station["no_price"])
+        self.assertEqual((station["fuels"], station["lpg"]), ([], None))
+        self.assertNotIn("price_updated", station)
+        self.assertEqual((loc["fuels"], loc["prices"], loc["submitted_at"]), ([], {}, None))
+        self.assertEqual(loc["lat"], round(item["latitude"], 6))
+
+    def test_only_declared_fuels_can_contribute_quotes_or_freshness(self):
+        item = self.payload["data"][0]
+        self.assertIn("benzinas_95", item["fuel_types"])
+        item["fuel_types"].remove("dyzelinas")
+        item["prices"]["dyzelinas"]["submitted_at"] = "2099-12-17 10:00:00"
+        result = engine.from_portal()
+        station = engine.merge([result])[0]
+        self.assertEqual(result["date"], DAY)
+        self.assertEqual(station["petrol95"], item["prices"]["benzinas_95"]["price"])
+        self.assertIsNone(station["diesel"])
+        self.assertNotIn("diesel", station["fuels"])
+
+    def test_malformed_or_collapsed_fuel_list_is_not_a_valid_publication(self):
+        for bad in (None, {}, "snd", [None]):
+            self.payload["data"][0]["fuel_types"] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                portal.fetch_rows()
+        for item in self.payload["data"]:
+            item["fuel_types"] = []
+        with self.assertRaises(ValueError):
+            portal.fetch_rows()
+
     def test_summer_offsets_and_explicit_instants(self):
         self.assertEqual(portal._timestamp("2026-10-06 13:00:20"), "2026-10-06T10:00:20Z")
         self.assertEqual(portal._timestamp("2026-10-06T10:00:20Z"), "2026-10-06T10:00:20Z")
@@ -142,6 +196,7 @@ class LeaPublicTests(unittest.TestCase):
     def test_outage_and_failed_fallback_remain_visible(self):
         self.get.side_effect = TimeoutError()
         with patch.object(lea_archive, "latest", side_effect=ValueError("incomplete")):
-            with self.assertRaisesRegex(RuntimeError, "every price source failed"):
+            with patch("builtins.print") as log, self.assertRaisesRegex(RuntimeError, "every price source failed"):
                 engine.resolve()
+            self.assertTrue(any(str(c.args[0]).startswith("::warning::LEA public map") for c in log.call_args_list))
             self.assertIsNone(freshness.lea_newest_price_date())
