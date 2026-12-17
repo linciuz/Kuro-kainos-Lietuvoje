@@ -173,10 +173,12 @@ class RecoveryTests(unittest.TestCase):
              patch.object(ev, "getj_paged", return_value=sites):
             return ev.fetch_ocpi(**kwargs)
 
-    def test_short_ocpi_pages_must_reach_the_announced_count(self):
-        def page(rows):
+    def test_ocpi_pages_advance_before_location_grouping(self):
+        def page(rows, total="2", limit="1"):
             response = BytesIO(json.dumps({"data": rows, "status_code": 1000}).encode())
-            response.headers = {"X-Total-Count": "2"}
+            response.headers = {"X-Total-Count": total}
+            if limit is not None:
+                response.headers["X-Limit"] = limit
             return response
 
         with patch.object(ev.urllib.request, "urlopen", side_effect=[page([self.ibg]), page([])]):
@@ -184,6 +186,48 @@ class RecoveryTests(unittest.TestCase):
                 ev.getj_paged(ev.OCPI_LOCATIONS)
         with patch.object(ev.urllib.request, "urlopen", side_effect=[page([self.ibg]), page([self.ign])]):
             self.assertEqual(ev.getj_paged(ev.OCPI_LOCATIONS), [self.ibg, self.ign])
+        # A page may contain several rows grouped into one location.
+        replies = [page([self.ibg], "3", "2"), page([self.ign], "3", "2")]
+        with patch.object(ev.urllib.request, "urlopen", side_effect=replies) as get:
+            self.assertEqual(ev.getj_paged(ev.OCPI_LOCATIONS), [self.ibg, self.ign])
+            self.assertIn("offset=2&", get.call_args.args[0].full_url)
+        # Via Lietuva normally omits X-Limit.
+        replies = [page([self.ibg], "3", None), page([self.ign], "3", None)]
+        with patch.object(ev.urllib.request, "urlopen", side_effect=replies) as get:
+            self.assertEqual(ev.getj_paged(ev.OCPI_LOCATIONS, page=2), [self.ibg, self.ign])
+            self.assertIn("offset=2&", get.call_args.args[0].full_url)
+        for bad in (page([self.ign], "3"), page([self.ign], "2", "0")):
+            with patch.object(ev.urllib.request, "urlopen", side_effect=[page([self.ibg]), bad]):
+                with self.assertRaises(ValueError):
+                    ev.getj_paged(ev.OCPI_LOCATIONS)
+
+    def test_retired_points_do_not_add_sockets_or_tariffs(self):
+        # Via Lietuva, Vaitkaus g. 13 in Vilnius, 2026-12-17. One retired
+        # point, one temporarily out of order. Neither has a verified rate.
+        loc = {"id": 4179, "country_code": "LT", "party_id": "IBG",
+               "coordinates": {"latitude": "54.6994650", "longitude": "25.2284300"}}
+        plug = {"standard": "IEC_62196_T2", "max_electric_power": 4000,
+                "tariff_ids": ["3c382124-6bed-11f0-be3b-06130e411a19"]}
+        removed = {"uid": 72102, "status": "REMOVED", "last_updated": "2026-12-17T11:31:14",
+                   "connectors": [{**plug, "id": 710050}]}
+        down = {"uid": 72339, "status": "OUTOFORDER", "last_updated": "2026-11-25T02:56:17",
+                "connectors": [{**plug, "id": 710288}]}
+        site, = self.fetch({**loc, "evses": [removed, down]})
+        self.assertEqual(site["sockets"], 1)
+        self.assertEqual(site["connectors"], [
+            {"standard": "Type 2", "power_kw": 4, "price_kwh": None, "count": 1}])
+        self.assertEqual(self.fetch({**loc, "evses": [removed]}), [])
+
+    def test_conflicting_retirement_at_same_time_is_order_independent(self):
+        # Two readings from IKI Aleksotas on 2026-12-17.
+        loc = {"id": 507, "country_code": "LT", "party_id": "IBG",
+               "coordinates": {"latitude": "54.8626250", "longitude": "23.8861460"}}
+        point = {"uid": 1680, "last_updated": "2026-12-16T17:13:07"}
+        retired = {**loc, "evses": [{**point, "status": "REMOVED"}]}
+        offline = {**loc, "evses": [{**point, "status": "OUTOFORDER"}]}
+        self.assertEqual(self.fetch(retired, offline), [])
+        self.assertEqual(self.fetch(offline, retired), [])
+        self.assertEqual(self.fetch(offline)[0]["sockets"], 1)
 
     def test_foreign_party_ignored_then_exact_rates_recovered(self):
         rows = self.fetch(self.ibg, self.ign)
