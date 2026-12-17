@@ -9,10 +9,47 @@ from unittest.mock import Mock, patch
 
 from scripts import fetch_ev_chargers as ev
 from scripts import verify_sources as gate
+from tools.audit.review_ev_streetlights import reviewed_sites
 
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = dt.datetime.fromisoformat("2026-12-16T20:45:00+00:00")
+
+
+class StreetlightTests(unittest.TestCase):
+    # Kintų g. 13 in the 17 Dec public operator map and national registry.
+    point = {"ocpi_id": "3682", "source": "vialietuva-ocpi", "operator": "In Balance grid, UAB",
+             "name": "Kintų g. 13 (2) | Vilniaus apšvietimas | Inbalance grid",
+             "address": "Kintų g. 13", "city": "Vilnius", "lat": 54.701895, "lon": 25.277332,
+             "sockets": 1, "power_kw": 4.0, "price": 0.29}
+    row = {"id": "dec5cc52-6bed-11f0-979b-067d641d3eb5", "publicity": 1, "totalPoints": 1,
+           "name": "Kintų g. 13 (2) | Vilniaus apšvietimas", "availablePoints": 0,
+           "location": {"city": "Vilnius", "street": "Kintų g. 13", "country": "LT",
+                        "coordinates": {"latitude": 54.701895, "longitude": 25.277332}},
+           "additionalInfo": "Svarbu žinoti: ši įkrovimo stotelė veikia tik tamsiuoju paros metu, "
+                             "kai įjungtas gatvės apšvietimas."}
+
+    def test_require_explicit_public_notice_and_unique_match(self):
+        reviewed = reviewed_sites([self.row], [self.point])
+        self.assertIn("3682", reviewed)
+        self.assertEqual(reviewed_sites([{**self.row, "availablePoints": 1}], [self.point]), reviewed)
+        for change in ({"additionalInfo": None}, {"publicity": 0}, {"totalPoints": 2}, {"name": ""}):
+            self.assertEqual(reviewed_sites([{**self.row, **change}], [self.point]), {})
+        self.assertEqual(reviewed_sites([self.row, self.row], [self.point]), {})
+        self.assertEqual(reviewed_sites([self.row], [self.point, self.point]), {})
+
+    def test_recheck_identity_without_altering_status_or_tariff(self):
+        sites = reviewed_sites([self.row], [self.point])
+        c = dict(self.point)
+        ev.apply_streetlights([c], sites)
+        self.assertEqual(c, {**self.point, "streetlight_only": True})
+        for change in ({"source": "osm"}, {"operator": "Ignitis, UAB"}, {"name": "Kintų g. 13"},
+                       {"lat": 54.702005}, {"sockets": 2}, {"power_kw": 22}, {"ocpi_id": "3683"}):
+            other = {**c, **change}
+            ev.apply_streetlights([other], sites)
+            self.assertEqual(other, {**self.point, **change})
+        ev.apply_streetlights([c], {})
+        self.assertEqual(c, self.point)
 
 
 class PriceRefreshTests(unittest.TestCase):

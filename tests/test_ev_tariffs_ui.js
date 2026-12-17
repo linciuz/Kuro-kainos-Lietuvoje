@@ -119,6 +119,20 @@ assert.match(context.evInfo(vaitkaus), /prieigų skaičius – 1$/);
 assert.doesNotMatch(context.evTariffs(vaitkaus, Date.now()), /×2/);
 assert.match(context.evTariffs({...vaitkaus, status: null}, Date.now()), /×2/);
 
+// The hours notice is independent of the reported state and the tariff.
+const lamp = {ocpi_id: "3682", operator: "In Balance grid, UAB", sockets: 1, streetlight_only: true,
+    status: {s: "down", a: 0, t: 1}, address: "Kintų g. 13", city: "Vilnius"};
+assert.match(context.evPopup(lamp), /Neprieinama[\s\S]*🌙 .*gatvių apšvietimą/);
+assert.match(context.evPopup({...lamp, status: {s: "available", a: 1, t: 1}}), /Laisva 1\/1[\s\S]*🌙/);
+assert.match(context.evInfo({...lamp, status: null}), /🌙/);
+assert.doesNotMatch(context.evInfo({...lamp, status: {s: "down", t: 2}}), /🌙/);
+assert.doesNotMatch(context.evInfo({...lamp, streetlight_only: false}), /🌙/);
+assert.match(context.evStatusBadge({...lamp, streetlight_only: false}), /Neveikia/);
+for (const lang of Object.keys(i18n.ev_status_free)) {
+    assert.ok(i18n.ev_streetlights[lang] && i18n.ev_unavailable[lang]);
+    assert.match(i18n.ev_stale_hint[lang], /Via Lietuv/);
+}
+
 const kaunas = {address: "Veiverių g. 171, Kaunas", city: "Kaunas"};
 assert.equal(context.evAddress(kaunas), kaunas.address);
 assert.doesNotMatch(decodeURIComponent(context.evNav(kaunas)), /Kaunas, Kaunas/);
@@ -202,6 +216,8 @@ async function checkOccupancy() {
     assert.equal(env.evStatus(row).viaAge, 2674);
     assert.match(env.evStatusBadge(row), /Laisva 1\/2.*account\.enefitvolt\.com/);
     assert.equal(env.EV_STATUS[1917].a, 2);
+    env.EV_STATUS[3703] = {s: "down", a: 0, t: 1, m: 1520};
+    assert.match(env.evStatusBadge({...lamp, ocpi_id: "3703"}), /Neprieinama.*ev-stale.*Via Lietuva.*Inbalance/);
     assert.equal(due, clock0 + 180000);
     clock += 30000;
     await env.loadEvStatus();

@@ -1702,11 +1702,11 @@ function evStatus(c) {
     return st;
 }
 
-function evStatusLabel(st) {
+function evStatusLabel(st, c) {
     const m = {
         available: ["🟢", t("ev_status_free", { a: st.a, t: st.t })],
         busy:      ["🔴", t("ev_status_busy", { t: st.t })],
-        down:      ["⚫", t("ev_status_down")],
+        down:      ["⚫", t(c?.streetlight_only && st.t === 1 ? "ev_unavailable" : "ev_status_down")],
         unknown:   ["⚪", t("ev_status_unknown")],
     }[st.s] || ["⚪", ""];
     return `${m[0]} ${m[1]}`;
@@ -1715,7 +1715,7 @@ function evStatusLabel(st) {
 function evStatusBadge(c) {
     const st = evStatus(c);
     if (!st) return "";
-    const badge = `<span class="ev-status ev-${st.s}">${esc(evStatusLabel(st))}</span>`;
+    const badge = `<span class="ev-status ev-${st.s}">${esc(evStatusLabel(st, c))}</span>`;
     if (st.checked) {
         const time = new Date(st.checked).toLocaleTimeString("lt-LT", { hour: "2-digit", minute: "2-digit" });
         const detail = "Via Lietuva · " + t("ev_updated_ago", { ago: agoMin(st.viaAge) });
@@ -1878,7 +1878,8 @@ function evTariffs(c, now) {
 function evInfo(c) {
     const total = evStatus(c)?.t ?? c.sockets;
     return [c.power_kw && !evConnectorRows(c).length ? `≤ ${c.power_kw} kW` : null,
-            total ? t(c.ocpi_id ? "ev_points" : "ev_sockets", { n: total }) : null].filter(Boolean).join(" · ");
+            total ? t(c.ocpi_id ? "ev_points" : "ev_sockets", { n: total }) : null,
+            c.streetlight_only && total === 1 ? "🌙 " + t("ev_streetlights") : null].filter(Boolean).join(" · ");
 }
 
 function evAddress(c) {
@@ -1962,7 +1963,7 @@ function evSharedPopup(group, marker, selected) {
     picker.setAttribute("aria-label", t("ev_charger"));
     group.forEach((c, i) => {
         const st = evStatus(c);
-        const status = st ? evStatusLabel(st) + (st.m > 1440 ? " ⚠️" : "") : "";
+        const status = st ? evStatusLabel(st, c) + (st.m > 1440 ? " ⚠️" : "") : "";
         const label = c.ocpi_id ? "#" + c.ocpi_id : c.operator || c.name;
         const option = document.createElement("option");
         option.textContent = [`${i + 1}/${group.length}`, status, label].filter(Boolean).join(" · ");

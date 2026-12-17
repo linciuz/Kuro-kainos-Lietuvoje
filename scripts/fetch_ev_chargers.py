@@ -11,6 +11,8 @@ Sources, merged:
     status through the Cloudflare Worker proxy — see worker/).
   * For unresolved OCPI references only, Via Lietuva's DATEX II publication
     (uniform station rate) and the Ignitis ON map (exact physical connector).
+  * Inbalance's published access restrictions for specific streetlight chargers.
+    These describe operating conditions, never live availability.
   * OpenStreetMap (Overpass) — broader location coverage for chargers not yet on
     the NAP (location + power only, no price/status).
 
@@ -46,6 +48,7 @@ for _s in (sys.stdout, sys.stderr):
 
 OUT = os.path.join("data", "sources", "ev_chargers.json")
 EV_OVERRIDES = os.path.join("data", "ev_overrides.json")
+STREETLIGHTS = Path("data/ev_streetlights.json")
 LT_BBOX = (53.7, 56.45, 20.8, 27.0)   # Lithuania's northernmost point is ~56.45N; 56.6 leaked LV chargers
 OVERPASS_MIRRORS = [
     "https://ovp.dresel.systems/api/interpreter",
@@ -634,6 +637,17 @@ def prices_due(health, now):
         return True
 
 
+def apply_streetlights(ocpi, sites):
+    """Recheck the reviewed operator notices even when reusing cached OCPI data."""
+    for c in ocpi:
+        c.pop("streetlight_only", None)
+        key = c.get("ocpi_id")
+        if (key in sites and c.get("source") == "vialietuva-ocpi"
+                and c.get("operator") == "In Balance grid, UAB" and c.get("sockets") == 1
+                and sites[key] == [c.get(k) for k in ("name", "address", "lat", "lon", "power_kw")]):
+            c["streetlight_only"] = True
+
+
 def main(prices_only=False):
     prev, prev_gen = prev_source_health()
     if prices_only and not prices_due(prev, dt.datetime.now(dt.timezone.utc)):
@@ -696,6 +710,16 @@ def main(prices_only=False):
         if not osm:
             osm = committed("osm")
             print(f"[warn] OSM empty — keeping {len(osm)} previously-committed OSM chargers")
+
+    # Optional access notes must never block status or price refreshes.
+    try:
+        sites = json.loads(STREETLIGHTS.read_bytes())["sites"]
+        if not isinstance(sites, dict):
+            raise ValueError("invalid site mapping")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        print(f"[warn] skipping streetlight notices: {exc}")
+        sites = {}
+    apply_streetlights(ocpi, sites)
 
     # Locations may be co-located but their tariff identities are independent.
     # Address/proximity is only used for deduplication, never tariff assignment.
