@@ -51,6 +51,19 @@ test("short pages advance by the requested limit and repeated EVSEs count once",
     assert.equal(writes.length, 1);
 });
 
+test("the 2031 EVSE dates at Tirkiliškių g. 51 do not make a 2025 site look new", async t => {
+    t.mock.timers.enable({apis: ["Date"], now: Date.parse("2026-12-17T13:56:59Z")});
+    const site = {id: 3820, last_updated: "2025-09-01T11:43:33", evses: [
+        {uid: 72111, status: "INOPERATIVE", last_updated: "2031-01-03T14:17:54"},
+        {uid: 72112, status: "INOPERATIVE", last_updated: "2031-01-03T14:17:53"}
+    ]};
+    const {res} = await replay(t, {0: [site, vaitkaus]}, {"X-Total-Count": "2"});
+    const data = await res.json();
+    assert.deepEqual(data[3820], {a: 0, t: 2, s: "down", m: Math.round(
+        (Date.parse("2026-12-17T15:56:59") - Date.parse(site.last_updated)) / 60000)});
+    assert.equal(data[4179].m, 32461);
+});
+
 test("a missing page cannot populate the live cache with a partial response", async t => {
     const { res, writes } = await replay(t, {0: [kaunas], 2000: [vaitkaus], 3000: [eldrive]});
     assert.equal(res.status, 503);
@@ -147,4 +160,35 @@ test("an operator supplement retains the original event age and requires full si
     for (const site of ocpi) site.last_updated = new Date().toLocaleString("sv-SE", {timeZone: "Europe/Vilnius"}).replace(" ", "T");
     assert.equal((await read())[1917].enefit, undefined);
     assert.equal(requests.length, before);
+});
+
+test("the verified public Enefit directory uses one request and excludes ambiguous states", async t => {
+    const sample = JSON.parse(gunzipSync(require("node:fs").readFileSync(
+        require.resolve("./fixtures/ene_public_20261217.json.gz"))));
+    // Replay both real responses after the 24-hour lookup threshold.
+    t.mock.timers.enable({apis: ["Date"], now: Date.parse(sample.captured_utc) + 25 * 3600000});
+    const worker = (await import(moduleUrl)).default;
+    global.caches = {default: {match: async req =>
+        new URL(req.url).pathname === "/__poke-guard" ? new Response() : undefined, put: async () => {}}};
+    t.after(() => { delete global.caches; });
+    const batches = [];
+    t.mock.method(global, "fetch", async (url, opts) => {
+        if (new URL(url).hostname === "ev.vialietuva.lt")
+            return Response.json({status_code: 1000, data: sample.ocpi}, {headers: {"X-Total-Count": "164"}});
+        batches.push(JSON.parse(opts.body).filterByIds);
+        return Response.json({success: true, data: sample.data});
+    });
+    const result = await worker.fetch(new Request("https://example.org/ev-status"), {}, {waitUntil() {}});
+    const sites = await result.json();
+    assert.equal(result.status, 200);
+    assert.equal(batches.length, 1);
+    assert.equal(batches[0].length, 336);
+    assert.deepEqual(batches[0].sort(), sample.data.map(r => r.id).sort());
+    assert.equal(Object.keys(sites).length, 164);
+    assert.equal(Object.values(sites).reduce((n, r) => n + r.t, 0), 688);
+    assert.equal(Object.values(sites).filter(r => r.enefit).length, 139);
+    assert.equal(sites[2698].enefit.a, 4);
+    assert.equal(sites[2874].enefit.a, 4);
+    assert.equal(sites[2669].enefit.s, "unknown");
+    assert.equal(sites[2613].enefit, undefined);
 });

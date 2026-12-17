@@ -2,7 +2,7 @@
   "generated": "2026-12-17T13:39:33Z",
   "source": "Via Lietuva (OCPI + DATEX II) + Ignitis ON + OpenStreetMap",
   "attribution": "Via Lietuva (https://ev.vialietuva.lt/atviri-duomenys-1, https://creativecommons.org/licenses/by/4.0/). Records filtered, grouped and matched with Ignitis ON connector rates. OpenStreetMap contributors (https://www.openstreetmap.org/copyright).",
-  "count": 2077,
+  "count": 2078,
   "ocpi_count": 1982,
   "with_price": 1647,
   "source_health": {
@@ -48613,6 +48613,19 @@
       "power_kw": null,
       "price": null,
       "sockets": null,
+      "ocpi_id": null,
+      "source": "manual"
+    },
+    {
+      "lat": 55.801209,
+      "lon": 23.562891,
+      "name": "Norfa XL Taikos g. 9, Radviliškis",
+      "operator": "Enefit, UAB",
+      "address": "Taikos g. 9",
+      "city": "Radviliškis",
+      "power_kw": 240,
+      "price": null,
+      "sockets": 4,
       "ocpi_id": null,
       "source": "manual"
     }

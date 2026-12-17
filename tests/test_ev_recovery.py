@@ -53,6 +53,14 @@ class StreetlightTests(unittest.TestCase):
 
 
 class PriceRefreshTests(unittest.TestCase):
+    def test_map_only_pin_yields_to_the_same_registered_site(self):
+        manual = {"operator": "Enefit, UAB", "address": "Taikos g. 9", "city": "Radviliškis",
+                  "lat": 55.8012095, "lon": 23.562891}
+        registered = {**manual, "address": "Taikos g. 9, Radviliškis", "lat": 55.80121}
+        self.assertTrue(ev.covered_by_registry(manual, [registered]))
+        self.assertFalse(ev.covered_by_registry(manual, [{**registered, "operator": "Ignitis, UAB"}]))
+        self.assertFalse(ev.covered_by_registry(manual, [{**registered, "lat": 55.80713, "lon": 23.541904}]))
+
     def test_only_one_success_per_tariff_window_including_midnight(self):
         health = {"ocpi": {"last_success_utc": "2026-12-17T06:13:49Z"}}
         self.assertFalse(ev.prices_due(health, dt.datetime.fromisoformat("2026-12-17T06:39:59Z")))
