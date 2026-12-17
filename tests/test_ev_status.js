@@ -64,6 +64,22 @@ test("the 2031 EVSE dates at Tirkiliškių g. 51 do not make a 2025 site look ne
     assert.equal(data[4179].m, 32461);
 });
 
+test("Dembava occupancy changes even when both point timestamps and the site timestamp stay old", async t => {
+    // Via Lietuva at 15:58:58 and 16:02:09 UTC on 17 December 2026.
+    t.mock.timers.enable({apis: ["Date"], now: Date.parse("2026-12-17T15:58:58Z")});
+    const site = {id: 2621, last_updated: "2026-12-15T18:57:49", evses: [
+        {uid: 69316, status: "AVAILABLE", last_updated: "2026-12-15T12:04:09"},
+        {uid: 69317, status: "AVAILABLE", last_updated: "2026-12-15T18:57:48"}
+    ]};
+    const {res} = await replay(t, {0: [site]}, {"X-Total-Count": "1"});
+    assert.deepEqual((await res.json())[2621], {a: 2, t: 2, s: "available", m: 2821});
+    site.evses[0].status = "CHARGING";
+    t.mock.timers.tick(191000);
+    const worker = (await import(moduleUrl)).default;
+    const next = await worker.fetch(new Request("https://example.org/ev-status"), {}, {waitUntil() {}});
+    assert.deepEqual((await next.json())[2621], {a: 1, t: 2, s: "available", m: 2824});
+});
+
 test("a missing page cannot populate the live cache with a partial response", async t => {
     const { res, writes } = await replay(t, {0: [kaunas], 2000: [vaitkaus], 3000: [eldrive]});
     assert.equal(res.status, 503);

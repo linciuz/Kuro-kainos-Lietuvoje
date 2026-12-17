@@ -39,8 +39,11 @@ app works exactly as before.
 - `POST /report`  `{ station, fuel, price }` → stores it (validates fuel + 0.3–3.5 €/L range)
 - `GET  /ev-status` → EV occupancy `{ "<ocpi_id>": {a, t, s, m} }` (a=available,
   t=distinct non-removed charging points, s=available|busy|down|unknown,
-  m=minutes since the latest location or active EVSE change when known).
-  This is a modification time. An unchanged value does not establish an outage.
+  m=minutes since the latest valid location or active EVSE timestamp when known).
+  Point states can change while the reported timestamps stay fixed. For example,
+  at Dembavos g. 32 (#2621) on 17 December 2026 the national count fell from
+  two free to one while all three timestamps still showed 15 December.
+  Read the count on each refresh. Keep the age warning independent of that count.
   Via Lietuva groups locations after
   pagination. Advance by the requested page size or a smaller server limit.
   Complete snapshots are cached for 180s. Failed downloads return HTTP 503
