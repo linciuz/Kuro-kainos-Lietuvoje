@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-17T07:31:48Z",
+ "generated_utc": "2026-12-17T07:40:08Z",
  "price_date": "2026-12-16",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -33,7 +33,7 @@
    "min": 0.89,
    "avg": 1.028,
    "max": 1.14,
-   "count": 590
+   "count": 589
   }
  },
  "cheapest": {
@@ -56,7 +56,7 @@
    "municipality": "Kauno m. sav."
   }
  },
- "count": 746,
+ "count": 745,
  "stations": [
   {
    "network": "UAB Baltic Petroleum",
@@ -1428,22 +1428,6 @@
    "diesel": 2.02,
    "lpg": 1.0,
    "price_updated": "2026-12-16T12:39:32+02:00",
-   "price_src": "portal",
-   "display_municipality": null,
-   "display_municipality_source": null,
-   "display_address": null,
-   "display_address_source": null
-  },
-  {
-   "network": "UAB Topgas",
-   "address": "Kaišiadorys, Paukštininkų g. 13, 56161",
-   "municipality": "Kaišiadorių r. sav.",
-   "lat": 54.865105,
-   "lon": 24.434153,
-   "petrol95": null,
-   "diesel": null,
-   "lpg": 1.0,
-   "price_updated": "2026-12-16T10:00:00+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,

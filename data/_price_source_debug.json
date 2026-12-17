@@ -1,29 +1,20 @@
 {
- "checked_utc": "2026-12-17T07:31:01Z",
+ "checked_utc": "2026-12-17T07:39:54Z",
  "engine": "ok",
  "file_date": "2026-12-16",
- "stations": 749,
+ "stations": 759,
  "winners": {
-  "sharepoint": 702,
-  "unpriced": 15,
-  "saurida": 32
+  "portal": 745,
+  "unpriced": 14
  },
  "sources": [
   {
    "source": "portal",
-   "ok": false,
-   "date": null,
-   "error": "ValueError: invalid LEA fuel listing",
-   "retired": false,
-   "fetched_utc": "2026-12-17T07:31:02Z"
-  },
-  {
-   "source": "sharepoint",
    "ok": true,
    "date": "2026-12-16",
    "error": null,
    "retired": false,
-   "fetched_utc": "2026-12-17T07:31:17Z"
+   "fetched_utc": "2026-12-17T07:39:54Z"
   }
  ]
 }
