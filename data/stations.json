@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-17T08:31:02Z",
+    "resolved_utc": "2026-12-17T08:46:04Z",
     "winner_counts": {
       "portal": 715,
       "unpriced": 43
@@ -17,7 +17,7 @@
         "date": "2026-12-17",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-17T08:31:02Z"
+        "fetched_utc": "2026-12-17T08:46:04Z"
       }
     ]
   },
@@ -29,8 +29,8 @@
       "count": 698
     },
     "diesel": {
-      "min": 0.94,
-      "avg": 2.077,
+      "min": 1.929,
+      "avg": 2.079,
       "max": 2.21,
       "count": 700
     },
@@ -8971,15 +8971,17 @@
       "municipality": "Rietavo sav.",
       "locality": "",
       "petrol95": 1.54,
-      "diesel": 0.94,
+      "diesel": 1.94,
       "lpg": 0.95,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-17T10:00:00+02:00",
+      "price_updated": "2026-12-17T10:35:51+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "10:35",
       "lat": 55.736244,
       "lon": 22.13831,
       "approx": false
