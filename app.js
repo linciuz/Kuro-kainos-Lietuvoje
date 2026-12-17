@@ -1651,20 +1651,24 @@ function evStatus(c) {
     return (c.ocpi_id && EV_STATUS[c.ocpi_id]) || null;
 }
 
-function evStatusBadge(c) {
-    const st = evStatus(c);
-    if (!st) return "";
+function evStatusLabel(st) {
     const m = {
         available: ["🟢", t("ev_status_free", { a: st.a, t: st.t })],
         busy:      ["🔴", t("ev_status_busy", { t: st.t })],
         down:      ["⚫", t("ev_status_down")],
         unknown:   ["⚪", t("ev_status_unknown")],
     }[st.s] || ["⚪", ""];
+    return `${m[0]} ${m[1]}`;
+}
+
+function evStatusBadge(c) {
+    const st = evStatus(c);
+    if (!st) return "";
     // Operator data can go stale (13% of sites are >24h old) — say so instead of
     // presenting a week-old status as live truth.
     const stale = (st.m != null && st.m > 1440)
         ? ` <span class="ev-stale" title="${escAttr(t("ev_stale_hint"))}">⚠️ ${esc(t("ev_updated_ago", { ago: agoMin(st.m) }))}</span>` : "";
-    return `<span class="ev-status ev-${st.s}">${m[0]} ${m[1]}</span>${stale}`;
+    return `<span class="ev-status ev-${st.s}">${esc(evStatusLabel(st))}</span>${stale}`;
 }
 
 // Latest user complaint for a charger ("broken" newer than any "ok" counter-report).
@@ -1795,11 +1799,15 @@ function evTariffs(c, now) {
     const rows = evConnectorRows(c);
     const unknown = esc(t("ev_tariff_unknown"));
     if (!rows.length) return `<div class="ev-tariff-unknown">${unknown}</div>`;
+    // The operator can add or retire points between directory refreshes.
+    // Keep connector rates, but don't repeat obsolete quantities beside live totals.
+    const live = evStatus(c);
+    const countsCurrent = !live || live.t === c.sockets;
     return `<ul class="ev-tariffs">${rows.map(connector => {
         const p = evConnectorPrice(connector, now);
         const label = [connector.standard || t("ev_connector_unknown"),
             connector.power_kw > 0 ? `${connector.power_kw} kW` : "",
-            connector.count > 1 ? `×${connector.count}` : ""].filter(Boolean).join(" · ");
+            countsCurrent && connector.count > 1 ? `×${connector.count}` : ""].filter(Boolean).join(" · ");
         const rate = p == null ? `<span class="ev-tariff-unknown">${unknown}</span>`
             : `<b>€${p.toFixed(Math.round(p * 1000) % 10 !== 0 ? 3 : 2)}/kWh</b>`;
         return `<li><span>${esc(label)}</span> ${rate}</li>`;
@@ -1807,15 +1815,23 @@ function evTariffs(c, now) {
 }
 
 function evInfo(c) {
+    const total = evStatus(c)?.t ?? c.sockets;
     return [c.power_kw && !evConnectorRows(c).length ? `≤ ${c.power_kw} kW` : null,
-            c.sockets ? t("ev_sockets", { n: c.sockets }) : null].filter(Boolean).join(" · ");
+            total ? t(c.ocpi_id ? "ev_points" : "ev_sockets", { n: total }) : null].filter(Boolean).join(" · ");
+}
+
+function evAddress(c) {
+    const addr = (c.address || "").trim();
+    const city = (c.city || "").trim();
+    if (!addr || !city || addr.split(",").some(part => part.trim().toLowerCase() === city.toLowerCase())) return addr;
+    return addr + ", " + city;
 }
 
 function evNav(c) {
     const ll = `${c.lat},${c.lon}`;
     // Navigate by address when we have one; otherwise fall back to the exact
     // coordinates so chargers with no street address still get directions.
-    const addr = c.address ? encodeURIComponent(`${c.address}${c.city ? ", " + c.city : ""}`) : "";
+    const addr = encodeURIComponent(evAddress(c));
     const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${addr || ll}`;
     const waze = addr ? `https://waze.com/ul?q=${addr}&navigate=yes` : `https://waze.com/ul?ll=${ll}&navigate=yes`;
     return `<a class="nav-btn nav-gmaps" href="${gmaps}" target="_blank" rel="noopener">🗺️ Google Maps</a>
@@ -1848,7 +1864,7 @@ function renderListEv() {
             const dist = (userPos && c._dist != null) ? `<span class="dist-badge">📍 ${fmtDist(c._dist)}</span>` : "";
             const info = evInfo(c);
             const badge = evStatusBadge(c);
-            const addr = c.address ? esc(`${c.address}${c.city ? ", " + c.city : ""}`) : "";
+            const addr = esc(evAddress(c));
             return `<div class="station-card">
                 <button class="fav-btn" data-key="${esc(favKey(c))}">${isFav(favKey(c)) ? "★" : "☆"}</button>
                 ${dist}${badge}
@@ -1865,29 +1881,71 @@ function renderListEv() {
         }).join("");
 }
 
+function evPopup(c) {
+    const info = evInfo(c);
+    const badge = evStatusBadge(c);
+    const addr = esc(evAddress(c));
+    return `<div class="popup-name">⚡ ${esc(c.operator || c.name || t("ev_charger"))}</div>
+        ${addr ? `<div class="popup-addr">${addr}</div>` : ""}
+        ${badge ? `<div>${badge}</div>` : ""}
+        ${evUserNote(c)}
+        ${info ? `<div>${info}</div>` : ""}
+        ${evTariffs(c, Date.now())}
+        <div class="popup-nav">${evNav(c)}</div>`;
+}
+
+function evSharedPopup(group, marker) {
+    const wrap = document.createElement("div");
+    const picker = document.createElement("select");
+    picker.className = "ev-map-picker";
+    picker.setAttribute("aria-label", t("ev_charger"));
+    group.forEach((c, i) => {
+        const st = evStatus(c);
+        const status = st ? evStatusLabel(st) + (st.m > 1440 ? " ⚠️" : "") : "";
+        const label = c.ocpi_id ? "#" + c.ocpi_id : c.operator || c.name;
+        const option = document.createElement("option");
+        option.textContent = [`${i + 1}/${group.length}`, status, label].filter(Boolean).join(" · ");
+        picker.append(option);
+    });
+    const details = document.createElement("div");
+    details.innerHTML = evPopup(group[0]);
+    picker.onchange = () => {
+        details.innerHTML = evPopup(group[picker.selectedIndex]);
+        marker.getPopup().update();
+    };
+    wrap.append(picker, details);
+    return wrap;
+}
+
 function renderMapEv() {
     ensureMap();
     if (!map) return;
     setTimeout(() => map.invalidateSize(), 0);
     markersLayer.clearLayers();
-    const rows = getChargers().slice(0, 500);   // cap markers (sorted, so most relevant first)
-    const now = Date.now();
+    // One pin per exact coordinate. Keep entries separate, including reports,
+    // prices and directions. Apply the 500-pin cap without splitting a group.
+    const groups = new Map();
+    for (const c of getChargers()) {
+        const key = `${c.lat},${c.lon}`;
+        if (!groups.has(key)) {
+            if (groups.size >= 500) continue;
+            groups.set(key, []);
+        }
+        groups.get(key).push(c);
+    }
     const bounds = [];
-    rows.forEach(c => {
+    const rank = c => ({ available: 0, busy: 1, down: 2, unknown: 3 }[evStatus(c)?.s] ?? 4);
+    groups.forEach(group => {
+        // A busy or unreported unit must not obscure an available one.
+        group.sort((a, b) => rank(a) - rank(b));
+        const c = group[0];
         const st = evStatus(c);
         const pinCls = st ? `ev-pin ev-${st.s}` : "ev-pin";
-        const icon = L.divIcon({ className: "", html: `<div class="${pinCls}">⚡</div>`, iconSize: null, iconAnchor: [11, 11] });
-        const info = evInfo(c);
-        const badge = evStatusBadge(c);
-        const addr = c.address ? esc(`${c.address}${c.city ? ", " + c.city : ""}`) : "";
-        const popup = `<div class="popup-name">⚡ ${esc(c.operator || c.name || t("ev_charger"))}</div>
-            ${addr ? `<div class="popup-addr">${addr}</div>` : ""}
-            ${badge ? `<div>${badge}</div>` : ""}
-            ${evUserNote(c)}
-            ${info ? `<div>${info}</div>` : ""}
-            ${evTariffs(c, now)}
-            <div class="popup-nav">${evNav(c)}</div>`;
-        L.marker([c.lat, c.lon], { icon }).bindPopup(popup, { minWidth: 200 }).addTo(markersLayer);
+        const count = group.length > 1 ? `<span class="ev-pin-count">${group.length}</span>` : "";
+        const icon = L.divIcon({ className: "", html: `<div class="${pinCls}">⚡${count}</div>`, iconSize: null, iconAnchor: [11, 11] });
+        const marker = L.marker([c.lat, c.lon], { icon });
+        const popup = group.length > 1 ? evSharedPopup(group, marker) : evPopup(c);
+        marker.bindPopup(popup, { minWidth: 200 }).addTo(markersLayer);
         bounds.push([c.lat, c.lon]);
     });
     if (!userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });

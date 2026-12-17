@@ -5,21 +5,27 @@ const vm = require("node:vm");
 const app = fs.readFileSync(path.join(__dirname, "../app.js"), "utf8");
 const i18n = JSON.parse(fs.readFileSync(path.join(__dirname, "../i18n_source.json"), "utf8"));
 const names = ["getChargers", "evConnectorRows", "evConnectorPrice", "evComparablePrice",
-    "evTariffs", "evInfo", "renderListEv", "renderMapEv", "renderSummaryEv"];
+    "evTariffs", "evInfo", "evAddress", "evNav", "evPopup", "evSharedPopup", "evStatusLabel", "evStatusBadge",
+    "renderListEv", "renderMapEv", "renderSummaryEv"];
 const fns = names.map(name => {
     const m = app.match(new RegExp("^function " + name + "\\([^]*?^}", "m"));
     assert.ok(m, name); return m[0];
 }).join("\n");
-const list = {}, summary = {style: {}}, popups = [];
+const list = {}, summary = {style: {}}, popups = [], icons = [];
+function element() {
+    return {children: [], append(...nodes) { this.children.push(...nodes); }, setAttribute() {}};
+}
 const context = vm.createContext({
     userPos: null, radiusKm: 0, sortDir: "asc", showFavsOnly: false, EV: {}, ELEC: null,
-    REPORT_API: null, t: (key, vars = {}) => (i18n[key]?.lt || key).replace("{n}", vars.n),
-    esc: s => String(s).replaceAll("<", "&lt;"), evUserNote: () => "", evStatusBadge: () => "",
-    evStatus: () => null, isFav: () => false, favKey: () => "k", evNav: () => "", evReportRow: () => "",
-    document: {getElementById: id => id === "stations-list" ? list : id === "summary" ? summary : {value: ""}},
+    REPORT_API: null, t: (key, vars = {}) => (i18n[key]?.lt || key).replace(/\{(\w+)\}/g, (_, k) => vars[k]),
+    esc: s => String(s).replaceAll("<", "&lt;"), evUserNote: () => "",
+    evStatus: c => c.status, isFav: () => false, favKey: () => "k", evReportRow: () => "",
+    document: {createElement: element,
+        getElementById: id => id === "stations-list" ? list : id === "summary" ? summary : {value: ""}},
     ensureMap: () => {}, setTimeout: () => {}, addUserMarker: () => {},
-    map: {fitBounds() {}}, markersLayer: {clearLayers() { popups.length = 0; }},
-    L: {divIcon: () => "", marker: () => ({bindPopup(html) { popups.push(html); return this; }, addTo() {}})},
+    map: {fitBounds() {}}, markersLayer: {clearLayers() { popups.length = icons.length = 0; }},
+    L: {divIcon: opts => icons.push(opts.html), marker: () => ({bindPopup(html) { popups.push(html); return this; },
+        getPopup: () => ({update() {}}), addTo() {}})},
 });
 vm.runInContext(fns, context);
 const mk = (name, connectors, price = .05) => ({name, lat: 54.7, lon: 25.2, power_kw: 200, sockets: 4, connectors, price});
@@ -40,16 +46,62 @@ assert.equal(context.evComparablePrice(mk("Reverse", [dc, ac]), Date.now()), .29
 context.renderListEv();
 context.renderMapEv();
 context.renderSummaryEv();
-for (const html of [list.innerHTML, popups.join("")]) {
+const [choices, rendered] = popups[0].children;
+const popupRows = choices.children.map((_, i) => {
+    choices.selectedIndex = i;
+    choices.onchange();
+    return rendered.innerHTML;
+});
+assert.equal(popupRows.length, context.EV.chargers.length);
+for (const html of [list.innerHTML, popupRows.join("")]) {
     assert.match(html, /Type 2 · 22 kW · ×2<\/span> <b>€0\.29\/kWh/);
     assert.match(html, /CCS · 200 kW · ×2<\/span> <b>€0\.37\/kWh/);
     assert.match(html, /Kaina nepatvirtinta/);
     assert.doesNotMatch(html, /€0\.05|€0\.03/);
 }
 assert.match(summary.innerHTML, /Stotelės su palyginamomis jungčių kainomis: 2/);
-for (const key of ["ev_tariff_unknown", "ev_connector_unknown", "ev_comparable_count"]) {
+for (const key of ["ev_tariff_unknown", "ev_connector_unknown", "ev_comparable_count", "ev_points"]) {
     assert.equal(Object.keys(i18n[key]).length, 11);
 }
+
+// Two distinct OCPI sites at one coordinate in Vilnius, 2026-12-17.
+const yellowstone = {lat: 54.687644, lon: 25.262723, address: "Jasinskio 14B"};
+const free = {...yellowstone, ocpi_id: "3305", sockets: 8, status: {s: "available", a: 4, t: 8},
+    connectors: [{standard: "Type 2", power_kw: 22, price_kwh: null, count: 8}]};
+const busy = {...yellowstone, ocpi_id: "3306", sockets: 2, status: {s: "busy", a: 0, t: 2},
+    connectors: [{standard: "Type 2", power_kw: 22, price_kwh: null, count: 2}]};
+context.EV.chargers = [busy, free];
+context.renderMapEv();
+assert.equal(popups.length, 1);
+assert.match(icons[0], /ev-available.*ev-pin-count">2/);
+const [picker, details] = popups[0].children;
+assert.equal(picker.children.length, 2);
+assert.match(picker.children[0].textContent, /4\/8.*#3305/);
+assert.match(details.innerHTML, /Laisva 4\/8/);
+picker.selectedIndex = 1;
+picker.onchange();
+assert.match(details.innerHTML, /Užimta \(0\/2\)/);
+assert.doesNotMatch(details.innerHTML, /4\/8|×8/);
+context.EV.chargers = [busy];
+context.renderMapEv();
+assert.match(icons[0], /ev-busy/);
+assert.doesNotMatch(icons[0], /ev-pin-count/);
+assert.match(popups[0], /Užimta \(0\/2\)/);
+
+// The live record at Vaitkaus g. 13 has already dropped a retired point.
+const vaitkaus = {ocpi_id: "4179", sockets: 2, status: {s: "down", a: 0, t: 1},
+    connectors: [{standard: "Type 2", power_kw: 4, price_kwh: null, count: 2}]};
+assert.match(context.evInfo(vaitkaus), /prieigų skaičius – 1$/);
+assert.doesNotMatch(context.evTariffs(vaitkaus, Date.now()), /×2/);
+assert.match(context.evTariffs({...vaitkaus, status: null}, Date.now()), /×2/);
+
+const kaunas = {address: "Veiverių g. 171, Kaunas", city: "Kaunas"};
+assert.equal(context.evAddress(kaunas), kaunas.address);
+assert.doesNotMatch(decodeURIComponent(context.evNav(kaunas)), /Kaunas, Kaunas/);
+assert.equal(context.evAddress({address: "Studentų g. 47, Vilnius, Lithuania", city: "Vilnius"}),
+    "Studentų g. 47, Vilnius, Lithuania");
+assert.equal(context.evAddress({address: "Vaitkaus g. 13", city: "Vilnius"}), "Vaitkaus g. 13, Vilnius");
+assert.equal(context.evAddress({city: "Vilnius"}), "");
 
 // Two real versions of the same connectors at Taikos pr. 80, Visaginas.
 async function checkReload() {
