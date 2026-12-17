@@ -119,3 +119,6 @@ class EvTariffTests(unittest.TestCase):
 
     def test_actual_list_map_and_sort_renderers(self):
         subprocess.run(["node", str(Path(__file__).with_name("test_ev_tariffs_ui.js"))], check=True)
+
+    def test_worker_charging_point_totals(self):
+        subprocess.run(["node", str(Path(__file__).with_name("test_ev_status.js"))], check=True)
