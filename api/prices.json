@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-17T15:09:43Z",
+ "generated_utc": "2026-12-17T15:24:15Z",
  "price_date": "2026-12-17",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -3141,8 +3141,8 @@
    "lpg": 1.049,
    "price_updated": "2026-12-17T10:00:00+02:00",
    "price_src": "portal",
-   "display_municipality": null,
-   "display_municipality_source": null,
+   "display_municipality": "Kauno m. sav.",
+   "display_municipality_source": "https://emsi.lt/wp-json/wpgmza/v1/markers",
    "display_address": null,
    "display_address_source": null
   },
@@ -10718,8 +10718,8 @@
    "network": "UAB Baltic Petroleum",
    "address": "Padustėlio k., V. Striogos g. 4A, 32306",
    "municipality": "Zarasų r. sav.",
-   "lat": 55.739451,
-   "lon": 25.85242,
+   "lat": 55.739841,
+   "lon": 25.852163,
    "petrol95": 1.669,
    "diesel": 2.079,
    "lpg": null,
@@ -10727,8 +10727,8 @@
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
-   "display_address": null,
-   "display_address_source": null
+   "display_address": "Dusetos, Vytauto Striogos g. 4A, 32312",
+   "display_address_source": "https://fuelis.lt/atviri-duomenys.html#dusetos"
   },
   {
    "network": "UAB Baltic Petroleum",

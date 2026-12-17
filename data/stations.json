@@ -3788,7 +3788,9 @@
       "price_src": "portal",
       "lat": 54.951532,
       "lon": 23.893635,
-      "approx": false
+      "approx": false,
+      "display_municipality": "Kauno m. sav.",
+      "display_municipality_source": "https://emsi.lt/wp-json/wpgmza/v1/markers"
     },
     {
       "network": "UAB Emsi",
@@ -13239,10 +13241,12 @@
       ],
       "price_updated": "2026-12-17T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.739451,
-      "lon": 25.85242,
+      "lat": 55.739841,
+      "lon": 25.852163,
       "approx": false,
-      "coord_source": "lea_portal"
+      "coord_source": "verified",
+      "display_address": "Dusetos, Vytauto Striogos g. 4A, 32312",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#dusetos"
     },
     {
       "network": "UAB Viada LT",
@@ -14937,9 +14941,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 55.353403,
-      "lon": 21.496449,
-      "approx": true
+      "lat": 55.358795,
+      "lon": 21.50334,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Bonsa",
@@ -14973,9 +14978,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 54.588062,
-      "lon": 25.172137,
-      "approx": true
+      "lat": 54.22686,
+      "lon": 23.525304,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Circle K Lietuva",
@@ -15008,9 +15014,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 55.376456,
-      "lon": 23.1989,
-      "approx": true
+      "lat": 55.461443,
+      "lon": 22.693344,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Circle K Lietuva",
@@ -15060,9 +15067,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 54.68285,
-      "lon": 25.285623,
-      "approx": true
+      "lat": 54.835696,
+      "lon": 25.460297,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Eniris",
@@ -15217,9 +15225,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 54.67923,
-      "lon": 23.200441,
-      "approx": true
+      "lat": 54.67677,
+      "lon": 23.418013,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Regusa",

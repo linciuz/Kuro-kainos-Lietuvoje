@@ -224,14 +224,18 @@ for (const original of sharedCases) {
     assert.equal(key(context.sharedStationTarget(key(original)).station), key(target.station));
     sharedResults.push({ originalKey: key(original), selectedKey: key(target.station), municipality: select.value });
 }
-// Coordinate corrections now put nine formerly visible registry aliases at
+// Coordinate corrections now put ten formerly visible registry aliases at
 // their verified priced premises. Keep each previously stored raw favourite
 // reachable, with its own recorded fuel support and unchanged source prices.
 const newlyCoalesced = [...after.aliases.keys()].filter(k => !before.aliases.has(k));
-assert.equal(newlyCoalesced.length, 9, "All nine actual newly coalesced aliases must be covered");
+assert.equal(newlyCoalesced.length, 10, "All ten actual newly coalesced aliases must be covered");
 const favouriteCases = input.after.stations.filter(s => newlyCoalesced.includes(key(s)));
 assert.equal(favouriteCases.filter(s => s.network === "UAB Saurida").length, 8);
 assert.equal(favouriteCases.filter(s => s.network === "UAB Alauša").length, 1);
+const andopasAlias = "UAB Andopas|Ramučių g.43,  Barzdūnų k.|Šilutės r. sav.";
+assert.ok(newlyCoalesced.includes(andopasAlias));
+assert.equal(after.aliases.get(andopasAlias).stationKey,
+    "UAB Andopas|Šilutė, Ramučių g. 43, 99150|Šilutės r. sav.");
 municipality = "";
 searchText = "";
 context.document.getElementById = id => id === "stations-list" ? list
@@ -286,7 +290,7 @@ context.fuelType = "lpg";
 context.dedupePricelessStations();
 assert.deepEqual(new Set(context.getRows().map(key)), new Set(newlyCoalesced), "Combined saved favourites lost an actual alias");
 context.dedupePricelessStations();
-assert.equal(context.getRows().length, 9);
+assert.equal(context.getRows().length, newlyCoalesced.length);
 console.log(JSON.stringify({
     sourceKeys: sourceKeys.size, invisibleBefore: 8, invisibleAfter: 0,
     runtimeBefore: before.kept, runtimeAfter: after.kept,
