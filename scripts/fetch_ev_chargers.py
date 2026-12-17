@@ -100,25 +100,28 @@ def getj(url):
 
 
 def getj_paged(url, page=1000):
-    """A short page is normal, but never accept fewer rows than advertised."""
-    offset, out, total = 0, [], None
+    """Via Lietuva groups rows into locations after applying offset and limit."""
+    offset, out, total, step = 0, [], None, None
     while True:
         sep = "&" if "?" in url else "?"
         req = urllib.request.Request(f"{url}{sep}offset={offset}&limit={page}",
                                      headers={"User-Agent": "KuroKainosLietuvoje/1.0", "Accept": "application/json"})
         with urllib.request.urlopen(req, timeout=180, context=_CTX) as r:
-            if total is None:
-                total = int(r.headers.get("X-Total-Count") or 0)
+            count = int(r.headers.get("X-Total-Count") or 0)
+            limit = min(page, int(r.headers.get("X-Limit") or page))
+            if count < 1 or limit < 1 or (total is not None and (count, limit) != (total, step)):
+                raise ValueError(f"invalid OCPI pagination at offset {offset}")
+            total, step = count, limit
             result = json.load(r)
-            if result.get("status_code", 1000) != 1000 or not isinstance(result.get("data"), list):
+            if result.get("status_code") != 1000 or not isinstance(result.get("data"), list):
                 raise ValueError(f"invalid OCPI location page at offset {offset}")
             batch = result["data"]
+        if not batch or len(batch) > min(total, step):
+            raise ValueError(f"incomplete OCPI locations at offset {offset} of {total}")
         out.extend(batch)
-        if not batch and total and len(out) < total:
-            raise ValueError(f"incomplete OCPI locations: {len(out)} of {total} rows")
-        if not batch or (total and len(out) >= total):
+        offset += step
+        if offset >= total:
             return out
-        offset += len(batch)
 
 
 # --- Lithuania NAP OCPI (official: locations + power + price) -----------------
@@ -278,6 +281,32 @@ def address_key(row):
     return re.sub(r"[.\s]+", "", (row.get("address") or "").split(",")[0].casefold())
 
 
+def active_locations(locations):
+    """Match the live Worker's retirement rule, even on overlapping pages."""
+    def key(loc, point):
+        uid = point.get("uid") or point.get("evse_id")
+        if loc.get("id") is not None and uid:
+            return loc.get("country_code"), loc.get("party_id"), str(loc["id"]), str(uid)
+
+    # This feed uses local ISO timestamps. Removal wins ties, but a newer
+    # reading can put a point back in service. Keep all active tariff evidence.
+    retired = {}
+    for loc in locations:
+        for point in loc.get("evses") or []:
+            if point.get("status") == "REMOVED" and (k := key(loc, point)):
+                retired[k] = max(retired.get(k, ""), point.get("last_updated") or "")
+    for loc in locations:
+        points = []
+        for point in loc.get("evses") or []:
+            if point.get("status") == "REMOVED":
+                continue
+            cutoff = retired.get(key(loc, point))
+            if cutoff is None or (point.get("last_updated") or "") > cutoff:
+                points.append(point)
+        if points:
+            yield {**loc, "evses": points}
+
+
 def fetch_ocpi(ignitis_rates=None, datex=None):
     now = dt.datetime.now(dt.timezone.utc)
     expiry_limit = (now + dt.timedelta(hours=96)).replace(microsecond=0).isoformat()
@@ -292,7 +321,7 @@ def fetch_ocpi(ignitis_rates=None, datex=None):
     if not tariffs:
         raise ValueError("OCPI tariffs have no operator identifiers")
 
-    locations = getj_paged(OCPI_LOCATIONS)
+    locations = list(active_locations(getj_paged(OCPI_LOCATIONS)))
     labels = {}
     owners = {}
     for loc in locations:
