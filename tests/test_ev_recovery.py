@@ -1,6 +1,7 @@
 """Exercise EV tariff identity and location refreshes with public December 2026 records."""
 import datetime as dt
 import json
+import tempfile
 import unittest
 from io import BytesIO
 from pathlib import Path
@@ -12,6 +13,62 @@ from scripts import verify_sources as gate
 
 FIXTURES = Path(__file__).with_name("fixtures")
 NOW = dt.datetime.fromisoformat("2026-12-16T20:45:00+00:00")
+
+
+class PriceRefreshTests(unittest.TestCase):
+    def test_only_one_success_per_tariff_window_including_midnight(self):
+        health = {"ocpi": {"last_success_utc": "2026-12-17T06:13:49Z"}}
+        self.assertFalse(ev.prices_due(health, dt.datetime.fromisoformat("2026-12-17T06:39:59Z")))
+        self.assertTrue(ev.prices_due(health, dt.datetime.fromisoformat("2026-12-17T06:40:00Z")))
+        health["ocpi"]["last_success_utc"] = "2026-12-17T06:40:00Z"
+        self.assertFalse(ev.prices_due(health, dt.datetime.fromisoformat("2026-12-17T07:09:59Z")))
+        self.assertTrue(ev.prices_due(health, dt.datetime.fromisoformat("2026-12-17T07:10:00Z")))
+        self.assertTrue(ev.prices_due({}, NOW))
+        self.assertTrue(ev.prices_due({"ocpi": {"last_success_utc": "bad"}}, NOW))
+        midnight = {"ocpi": {"last_success_utc": "2026-12-16T23:59:00Z"}}
+        self.assertFalse(ev.prices_due(midnight, dt.datetime.fromisoformat("2026-12-17T00:01:00Z")))
+        self.assertTrue(ev.prices_due(midnight, dt.datetime.fromisoformat("2026-12-17T00:10:00Z")))
+        with patch.object(ev, "prices_due", return_value=False), patch.object(ev, "fetch_ignitis") as get:
+            ev.main(prices_only=True)
+            get.assert_not_called()
+
+    def test_price_refresh_preserves_map_and_rejects_bad_snapshots(self):
+        # Replay the directory used by the app without contacting upstreams.
+        original = json.loads((FIXTURES.parents[1] / "data/sources/ev_chargers.json").read_bytes())
+
+        def sites(source):
+            return [s for s in original["chargers"] if s["source"] == source]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "ev_chargers.json"
+            out.write_text(json.dumps(original), encoding="utf-8")
+            with patch.object(ev, "OUT", str(out)), patch.object(ev, "prices_due", return_value=True), \
+                    patch.object(ev, "fetch_ignitis", return_value=sites("ignitis")), \
+                    patch.object(ev, "fetch_datex"), \
+                    patch.object(ev, "fetch_ocpi", return_value=sites("vialietuva-ocpi")) as ocpi, \
+                    patch.object(ev, "fetch_osm") as osm, \
+                    patch.object(ev, "ev_price_problems", return_value=[]) as gate_check:
+                ev.main(prices_only=True)
+                osm.assert_not_called()
+                gate_check.assert_called_once()
+                saved = out.read_bytes()
+                refreshed = json.loads(saved)
+                self.assertEqual(refreshed["source_health"]["osm"], original["source_health"]["osm"])
+                self.assertEqual([s for s in refreshed["chargers"] if s["source"] == "osm"], sites("osm"))
+                gate_check.return_value = ["incomplete"]
+                with self.assertRaisesRegex(ValueError, "incomplete"):
+                    ev.main(prices_only=True)
+                self.assertEqual(out.read_bytes(), saved)
+                gate_check.return_value = []
+                with patch.object(Path, "replace", side_effect=OSError("interrupted")):
+                    with self.assertRaises(OSError):
+                        ev.main(prices_only=True)
+                self.assertEqual(out.read_bytes(), saved)
+                self.assertFalse(out.with_suffix(".tmp").exists())
+                ocpi.return_value = []
+                with self.assertRaisesRegex(ValueError, "incomplete"):
+                    ev.main(prices_only=True)
+                self.assertEqual(out.read_bytes(), saved)
 
 
 class OverpassTests(unittest.TestCase):

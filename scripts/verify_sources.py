@@ -55,7 +55,8 @@ def warn(src, msg):
 
 
 def load(path):
-    return json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as source:
+        return json.load(source)
 
 
 # ---------------------------------------------------------------- calendar --
@@ -417,16 +418,11 @@ def check_electricity(now):
             fail(src, f"last_point_utc unparseable: {lp!r}")
 
 
-def check_ev(now):
-    src = "ev"
-    try:
-        d = load("data/sources/ev_chargers.json")
-        gen = parse_utc(d["generated"])
-        chargers = d["chargers"]
-    except Exception as e:
-        return fail(src, f"unreadable ev_chargers.json: {type(e).__name__}: {e}")
+def ev_price_problems(d, now):
+    """Same coverage rules before a price-only write and in the final gate."""
+    chargers = d["chargers"]
     if len(chargers) < 1000:
-        fail(src, f"only {len(chargers)} chargers (<1000) — OCPI fetch partially collapsed.")
+        yield f"only {len(chargers)} chargers (<1000) — OCPI fetch partially collapsed."
     # Measure price coverage within the official directory. Standalone map
     # entries must never fill a hole in the OCPI import.
     official = [c for c in chargers if c.get("source") == "vialietuva-ocpi"]
@@ -451,14 +447,25 @@ def check_ev(now):
 
     priced = sum(has_price(c) for c in official)
     if ocpi != d.get("ocpi_count"):
-        fail(src, f"ocpi_count={d.get('ocpi_count')} but found {ocpi} official sites.")
+        yield f"ocpi_count={d.get('ocpi_count')} but found {ocpi} official sites."
     if ocpi < 500:
-        fail(src, f"ocpi_count={ocpi} (<500) — live OCPI AND its fallback gone.")
+        yield f"ocpi_count={ocpi} (<500) — live OCPI AND its fallback gone."
     elif priced < 0.5 * ocpi:
-        fail(src, f"only {priced} of {ocpi} official EV sites have energy prices (<50%).")
+        yield f"only {priced} of {ocpi} official EV sites have energy prices (<50%)."
     elif not any(price_ok(row.get("price_kwh")) and not row.get("price_source")
                  for c in official for row in c.get("connectors") or []):
-        fail(src, "no comparable native OCPI connector tariffs — check operator IDs and price parsing.")
+        yield "no comparable native OCPI connector tariffs — check operator IDs and price parsing."
+
+
+def check_ev(now):
+    src = "ev"
+    try:
+        d = load("data/sources/ev_chargers.json")
+        gen = parse_utc(d["generated"])
+        for issue in ev_price_problems(d, now):
+            fail(src, issue)
+    except Exception as e:
+        return fail(src, f"unreadable ev_chargers.json: {type(e).__name__}: {e}")
     age_h = (now - gen).total_seconds() / 3600
     if age_h > 96:   # 2 runs/business day; 96h clears weekend + holiday Monday
         fail(src, f"ev_chargers.json generated {age_h:.0f}h ago (>96h) - directory refresh failing.")
@@ -710,14 +717,13 @@ def check_saurida(now):
         vals = sorted(s[fuel] for s in ours if isinstance(s.get(fuel), (int, float)))
         if not vals or "min" not in theirs:
             continue
-        gap = theirs["min"] - vals[0]
+        gap = round(theirs["min"] - vals[0], 3)
         # 0.02 EUR/l: comfortably above rounding (LEA carries Saurida at 2
         # decimals, the chain page at 2) and below any real intraday move.
         if abs(gap) > 0.02:
-            warn(src, f"Saurida's own page says {fuel} from {theirs['min']:.3f} but LEA "
-                      f"has {vals[0]:.3f} ({gap:+.3f}) — LEA looks stale for this chain's "
-                      f"{len(vals)} stations. The operator's own page is the fresher "
-                      f"authority here; we still publish LEA.")
+            warn(src, f"{fuel} minimum in Saurida snapshot ({d['fetched']}) is "
+                      f"{theirs['min']:.3f}, published minimum across {len(vals)} stations "
+                      f"is {vals[0]:.3f} ({gap:+.3f}). Check timestamps before replacing prices.")
 
 
 def run_all_checks(now):
