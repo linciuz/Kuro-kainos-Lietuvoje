@@ -532,6 +532,58 @@
   "fi": "Ei käytettävissä",
   "no": "Utilgjengelig"
  },
+ "ev_last_free": {
+  "lt": "Buvo laisva {a}/{t}",
+  "en": "Last reported free {a}/{t}",
+  "lv": "Iepriekš brīvas {a}/{t}",
+  "et": "Viimati vaba {a}/{t}",
+  "uk": "Востаннє вільно {a}/{t}",
+  "ru": "Ранее свободно {a}/{t}",
+  "de": "Zuletzt frei {a}/{t}",
+  "sv": "Senast lediga {a}/{t}",
+  "fi": "Viimeksi vapaana {a}/{t}",
+  "no": "Sist ledig {a}/{t}",
+  "pl": "Ostatnio wolne {a}/{t}"
+ },
+ "ev_site_operating": {
+  "lt": "Stotelė veikė {ago}, užimtumas nežinomas",
+  "en": "Site operational {ago}, occupancy unknown",
+  "lv": "Stacija darbojās {ago}, noslodze nav zināma",
+  "et": "Jaam töötas {ago}, hõivatus teadmata",
+  "uk": "Станція працювала {ago}, зайнятість невідома",
+  "ru": "Станция работала {ago}, занятость неизвестна",
+  "de": "Station {ago} in Betrieb, Belegung unbekannt",
+  "sv": "Stationen var i drift {ago}, beläggning okänd",
+  "fi": "Asema oli käytössä {ago}, varaustilanne ei tiedossa",
+  "no": "Stasjonen var i drift {ago}, ledighet ukjent",
+  "pl": "Stacja działała {ago}, zajętość nieznana"
+ },
+ "ev_site_repair": {
+  "lt": "Stotelė buvo remontuojama {ago}",
+  "en": "Site under repair {ago}",
+  "lv": "Stacija bija remontā {ago}",
+  "et": "Jaam oli remondis {ago}",
+  "uk": "Станція була на ремонті {ago}",
+  "ru": "Станция была на ремонте {ago}",
+  "de": "Station {ago} in Reparatur",
+  "sv": "Stationen reparerades {ago}",
+  "fi": "Asema oli korjattavana {ago}",
+  "no": "Stasjonen var under reparasjon {ago}",
+  "pl": "Stacja była w naprawie {ago}"
+ },
+ "ev_marked_retired": {
+  "lt": "Pažymėta kaip uždaryta",
+  "en": "Marked as decommissioned",
+  "lv": "Atzīmēta kā slēgta",
+  "et": "Märgitud suletuks",
+  "uk": "Позначено як виведену з експлуатації",
+  "ru": "Отмечена как выведенная из эксплуатации",
+  "de": "Als stillgelegt markiert",
+  "sv": "Markerad som tagen ur drift",
+  "fi": "Merkitty käytöstä poistetuksi",
+  "no": "Merket som nedlagt",
+  "pl": "Oznaczona jako wycofana z użytku"
+ },
  "ev_status_free": {
   "lt": "Laisva {a}/{t}",
   "en": "Free {a}/{t}",

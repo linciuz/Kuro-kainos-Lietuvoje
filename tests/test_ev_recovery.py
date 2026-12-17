@@ -115,6 +115,22 @@ class PriceRefreshTests(unittest.TestCase):
                     ev.main(prices_only=True)
                 self.assertEqual(out.read_bytes(), saved)
 
+    def test_full_refresh_does_not_redate_an_old_service_notice(self):
+        data = json.loads((FIXTURES.parents[1] / "data/sources/ev_chargers.json").read_bytes())
+        site = next(r for r in data["chargers"] if r.get("ocpi_id") and r["operator"] == "Ignitis, UAB")
+        site["ignitis_service"] = "in_operation"
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "ev_chargers.json"
+            out.write_text(json.dumps(data), encoding="utf-8")
+            with patch.object(ev, "OUT", str(out)), patch.object(ev, "fetch_ignitis", return_value=[]), \
+                    patch.object(ev, "fetch_datex", return_value={}), patch.object(ev, "fetch_osm", return_value=[]), \
+                    patch.object(ev, "fetch_ocpi", return_value=[]):
+                ev.main()
+            refreshed = json.loads(out.read_bytes())
+            self.assertFalse(refreshed["source_health"]["ocpi"]["live"])
+            self.assertTrue(any(r.get("ocpi_id") == site["ocpi_id"] for r in refreshed["chargers"]))
+            self.assertFalse(any("ignitis_service" in r for r in refreshed["chargers"]))
+
 
 class OverpassTests(unittest.TestCase):
     # Two nodes from the 17 Dec 2026 Lithuania query, with nonessential tags omitted.
@@ -196,13 +212,56 @@ class RecoveryTests(unittest.TestCase):
     def map_rates(self, sites=None):
         return self.map_data(sites)[1]
 
-    def map_data(self, sites):
+    def map_data(self, sites, services=None):
         obj = {"ignitisChargingMap": {"locations": sites or [self.map_site]}}
         html = '<script data-drupal-selector="drupal-settings-json">' + json.dumps(obj) + '</script>'
         rates = {}
         with patch.object(ev.urllib.request, "urlopen", return_value=BytesIO(html.encode())):
-            locations = ev.fetch_ignitis(rates)
+            locations = ev.fetch_ignitis(rates, services=services)
         return locations, rates
+
+    def test_site_state_matches_every_connector_across_pages_without_changing_rates(self):
+        first, *rest = self.ign["evses"]
+        pages = [{**self.ign, "evses": points} for points in ([first], rest)]
+        unchanged = self.fetch(self.ign)[0]
+        for status in ("in_operation", "under_repair"):
+            services = {}
+            self.map_data([{**self.map_site, "status": status}], services)
+            for records in ([self.ign], pages, pages[::-1] + pages):
+                row, = self.fetch(*records, services=services)
+                self.assertEqual(row.pop("ignitis_service"), status)
+                self.assertEqual(row, unchanged)
+
+    def test_service_rejects_ambiguous_incomplete_or_conflicting_data(self):
+        direct = self.map_site
+        one, *other = direct["connectors"]
+        for records in (
+                [direct, {**direct, "visible": False}], [{**direct, "visible": False}],
+                [{**direct, "connectors": other}], [{**direct, "status": None}],
+                [{**direct, "address": ""}], [{**direct, "address": self.ibg["address"]}],
+                [{**direct, "latlng": direct["latlng"][::-1]}],
+                *[[{**direct, "connectors": [{**one, **missing}] + other}]
+                  for missing in ({"type": None}, {"power": None}, {"label": None})]):
+            services = {}
+            self.map_data(records, services)
+            self.assertNotIn("ignitis_service", self.fetch(self.ign, services=services)[0])
+
+        services = {}
+        self.map_data([direct], services)
+        first, *rest = self.ign["evses"]
+        for page in (
+                {"publish": False}, {"id": self.ibg["id"]}, {"party_id": "IBG"},
+                {"operator": self.ibg["operator"]}, {"country_code": None},
+                {"coordinates": {}}, {"address": ""}, {"coordinates": self.ibg["coordinates"]},
+                {"evses": [{**first, "physical_reference": rest[0]["physical_reference"]}]},
+                {"evses": [{**first, "uid": None, "evse_id": None}]},
+                {"evses": [{**first, "connectors": []}]},
+                {"evses": [{**first, "connectors": [{**first["connectors"][0], "max_electric_power": 0}]}]}):
+            conflict = {**self.ign, **page}
+            for records in ([self.ign, conflict], [conflict, self.ign]):
+                for row in self.fetch(*records, services=services):
+                    self.assertNotIn("ignitis_service", row)
+        self.assertNotIn("ignitis_service", self.fetch({**self.ign, "evses": rest}, services=services)[0])
 
     def test_hidden_map_records_never_add_a_pin_or_allow_an_ambiguous_label(self):
         hidden = {**self.map_site, "visible": False}

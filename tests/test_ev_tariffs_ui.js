@@ -131,6 +131,10 @@ assert.match(context.evStatusBadge({...lamp, streetlight_only: false}), /Neveiki
 for (const lang of Object.keys(i18n.ev_status_free)) {
     assert.ok(i18n.ev_streetlights[lang] && i18n.ev_unavailable[lang]);
     assert.match(i18n.ev_stale_hint[lang], /Via Lietuv/);
+    assert.match(i18n.ev_last_free[lang], /\{a\}\/\{t\}/);
+    assert.match(i18n.ev_site_operating[lang], /\{ago\}/);
+    assert.match(i18n.ev_site_repair[lang], /\{ago\}/);
+    assert.ok(i18n.ev_marked_retired[lang]);
 }
 
 const kaunas = {address: "Veiverių g. 171, Kaunas", city: "Kaunas"};
@@ -140,6 +144,18 @@ assert.equal(context.evAddress({address: "Studentų g. 47, Vilnius, Lithuania", 
     "Studentų g. 47, Vilnius, Lithuania");
 assert.equal(context.evAddress({address: "Vaitkaus g. 13", city: "Vilnius"}), "Vaitkaus g. 13, Vilnius");
 assert.equal(context.evAddress({city: "Vilnius"}), "");
+assert.equal(context.evAddress({address: "Ežero gatvę 3, 65383, Lithuania", city: "undefined"}),
+    "Ežero gatvę 3, 65383, Lithuania");
+for (const site of [
+    {address: "Marijampole", city: "Marijampole", lat: 54.475761, lon: 23.221737},
+    {address: "31217, Lithuania", city: "Utena County", lat: 55.601826, lon: 26.560436},
+]) {
+    const directions = context.evNav(site);
+    assert.ok(directions.includes("destination=" + site.lat + "," + site.lon));
+    assert.ok(directions.includes("?ll=" + site.lat + "," + site.lon + "&navigate=yes"));
+}
+assert.match(decodeURIComponent(context.evNav({address: "Dominikonų, 12", city: "Raseiniai"})),
+    /destination=Dominikonų, 12, Raseiniai/);
 
 // The street on the card can be absent from the operator and location names.
 const pervaza = {lat: 55.745173, lon: 24.371571, name: "Pervaža Hotel | Inbalance grid",
@@ -234,6 +250,37 @@ async function checkOccupancy() {
     assert.equal(env.EV_STATUS[1917].a, 2);
     env.EV_STATUS[3703] = {s: "down", a: 0, t: 1, m: 1520};
     assert.match(env.evStatusBadge({...lamp, ocpi_id: "3703"}), /Neprieinama.*ev-stale.*Via Lietuva.*Inbalance/);
+    const ig = {operator: "Ignitis, UAB", ocpi_id: "441", source: "vialietuva-ocpi",
+        sockets: 2, ignitis_service: "in_operation"};
+    const health = {live: true, last_success_utc: new Date(clock - 300000).toISOString()};
+    const sources = {ignitis: health, ocpi: health};
+    env.EV = {source_health: sources};
+    env.EV_STATUS[441] = {a: 2, t: 2, s: "available", m: 2891};
+    env.EV_STATUS[15841] = {a: 0, t: 2, s: "down", m: 18902};
+    const repair = {...ig, ocpi_id: "15841", ignitis_service: "under_repair"};
+    assert.match(env.evStatusBadge(ig), /ev-unknown.*Buvo laisva 2\/2.*ev-stale.*Ignitis ON.*veikė prieš 5 min.*nežinomas/);
+    assert.match(env.evStatusBadge(repair), /Neveikia.*ev-stale.*remontuojama prieš 5 min/);
+    assert.equal(env.evStatus(ig).m, 2891);
+    for (const change of [{sockets: 1}, {source: "osm"}, {operator: "Enefit, UAB"},
+                          {ignitis_service: "under_repair"}, {ignitis_service: "missing"}]) {
+        assert.doesNotMatch(env.evStatusBadge({...ig, ...change}), /veikė|remontuojama|ev-available/);
+    }
+    for (const rejected of [null, {...health, live: false}, {...health, last_success_utc: "bad"},
+        {live: true, last_success_utc: new Date(clock + 1).toISOString()},
+        {live: true, last_success_utc: new Date(clock - 86400000).toISOString()}]) {
+        for (const pair of [{ignitis: rejected, ocpi: rejected}, {...sources, ocpi: rejected}]) {
+            env.EV.source_health = pair;
+            assert.doesNotMatch(env.evStatusBadge(ig), /veikė|ev-available/);
+            assert.doesNotMatch(env.evStatusBadge(repair), /remontuojama/);
+        }
+    }
+    env.EV.source_health = sources;
+    env.EV_STATUS[441].m = 1440;
+    assert.match(env.evStatusBadge(ig), /ev-available.*Laisva 2\/2/);
+    assert.doesNotMatch(env.evStatusBadge(ig), /veikė|ev-stale/);
+    const retired = {...ig, name: "Triušiukų slėnis (decommissioned)", ignitis_service: undefined};
+    assert.match(env.evStatusLabel({s: "down", t: 2, m: 21811}, retired), /Pažymėta kaip uždaryta/);
+    assert.doesNotMatch(env.evStatusLabel({s: "down", t: 2, m: 1}, retired), /uždaryta/);
     assert.equal(due, clock0 + 180000);
     clock += 30000;
     await env.loadEvStatus();
