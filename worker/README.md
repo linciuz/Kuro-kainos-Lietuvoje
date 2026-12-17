@@ -39,10 +39,23 @@ app works exactly as before.
 - `POST /report`  `{ station, fuel, price }` → stores it (validates fuel + 0.3–3.5 €/L range)
 - `GET  /ev-status` → EV occupancy `{ "<ocpi_id>": {a, t, s, m} }` (a=available,
   t=distinct non-removed charging points, s=available|busy|down|unknown,
-  m=minutes since last update when known). Via Lietuva groups locations after
+  m=minutes since the latest location or active EVSE change when known).
+  This is a modification time. An unchanged value does not establish an outage.
+  Via Lietuva groups locations after
   pagination. Advance by the requested page size or a smaller server limit.
   Complete snapshots are cached for 180s. Failed downloads return HTTP 503
-  without caching a partial response.
+  without caching a partial response. If the national record is over 24 hours
+  old, a matched public Enefit site can also have `enefit: {a, s, checked}`.
+  The timestamp is the map read time in Unix milliseconds. The original
+  national fields stay intact. The optional lookup uses one read-only batch
+  for known charger IDs from [Enefit's map](https://account.enefitvolt.com/findCharger).
+  Only extend the ID table after matching every active physical reference,
+  position and socket count. An unsuccessful check leaves the stale warning.
+- `GET /directories/bp` and `GET /directories/viadalt` return the two public
+  operator directory snapshots. The existing weekday triggers populate them.
+  Only a complete, brand-checked response advances `fetched_utc`. Check
+  `status` and `checked_utc` separately. The daily collector tries each
+  operator directly before using a successful recent snapshot.
 - `POST /hit`   → increments the visitor counter, returns `{ total, today }`. The
   app calls this at most once per device per day.
 - `GET  /count` → reads `{ total, today }` WITHOUT incrementing (owner check:

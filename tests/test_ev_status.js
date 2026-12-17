@@ -73,3 +73,78 @@ test("a server page cap, newer readings, and same-time conflicts", async t => {
     assert.deepEqual([sites[258].a, sites[258].t, sites[258].s], [1, 1, "available"]);
     assert.deepEqual([sites[379].a, sites[379].t, sites[379].s], [0, 1, "unknown"]);
 });
+
+// Captures from Via Lietuva at 10:18 UTC and Enefit's public map at 11:41
+// UTC on 2026-12-17. One Raseiniai socket started charging in between.
+const { gunzipSync } = require("node:zlib");
+const ene = JSON.parse(gunzipSync(require("node:fs").readFileSync(
+    require.resolve("./fixtures/ene_lietuva_20261217.json.gz"))));
+
+test("an operator supplement retains the original event age and requires full site identity", async t => {
+    const worker = (await import(moduleUrl)).default;
+    const writes = [], requests = [];
+    global.caches = { default: {
+        match: async req => new URL(req.url).pathname === "/__poke-guard" ? new Response() : undefined,
+        put: async req => writes.push(req.url)
+    } };
+    t.after(() => { delete global.caches; });
+    const ocpi = structuredClone(ene.ocpi);
+    let response;
+    t.mock.method(global, "fetch", async (url, opts) => {
+        if (new URL(url).hostname === "ev.vialietuva.lt")
+            return Response.json({status_code: 1000, data: ocpi}, {headers: {"X-Total-Count": String(ocpi.length)}});
+        requests.push([url, opts.method, JSON.parse(opts.body).filterByIds]);
+        return response();
+    });
+    async function read() {
+        const res = await worker.fetch(new Request("https://example.org/ev-status"), {}, {waitUntil() {}});
+        assert.equal(res.status, 200);
+        return res.json();
+    }
+    response = () => Response.json(ene);
+    const out = await read();
+    assert.equal(requests.length, 1);
+    const [url, method, ids] = requests[0];
+    assert.equal(url, "https://account.enefitvolt.com/stationFacade/findStationsByIds");
+    assert.equal(method, "POST");
+    assert.deepEqual(ids.sort(), ene.data.map(v => v.id).sort());
+    assert.equal(Object.keys(out).length, 16);
+    assert.equal(Object.values(out).reduce((n, o) => n + o.t, 0), 66);
+    assert.equal(Object.values(out).reduce((n, o) => n + o.enefit.a, 0), 59);
+    assert.equal(out[1917].a, 2);
+    assert.equal(out[1917].enefit.a, 1);
+    assert.equal(out[1921].enefit.a, 4);
+    assert.ok(out[1917].m > 1440 && out[1917].enefit.checked > 0);
+    for (response of [
+        () => { throw Error("timeout"); },
+        () => new Response(null, {status: 403}),
+        () => Response.json({...ene, data: ene.data.slice(1)}),
+        () => Response.json({...ene, success: false}),
+        () => Response.json({...ene, data: ene.data.map((s, i) => i === 1 ? ene.data[0] : s)})
+    ]) {
+        const fallback = await read();
+        assert.equal(fallback[1917].a, 2);
+        assert.equal(fallback[1917].enefit, undefined);
+        assert.equal(Object.keys(fallback).length, 16);
+    }
+    for (const change of [
+        r => r.latitude = ene.data.find(s => s.caption === "CH10018").latitude,
+        r => r.caption = "CH10018",
+        r => r.stationSockets.pop(),
+        r => r.stationSockets[1] = r.stationSockets[0],
+        r => r.stationSockets[0].reserved = true,
+        r => r.inMaintenance = true,
+        r => r.siteStationAccessLevel = null
+    ]) {
+        const modified = structuredClone(ene);
+        change(modified.data.find(s => s.caption === "CH10176"));
+        response = () => Response.json(modified);
+        const snapshot = await read();
+        assert.equal(snapshot[1917].enefit, undefined);
+        assert.equal(snapshot[1921].enefit.a, 4);
+    }
+    const before = requests.length;
+    for (const site of ocpi) site.last_updated = new Date().toLocaleString("sv-SE", {timeZone: "Europe/Vilnius"}).replace(" ", "T");
+    assert.equal((await read())[1917].enefit, undefined);
+    assert.equal(requests.length, before);
+});

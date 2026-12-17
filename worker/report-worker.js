@@ -173,6 +173,51 @@ async function refreshViadaCache(env) {
   await env.REPORTS.put("viada_probe", JSON.stringify(probe), { expirationTtl: 3 * 86400 });
 }
 
+// Only scheduled reads of the two public operator directories. Do not publish
+// raw app responses (they also contain unrelated retail and device metadata).
+const DIRECTORIES = { bp: ["111703588", 80], viadalt: ["178715423", 120] };
+
+async function refreshDirectory(env, slug) {
+  const [brand, floor] = DIRECTORIES[slug];
+  const key = "directory:" + slug;
+  const old = await env.REPORTS.get(key, "json");
+  const now = new Date();
+  const retryMs = old?.status === "ok" ? 3 * 3600000 : 25 * 60000;
+  if (now.getTime() - Date.parse(old?.checked_utc) < retryMs) return;
+  const snapshot = { ...old, checked_utc: now.toISOString(), status: "unavailable" };
+  try {
+    const r = await fetch("https://mobileapi.fscc.lt/" + slug + "/api/stations?pageSize=500", {
+      headers: { "Accept": "application/json", "User-Agent": "Fuelis.lt/1.0 (+https://fuelis.lt/)" },
+      // This Worker's compatibility date does not support redirect: "error".
+      // r.ok below rejects 3xx without following another host.
+      redirect: "manual", signal: AbortSignal.timeout(12000),
+    });
+    if (!r.ok) {
+      snapshot.status = "HTTP " + r.status;
+    } else {
+      const { data, total } = await r.json();
+      snapshot.status = "incomplete";
+      if (Array.isArray(data) && data.length === total && total >= floor && total <= 500 &&
+          total >= (old?.total || 0) * 0.9 && data.every(s =>
+            s?.brand?.code === brand && typeof s.address === "string" && s.address.trim() &&
+            typeof s.location?.latitude === "number" && s.location.latitude >= 53.7 && s.location.latitude <= 56.6 &&
+            typeof s.location.longitude === "number" && s.location.longitude >= 20.8 && s.location.longitude <= 27 &&
+            (!s.city || typeof s.city === "string")) &&
+          new Set(data.map(s => s.address.trim())).size === total &&
+          new Set(data.map(s => [s.location.latitude, s.location.longitude].join(","))).size === total) {
+        snapshot.data = data.map(({ address, city, location }) => ({
+          address, city: city || "", brand: { code: brand },
+          location: { latitude: location.latitude, longitude: location.longitude },
+        }));
+        snapshot.total = total;
+        snapshot.fetched_utc = snapshot.checked_utc;
+        snapshot.status = "ok";
+      }
+    }
+  } catch { /* preserve the previous successful snapshot and its actual date */ }
+  await env.REPORTS.put(key, JSON.stringify(snapshot), { expirationTtl: 7 * 86400 });
+}
+
 // Live EV occupancy proxy: the Lithuania NAP OCPI endpoint is open but blocks
 // browser CORS, so we fetch it here and return a compact {ocpi_id: {a,t,s}} map
 // (a=available, t=total charging points, s=overall status). Edge-cached 180s.
@@ -183,6 +228,65 @@ const OCPI_LOCATIONS = "https://ev.vialietuva.lt/ocpi/2.3.0/locations";
 function vilniusNowMs() {
   const s = new Date().toLocaleString("sv-SE", { timeZone: "Europe/Vilnius" });
   return Date.parse(s.replace(" ", "T"));
+}
+
+// Public Enefit map, 2026-12-17. These charger IDs were read from actual
+// site selections. Do not infer IDs from EVSE numbers or an address alone.
+// Only query when Via Lietuva has not recorded a change for over 24 hours.
+const ENEFIT_IDS = new Map(Object.entries({
+  CH10018: 22540, CH10019: 22542, CH10020: 22626, CH10022: 22543, CH10176: 27225,
+  CH10179: 32141, CH10404: 32847, CH10405: 32846, CH10420: 44187, CH10421: 44188,
+  CH10422: 44189, CH10423: 44190, CH10451: 54142, CH10452: 54172, CH10479: 57323,
+  CH10485: 57353, CH10490: 57383, CH10613: 56873, CH10614: 56903, CH10664: 59184,
+  CH10665: 59214, CH10676: 60042, CH10677: 60043, CH10679: 60044, CH10867: 60109,
+  CH10868: 60110, CH10869: 60107, CH10870: 60108, CH10880: 60071, CH10885: 60148,
+  CH10886: 60147, CH10889: 60146, CH10890: 60145,
+}));
+
+async function checkEnefit(candidates) {
+  if (!candidates.length) return;
+  const ids = candidates.flatMap(c => [...c.counts.keys()].map(ref => ENEFIT_IDS.get(ref)));
+  if (new Set(ids).size !== ids.length) return;
+  const response = await fetch("https://account.enefitvolt.com/stationFacade/findStationsByIds", {
+    method: "POST", redirect: "manual", signal: AbortSignal.timeout(3500),
+    headers: { "Content-Type": "application/json", "Accept": "application/json",
+               "User-Agent": "Fuelis.lt/1.0 (+https://fuelis.lt/)" },
+    body: JSON.stringify({ filterByIds: ids }),
+  });
+  if (!response.ok) return;
+  const { success, data } = await response.json();
+  if (success !== true || !Array.isArray(data) || data.length !== ids.length) return;
+  const rows = new Map(data.map(r => [r.id, r]));
+  if (rows.size !== ids.length || !ids.every(id => rows.has(id))) return;
+  const checked = Date.now();
+  for (const { status, coords, counts } of candidates) {
+    // All active OCPI points at this exact site must be accounted for once.
+    const sockets = new Set();
+    let free = 0, charging = 0;
+    const complete = [...counts].every(([ref, count]) => {
+      const row = rows.get(ENEFIT_IDS.get(ref));
+      if (row.caption !== ref || row.addressCountryIso3Code !== "LTU" ||
+          row.siteStationAccessLevel !== "PUBLIC" || row.isManaged !== true ||
+          row.deleted !== false || row.inMaintenance !== false || row.comingSoon !== false ||
+          !(Math.abs(row.latitude - Number(coords?.latitude)) < 0.00001 &&
+            Math.abs(row.longitude - Number(coords?.longitude)) < 0.00001) ||
+          !Array.isArray(row.stationSockets) || row.stationSockets.length !== count) return false;
+      return row.stationSockets.every(p => {
+        if (!Number.isSafeInteger(p?.id) || sockets.has(p.id) || p.stationId !== row.id ||
+            p.deleted !== false || p.inMaintenance !== false || p.stationInMaintenance !== false ||
+            p.blocked !== false || p.reserved !== false) return false;
+        sockets.add(p.id);
+        if (p.socketStatusId === "AVAILABLE" && row.stationStatusId === "AVAILABLE") free++;
+        else if (p.socketStatusId === "CHARGING") charging++;
+        else if (p.socketStatusId !== "UNKNOWN") return false;
+        return true;
+      });
+    });
+    if (!complete || sockets.size !== status.t) continue;
+    // Keep the OCPI values and age intact for older clients and diagnostics.
+    // checked means a map read, never a new heartbeat from the charger.
+    status.enefit = { a: free, s: free ? "available" : charging === status.t ? "busy" : "unknown", checked };
+  }
 }
 
 async function evStatus() {
@@ -206,6 +310,7 @@ async function evStatus() {
       const id = String(loc.id);
       if (!sites.has(id)) sites.set(id, { evses: new Map(), ts: 0 });
       const slot = sites.get(id);
+      if (loc.party_id === "E85" && loc.country_code === "LT") slot.ene = loc.coordinates;
       for (const e of loc.evses || []) {
         const key = String(e.uid ?? e.evse_id ?? "");
         if (!key) continue;
@@ -213,7 +318,7 @@ async function evStatus() {
         const prev = slot.evses.get(key);
         // Pages can overlap or change while we read them. Retain the newest
         // observation, including removals, before calculating occupancy.
-        if (!prev || t > prev.t) slot.evses.set(key, { status: e.status, t });
+        if (!prev || t > prev.t) slot.evses.set(key, { status: e.status, t, ref: e.physical_reference });
         else if (t === prev.t && prev.status !== e.status)
           prev.status = prev.status === "REMOVED" || e.status === "REMOVED" ? "REMOVED" : "UNKNOWN";
       }
@@ -237,6 +342,7 @@ async function evStatus() {
   }
 
   const out = {};
+  const candidates = [];
   const nowV = vilniusNowMs();
   for (const [id, slot] of sites) {
     const evses = [...slot.evses.values()].filter(e => e.status !== "REMOVED");
@@ -253,8 +359,14 @@ async function evStatus() {
     const o = { a: avail, t: evses.length, s };
     // m = minutes since the operator last updated this site (data freshness).
     if (slot.ts) o.m = Math.max(0, Math.round((nowV - slot.ts) / 60000));
+    if (slot.ene && o.m > 1440 && evses.every(e => ENEFIT_IDS.has(e.ref))) {
+      const counts = new Map();
+      for (const e of evses) counts.set(e.ref, (counts.get(e.ref) || 0) + 1);
+      candidates.push({ status: o, coords: slot.ene, counts });
+    }
     out[id] = o;
   }
+  await checkEnefit(candidates).catch(() => {}); // optional, never lose the national feed
   return out;
 }
 
@@ -346,7 +458,7 @@ export default {
       // Fixed cache key (ignore ?query) — otherwise a ?_=random cache-buster
       // bypasses the edge cache and turns us into an amplifier hammering the
       // upstream OCPI feed on every request.
-      const cacheKey = new Request(url.origin + "/ev-status?v=2");
+      const cacheKey = new Request(url.origin + "/ev-status?v=3");
       let hit = await cache.match(cacheKey);
       if (hit) return hit;
       const data = await evStatus().catch(() => null);
@@ -372,6 +484,11 @@ export default {
       ctx.waitUntil(caches.default.put(kvCacheKey(name), resp.clone()));
       return resp;
     };
+
+    const directory = /^\/directories\/(bp|viadalt)$/.exec(url.pathname);
+    if (directory && req.method === "GET") {
+      return cachedKv("directory:" + directory[1], 120);
+    }
 
     if (url.pathname === "/reports" && req.method === "GET") {
       return cachedKv(KEY, 30);
@@ -527,6 +644,12 @@ export default {
     // again. LEA does not publish on weekends.
     const dow = new Date(event.scheduledTime || Date.now()).getUTCDay();
     if (dow === 0 || dow === 6) return;
+
+    // Independent of the dispatch path. Reuse existing morning and midday
+    // triggers, including a retry slot if one of the triggers is missed.
+    const at = new Date(event.scheduledTime || Date.now());
+    if ([4, 5, 11, 12].includes(at.getUTCHours()) && [0, 30].includes(at.getUTCMinutes()))
+      ctx.waitUntil(Promise.allSettled(Object.keys(DIRECTORIES).map(slug => refreshDirectory(env, slug))));
 
     // Refresh the Viada promo-page KV cache BEFORE poking the workflow, so the
     // run that this poke triggers already finds today's pages in /proxy/viada.

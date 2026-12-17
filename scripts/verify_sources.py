@@ -497,6 +497,25 @@ def check_chain(now):
     age_h = (now - gen).total_seconds() / 3600
     if age_h > 96:
         fail(src, f"chain_stations.json generated {age_h:.0f}h ago (>96h) - daily refresh failing.")
+    # Other operators' successful downloads must not conceal a silent outage.
+    # This file provides optional coordinates. Keep validated old points
+    # through a brief failure and report which operator is affected.
+    health = d.get("source_health", {})
+    for name in ("Baltic Petroleum", "Viada", "Emsi", "Neste", "Circle K"):
+        state = health.get(name, {})
+        count = sum(s.get("network") == name for s in d.get("stations", []))
+        if not count or state.get("count") != count:
+            fail(src, f"{name}: directory missing or count mismatch ({count} rows).")
+            continue
+        try:
+            age = (now - parse_utc(state["last_success_utc"])).total_seconds() / 3600
+        except (KeyError, AttributeError, TypeError, ValueError):
+            fail(src, f"{name}: missing or invalid last operator observation.")
+            continue
+        if age < -0.1 or age > 21 * 24:
+            fail(src, f"{name}: last operator observation {age:.0f}h ago, outside freshness limits.")
+        elif state.get("mode") == "cached" or age > 96:
+            warn(src, f"{name}: keeping {count} stations, last operator observation {age:.0f}h ago.")
     ls = d.get("last_success_utc")
     if ls:
         try:

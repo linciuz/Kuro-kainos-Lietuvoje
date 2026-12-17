@@ -430,6 +430,60 @@
       "coordinate_source": "https://degalukainos.ena.lt/",
       "verified_on": "2026-10-06",
       "label": "Exact RV Transport/Kazlavas legacy alias of LEA Nostrada Kazlavo4. Current AAD2026 permit/inspection station identity and OSM RVstation house4 corroborate premises area. LEA point65.8m from mapped building; no survey accuracy claim. Old approximate pin~145km away in Vilnius."
+    },
+    {
+      "station_key": "UAB Viada LT|Giraitės k., Automagistralės g. 4, 54310|Kauno r. sav.",
+      "lat": 54.959162,
+      "lon": 23.864342,
+      "coordinate_source": "https://www.viada.lt/degalines/degaliniu-zemelapis/",
+      "corroboration": "https://www.openstreetmap.org/way/560286246",
+      "verified_on": "2026-12-17",
+      "label": "Viada name, street and house match. Viada website point ~8 m from mapped shop centre, app point ~59 m away. Premises-level check only."
+    },
+    {
+      "station_key": "UAB Viada LT|Kumpių k., Verslo g. 13A, 54311|Kauno r. sav.",
+      "lat": 54.95897,
+      "lon": 23.866724,
+      "coordinate_source": "https://www.viada.lt/degalines/degaliniu-zemelapis/",
+      "corroboration": "https://www.openstreetmap.org/way/190273153",
+      "verified_on": "2026-12-17",
+      "label": "Viada name, street and house match. Viada website point ~18 m from mapped shop centre, app point ~26 m away. Premises-level check only."
+    },
+    {
+      "station_key": "UAB Viada LT|Kampiškių k., Baltijos g. 41, 09300|Kauno r. sav.",
+      "lat": 54.842387,
+      "lon": 23.849624,
+      "coordinate_source": "https://www.viada.lt/degalines/degaliniu-zemelapis/",
+      "corroboration": "https://www.openstreetmap.org/way/951700614",
+      "verified_on": "2026-12-17",
+      "label": "Viada name, street and house match. Viada website point ~18 m from mapped shop centre, app point ~74 m away. Premises-level check only."
+    },
+    {
+      "station_key": "UAB Viada LT|Aukštųjų Semeniukų k., Logistikos g. 9, 21401|Trakų r. sav.",
+      "lat": 54.701603,
+      "lon": 25.009661,
+      "coordinate_source": "https://degalukainos.ena.lt/",
+      "corroboration": "https://www.openstreetmap.org/way/1033217026",
+      "verified_on": "2026-12-17",
+      "label": "Viada name, street and house match. LEA point ~15 m from mapped shop centre, app point ~51 m away. Premises-level check only."
+    },
+    {
+      "station_key": "UAB Viada LT|Vilnius, Pilaitės pr. 13, 06264|Vilniaus m. sav.",
+      "lat": 54.702992,
+      "lon": 25.204186,
+      "coordinate_source": "https://www.viada.lt/degalines/degaliniu-zemelapis/",
+      "corroboration": "https://www.openstreetmap.org/way/215547024",
+      "verified_on": "2026-12-17",
+      "label": "Viada name, street and house match. Viada website point ~6 m from mapped shop centre, app point ~44 m away. Premises-level check only."
+    },
+    {
+      "station_key": "UAB Viada LT|Vilnius, Pilaitės pr. 28, 06264|Vilniaus m. sav.",
+      "lat": 54.701284,
+      "lon": 25.203815,
+      "coordinate_source": "https://degalukainos.ena.lt/",
+      "corroboration": "https://www.openstreetmap.org/way/414574587",
+      "verified_on": "2026-12-17",
+      "label": "Viada name, street and house match. LEA point ~11 m from mapped shop centre, app point ~32 m away. Premises-level check only."
     }
   ]
 }

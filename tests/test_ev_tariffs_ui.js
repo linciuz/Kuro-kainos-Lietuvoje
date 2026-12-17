@@ -169,3 +169,70 @@ async function checkReload() {
     assert.equal(requests, 9);
 }
 checkReload().catch(e => { console.error(e); process.exitCode = 1; });
+
+async function checkOccupancy() {
+    // The operator check at Raseiniai changed from two to one free socket.
+    const clock0 = Date.parse("2026-12-17T11:41:11Z");
+    let clock = clock0, next, due, statusCalls = 0, renders = 0;
+    class Clock extends Date { static now() { return clock; } }
+    const row = {ocpi_id: "1917", operator: "Enefit, UAB"};
+    const via = {a: 2, t: 2, s: "available", m: 2674};
+    const direct = {a: 1, s: "available", checked: clock0};
+    let status = {1917: {...via, enefit: direct}};
+    const env = vm.createContext({
+        Date: Clock, EV_STATUS: {}, REPORT_API: "https://kk-reports.fuelis.workers.dev",
+        view: "map", fuelType: "ev", document: {hidden: false},
+        renderMapEv: preserve => { assert.equal(preserve, true); renders++; },
+        fetchTimeout: () => undefined, t: context.t, esc: context.esc, escAttr: context.esc,
+        setTimeout: (f, delay) => { next = f; due = clock + delay; return 1; },
+        clearTimeout: () => { next = undefined; },
+        fetch: async url => {
+            if (url.endsWith("/ev-status")) {
+                statusCalls++;
+                return {ok: !!status, json: async () => status};
+            }
+            return {ok: true, json: async () => ({})};
+        },
+    });
+    vm.runInContext(app.slice(app.indexOf("const EV_POLL_MS"), app.indexOf("// Latest user complaint")), env);
+    await Promise.all([env.loadEvStatus(), env.loadEvStatus()]);
+    assert.equal(statusCalls, 1);
+    assert.equal(renders, 1);
+    assert.equal(env.evStatus(row).a, 1);
+    assert.equal(env.evStatus(row).viaAge, 2674);
+    assert.match(env.evStatusBadge(row), /Laisva 1\/2.*account\.enefitvolt\.com/);
+    assert.equal(env.EV_STATUS[1917].a, 2);
+    assert.equal(due, clock0 + 180000);
+    clock += 30000;
+    await env.loadEvStatus();
+    assert.equal(statusCalls, 1);
+    assert.equal(due, clock0 + 180000);
+    clock = due;
+    status = {1917: via};
+    await next();
+    assert.equal(statusCalls, 2);
+    assert.match(env.evStatusBadge(row), /ev-stale/);
+    env.document.hidden = true;
+    clock = due;
+    await next();
+    assert.equal(next, undefined);
+    assert.equal(statusCalls, 2);
+    env.document.hidden = false;
+    env.fuelType = "diesel";
+    await env.loadEvStatus();
+    assert.equal(statusCalls, 2);
+    env.fuelType = "ev";
+    for (const bad of [direct, {...direct, a: 3, checked: clock}, {...direct, s: "busy", checked: clock}]) {
+        clock += 180000;
+        status = {1917: {...via, enefit: bad}};
+        await env.loadEvStatus();
+        assert.equal(env.evStatus(row).a, 2);
+        assert.match(env.evStatusBadge(row), /ev-stale/);
+    }
+    clock = due;
+    status = null;
+    await next();
+    assert.equal(env.evStatus(row), null);
+    assert.equal(due, clock + 60000);
+}
+checkOccupancy().catch(e => { console.error(e); process.exitCode = 1; });
