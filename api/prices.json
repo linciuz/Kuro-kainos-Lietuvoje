@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-17T09:17:04Z",
+ "generated_utc": "2026-12-17T09:31:19Z",
  "price_date": "2026-12-17",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -21,19 +21,19 @@
    "min": 1.529,
    "avg": 1.692,
    "max": 1.8,
-   "count": 698
+   "count": 699
   },
   "diesel": {
    "min": 1.929,
    "avg": 2.079,
    "max": 2.21,
-   "count": 700
+   "count": 701
   },
   "lpg": {
    "min": 0.909,
    "avg": 1.041,
    "max": 1.14,
-   "count": 559
+   "count": 560
   }
  },
  "cheapest": {
@@ -56,7 +56,7 @@
    "municipality": "Kauno m. sav."
   }
  },
- "count": 715,
+ "count": 716,
  "stations": [
   {
    "network": "UAB Baltic Petroleum",
@@ -11204,6 +11204,22 @@
    "diesel": 2.169,
    "lpg": 1.099,
    "price_updated": "2026-12-17T10:00:00+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "IĮ V.Marcinkevičiaus",
+   "address": "Pavilnučio k., Bažnyčios g. 7, 99392",
+   "municipality": "Šilutės r. sav.",
+   "lat": 55.513817,
+   "lon": 21.609833,
+   "petrol95": 1.62,
+   "diesel": 2.04,
+   "lpg": 1.02,
+   "price_updated": "2026-12-17T11:16:40+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,

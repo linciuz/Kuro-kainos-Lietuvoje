@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-17T09:16:11Z",
+    "resolved_utc": "2026-12-17T09:31:06Z",
     "winner_counts": {
-      "portal": 715,
-      "unpriced": 43
+      "portal": 716,
+      "unpriced": 42
     },
     "selected": "portal",
     "saurida_served": 0,
@@ -17,7 +17,7 @@
         "date": "2026-12-17",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-17T09:16:11Z"
+        "fetched_utc": "2026-12-17T09:31:06Z"
       }
     ]
   },
@@ -26,19 +26,19 @@
       "min": 1.529,
       "avg": 1.692,
       "max": 1.8,
-      "count": 698
+      "count": 699
     },
     "diesel": {
       "min": 1.929,
       "avg": 2.079,
       "max": 2.21,
-      "count": 700
+      "count": 701
     },
     "lpg": {
       "min": 0.909,
       "avg": 1.041,
       "max": 1.14,
-      "count": 559
+      "count": 560
     }
   },
   "stations": [
@@ -14339,15 +14339,18 @@
       "address": "Pavilnučio k., Bažnyčios g. 7, 99392",
       "municipality": "Šilutės r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
-      "lpg": null,
+      "petrol95": 1.62,
+      "diesel": 2.04,
+      "lpg": 1.02,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "no_price": true,
+      "price_updated": "2026-12-17T11:16:40+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:16",
       "lat": 55.513817,
       "lon": 21.609833,
       "approx": false,
