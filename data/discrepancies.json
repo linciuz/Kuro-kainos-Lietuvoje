@@ -1,45 +1,10 @@
 {
-  "generated": "2026-12-17T08:47:15Z",
+  "generated": "2026-12-17T08:56:47Z",
   "lea_date": "2026-12-17",
   "threshold": 0.015,
   "sources": [
     "Circle K",
     "Saurida"
   ],
-  "items": [
-    {
-      "chain": "Saurida",
-      "networks": [
-        "UAB Saurida"
-      ],
-      "fuel": "diesel",
-      "lea_min": 1.94,
-      "live": 1.92,
-      "delta": -0.02,
-      "direction": "down",
-      "scope": "per_station",
-      "source": "Saurida",
-      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
-      "stated_date": null,
-      "station_key": "UAB Saurida|Skuodas, Vytauto g. 20, 98123|Skuodo r. sav.",
-      "address": "Skuodas, Vytauto g. 20, 98123"
-    },
-    {
-      "chain": "Saurida",
-      "networks": [
-        "UAB Saurida"
-      ],
-      "fuel": "diesel",
-      "lea_min": 1.99,
-      "live": 2.02,
-      "delta": 0.03,
-      "direction": "up",
-      "scope": "per_station",
-      "source": "Saurida",
-      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
-      "stated_date": null,
-      "station_key": "UAB Saurida|Neveronių k., Martinavos g. 1, 54475|Kauno m. sav.",
-      "address": "Neveronių k., Martinavos g. 1, 54475"
-    }
-  ]
+  "items": []
 }
