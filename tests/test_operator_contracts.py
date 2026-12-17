@@ -12,7 +12,14 @@ class OperatorSourceTests(unittest.TestCase):
     def test_operator_contracts(self):
         def probe(url):
             try:
-                r = requests.get(url, headers={"User-Agent": "Fuelis.lt/1.0 (+https://fuelis.lt/)"}, timeout=(5, 18))
+                if 'enefitvolt.com' in url:
+                    name = url.split('/')[-1]
+                    req = dict(findSitesInBounds={'filterByBounds':{'northEastLat':56.5,'northEastLng':26.9,
+                        'southWestLat':53.8,'southWestLng':20.8}},findStationsBySiteId={'filterBySiteId':9994},
+                        findStationsByIds={'filterByIds':[27225]})
+                    r = requests.post(url,json=req[name],headers={"User-Agent":"Fuelis.lt/1.0 (+https://fuelis.lt/)"},timeout=(5,13))
+                else:
+                    r = requests.get(url, headers={"User-Agent": "Fuelis.lt/1.0 (+https://fuelis.lt/)"}, timeout=(5, 18))
                 size = len(r.content)
                 extra = ""
                 if r.ok:
@@ -26,11 +33,7 @@ class OperatorSourceTests(unittest.TestCase):
                 print('[directory-check]', urlparse(url).hostname, type(e).__name__, flush=True)
         with ThreadPoolExecutor(max_workers=3) as pool:
             list(pool.map(probe, [
-                'https://mobileapi.fscc.lt/bp/api/stations?pageSize=500',
-                'https://mobileapi.fscc.lt/viadalt/api/stations?pageSize=500',
-                'https://www.viada.lt/degalines/degaliniu-zemelapis/',
-                'https://balticpetroleum.lt/degalines',
-                'https://api-app.inbalancegrid.com/cluster/list/LT',
-                'https://ignitison.lt/zemelapis',
-                'https://api-degalukainos.ena.lt/api/v1/public/prices/latest',
+                'https://account.enefitvolt.com/stationFacade/findSitesInBounds',
+                'https://account.enefitvolt.com/stationFacade/findStationsBySiteId',
+                'https://account.enefitvolt.com/stationFacade/findStationsByIds',
             ]))
