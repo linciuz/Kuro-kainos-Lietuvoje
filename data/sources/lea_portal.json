@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-17T14:19:41Z",
+ "generated": "2026-12-17T15:00:58Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-17T10:19:04Z",
+ "api_last_updated": "2026-12-17T14:34:36Z",
  "count": 758,
  "with_coords": 758,
- "priced": 716,
+ "priced": 747,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -2927,10 +2927,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -2944,10 +2948,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -2961,10 +2969,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -2978,10 +2990,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -2995,10 +3011,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3988,10 +4008,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -4005,10 +4029,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4451,10 +4479,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -4813,10 +4845,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -4830,10 +4864,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -5295,10 +5333,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Jozita",
@@ -5312,10 +5354,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -5329,10 +5375,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -7324,10 +7374,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Naftrus",
@@ -7677,10 +7731,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -8491,10 +8549,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Madalva",
@@ -9191,10 +9253,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -9208,10 +9272,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Naftrus",
@@ -9803,10 +9871,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Littaura",
@@ -10102,10 +10174,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.89,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/gas_stations/SM9Izp6p56oDV4qb7BBscYK4z43g9HKIWyKhc3sP.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Leosta",
@@ -12211,10 +12287,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Jozita",
@@ -12228,10 +12306,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Jozita",
@@ -12245,10 +12327,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Jozita",
@@ -12262,10 +12348,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -13465,10 +13555,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Kenaoil",
@@ -14281,10 +14375,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Jozita",
@@ -14298,10 +14396,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Junasa, Degalinė",
@@ -14637,10 +14739,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Junasa, Degalinė",
@@ -14860,10 +14966,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Madalva",
@@ -15081,10 +15191,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 1.99,
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:35Z"
   },
   {
    "company": "UAB Jozita",
@@ -15096,10 +15210,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 0.9
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/osjg7QVU1ja8zH6dGxpzaI5ifKqoUhn6xh3WiTxZ.png",
-   "submitted_at": "2026-12-17T08:00:00Z"
+   "submitted_at": "2026-12-17T14:34:36Z"
   },
   {
    "company": "UAB Trevena",
