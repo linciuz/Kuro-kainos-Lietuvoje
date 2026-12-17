@@ -131,6 +131,7 @@ assert.match(context.evStatusBadge({...lamp, streetlight_only: false}), /Neveiki
 for (const lang of Object.keys(i18n.ev_status_free)) {
     assert.ok(i18n.ev_streetlights[lang] && i18n.ev_unavailable[lang]);
     assert.match(i18n.ev_stale_hint[lang], /Via Lietuv/);
+    assert.match(i18n.ev_updated_ago[lang], /\{ago\}/);
     assert.match(i18n.ev_last_free[lang], /\{a\}\/\{t\}/);
     assert.match(i18n.ev_site_operating[lang], /\{ago\}/);
     assert.match(i18n.ev_site_repair[lang], /\{ago\}/);
@@ -258,7 +259,7 @@ async function checkOccupancy() {
     env.EV_STATUS[441] = {a: 2, t: 2, s: "available", m: 2891};
     env.EV_STATUS[15841] = {a: 0, t: 2, s: "down", m: 18902};
     const repair = {...ig, ocpi_id: "15841", ignitis_service: "under_repair"};
-    assert.match(env.evStatusBadge(ig), /ev-unknown.*Buvo laisva 2\/2.*ev-stale.*Ignitis ON.*veikė prieš 5 min.*nežinomas/);
+    assert.match(env.evStatusBadge(ig), /ev-unknown.*Buvo laisva 2\/2.*ev-stale.*Laiko žyma prieš 2 d.*Ignitis ON.*veikė prieš 5 min.*nežinomas/);
     assert.match(env.evStatusBadge(repair), /Neveikia.*ev-stale.*remontuojama prieš 5 min/);
     assert.equal(env.evStatus(ig).m, 2891);
     for (const change of [{sockets: 1}, {source: "osm"}, {operator: "Enefit, UAB"},
