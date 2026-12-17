@@ -389,6 +389,13 @@ Vertinkite <code>price_date</code> ir kiekvieno įrašo <code>price_updated</cod
 geokoduotą, stabilios schemos <em>rinkinį</em>. Pirminiai šaltiniai — LEA ir
 atskiruose įrašuose pažymėti operatoriai. Šis rinkinio naudojimo pasiūlymas
 nėra nauja pirminių LEA ar operatorių kainų duomenų licencija.</p>
+<p id="dusetos"><strong>Vytauto Striogos g. 4A, Dusetos.</strong> Po
+<a href="https://www.zarasai.lt/gyventojams/naujienos/94/informacija-gyventojams-del-dusetu-miesto-teritorijos-ribu-pakeitimo-2635">Dusetų miesto ribų pakeitimo</a>
+LEA įrašą su senuoju Padustėlio kaimo adresu rodome kaip „Dusetos, Vytauto Striogos g. 4A, 32312“.
+Adresas ir koordinatės paimti iš <a href="https://www.registrucentras.lt/atviri-duomenys-ir-statistika/adresu-registro-pirminiai-duomenys-raw-data">VĮ Registrų centro Adresų registro</a>
+(2026-12-01, adreso kodas 188061879, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).
+Adresą suformatavome, koordinates suapvalinome iki šešių skaitmenų po kablelio.
+Pradinis LEA adresas lieka lauke <code>address</code>.</p>
 <ul>
 <li>Išsaugok kainos šaltinį ir datą, kai duomenis rodai programoje, tyrime ar straipsnyje.</li>
 <li>Nurodyk pirminį šaltinį: <strong>Lietuvos energetikos agentūra (LEA)</strong>,

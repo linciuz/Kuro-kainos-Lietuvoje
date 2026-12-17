@@ -1,4 +1,4 @@
-"""Admission and preservation checks using the recorded Pasvalys correction."""
+"""Station identity, location corrections and preservation of reported prices."""
 import copy
 import gzip
 import json
@@ -42,6 +42,32 @@ class GeographyOverrideTests(unittest.TestCase):
                 self.assertEqual(after["display_address_source"], self.override["display_address_source"])
             else:
                 self.assertEqual(before, after)
+
+    def test_december_municipality_and_legacy_pins_keep_the_source_rows(self):
+        records = json.loads(gzip.decompress(
+            (ROOT / "tests/fixtures/fuelis-stations-20261006.json.gz").read_bytes()))["stations"]
+        targets = ("Vandžiogalos pl. 86A", "V. Striogos g. 4A", "Gavaltuvos k., Sodo g. 11",
+                   "Kreivalaužių k., Taikos g. 1", "Nekrūnų k. 1,", "Pikelių k. 1,",
+                   "Ramučių g.43,  Barzdūnų k.")
+        before = []
+        for address in targets:
+            station, = [s for s in records if address in s["address"]]
+            before.append(station)
+        rows = copy.deepcopy(before)
+        self.assertEqual(merge_chain_coords.apply_overrides(rows), len(targets))
+        self.assertEqual(rows[0]["display_municipality"], "Kauno m. sav.")
+        self.assertEqual(rows[0]["municipality"], "Kauno r. sav.")
+        self.assertEqual(rows[1]["display_address"], "Dusetos, Vytauto Striogos g. 4A, 32312")
+        self.assertIn("Padustėlio", rows[1]["address"])
+        self.assertTrue(rows[1]["display_address_source"].endswith("#dusetos"))
+        expected = [(55.739841, 25.852163), (54.67677, 23.418013), (54.835696, 25.460297),
+                    (54.22686, 23.525304), (55.461443, 22.693344), (55.358795, 21.50334)]
+        self.assertEqual([(s["lat"], s["lon"]) for s in rows[1:]], expected)
+        for old, new in zip(before, rows):
+            self.assertEqual(station_key(new), station_key(old))
+            for field in ("petrol95", "diesel", "lpg", "price_updated", "price_src", "no_price"):
+                self.assertEqual(old.get(field), new.get(field))
+        self.assertTrue(all(not s["approx"] and s["coord_source"] == "verified" for s in rows[1:]))
 
     def test_missing_identity_or_attribution_refuses_the_entire_address_override(self):
         for omitted in ("station_key", "display_address_source"):

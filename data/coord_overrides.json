@@ -526,6 +526,79 @@
       "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
       "verified_on": "2026-12-17",
       "label": "Viada app pin by the fuel canopy. LEA lists this address as VIADA under UAB Boost Petrol and places its pin on the road. Keep the legal operator unchanged."
+    },
+    {
+      "station_key": "UAB Emsi|Kaunas, Vandžiogalos pl. 86A, 47478|Kauno r. sav.",
+      "display_municipality": "Kauno m. sav.",
+      "display_municipality_source": "https://emsi.lt/wp-json/wpgmza/v1/markers",
+      "corroboration": "https://www.registrucentras.lt/atviri-duomenys-ir-statistika/adresu-registro-pirminiai-duomenys-raw-data",
+      "verified_on": "2026-12-17",
+      "label": "EMSI marker 279 names Kaunas. VĮ Registrų centras, 2026-12-01, AOB 158207391, Kaunas city 19. The pin is 72 m inside the city. Preserve the raw district key."
+    },
+    {
+      "station_key": "UAB Baltic Petroleum|Padustėlio k., V. Striogos g. 4A, 32306|Zarasų r. sav.",
+      "lat": 55.739841,
+      "lon": 25.852163,
+      "display_address": "Dusetos, Vytauto Striogos g. 4A, 32312",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#dusetos",
+      "coordinate_source": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_43.json",
+      "corroboration": "https://www.openstreetmap.org/way/1194767691",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "VĮ Registrų centras, Adresų registras, 2026-12-01, AOB 188061879, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Address formatted and coordinates rounded to six decimals. Number 4A now falls in Dusetos. Former Padustėlis identity retained."
+    },
+    {
+      "station_key": "UAB Emsi|Kreivalaužių k., Taikos g. 1, 15166|Vilniaus r. sav.",
+      "lat": 54.835696,
+      "lon": 25.460297,
+      "coordinate_source": "https://github.com/linciuz/Kuro-kainos-Lietuvoje/blob/54c94f4722b0e2afb4bed29e766ede806220f1f7/data/sources/lea_portal.json",
+      "corroboration": "https://www.openstreetmap.org/way/150898562",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "operator_source": "https://emsi.lt/wp-json/wpgmza/v1/markers",
+      "verified_on": "2026-12-17",
+      "label": "EMSI marker 39 names Kreivalaužiai, Taikos 1. Archived LEA point on the canopy, 10 m from the operator marker. No inference about current prices."
+    },
+    {
+      "station_key": "UAB Regusa|Gavaltuvos k., Sodo g. 11, 69370|Marijampolės sav.",
+      "lat": 54.67677,
+      "lon": 23.418013,
+      "coordinate_source": "https://github.com/linciuz/Kuro-kainos-Lietuvoje/blob/a762c1bf3b86ce92c7285e1b7e363d9922a3da56/data/sources/lea_portal.json",
+      "corroboration": "https://www.openstreetmap.org/node/3989834330",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "Archived LEA point at Sodo 11, Gavaltuva, 9 m from the independently mapped Regusa station. No inference about current operation."
+    },
+    {
+      "station_key": "UAB Circle K Lietuva|Nekrūnų k. 1, 67171|Lazdijų r. sav.",
+      "lat": 54.22686,
+      "lon": 23.525304,
+      "coordinate_source": "https://github.com/linciuz/Kuro-kainos-Lietuvoje/blob/54c94f4722b0e2afb4bed29e766ede806220f1f7/data/sources/lea_portal.json",
+      "corroboration": "https://www.openstreetmap.org/way/157160733",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "operator_source": "https://www.circlek.lt/degaliniu-sarasas",
+      "verified_on": "2026-12-17",
+      "label": "Same LEA point as the newly prefixed Lazdijai record. Circle K identifies Nekrūnų 1 in Lazdijai district. Keep the unpriced alias for saved links."
+    },
+    {
+      "station_key": "UAB Circle K Lietuva|Pikelių k. 1, 60376|Raseinių r. sav.",
+      "lat": 55.461443,
+      "lon": 22.693344,
+      "coordinate_source": "https://github.com/linciuz/Kuro-kainos-Lietuvoje/blob/54c94f4722b0e2afb4bed29e766ede806220f1f7/data/sources/lea_portal.json",
+      "corroboration": "https://www.openstreetmap.org/way/426332572",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "operator_source": "https://www.circlek.lt/degaliniu-sarasas",
+      "verified_on": "2026-12-17",
+      "label": "Same LEA point as the newly prefixed Raseiniai record. Circle K identifies Pikelių 1. The mapped building uses number 5, so use only the operator and LEA for the number."
+    },
+    {
+      "station_key": "UAB Andopas|Ramučių g.43,  Barzdūnų k.|Šilutės r. sav.",
+      "lat": 55.358795,
+      "lon": 21.50334,
+      "coordinate_source": "https://github.com/linciuz/Kuro-kainos-Lietuvoje/blob/54c94f4722b0e2afb4bed29e766ede806220f1f7/data/sources/lea_portal.json",
+      "corroboration": "https://www.openstreetmap.org/node/12779334209",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "LEA lists the same Andopas premises as Šilutė, Ramučių 43. The mapped Andopas station names Barzdūnai, Ramučių 43, 10 m away. Keep the unpriced alias."
     }
   ]
 }
