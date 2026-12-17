@@ -1128,8 +1128,7 @@ function loyaltyRowHtml(label, legal) {
     let note = noteKey ? `<div class="loyalty-row-note">↳ ${esc(t(noteKey))}</div>` : "";
     // Viada Wednesday promo: show the officially-announced absolute prices and
     // whether they apply today or on the upcoming date.
-    // Wednesday-only promo announcements (all three networks run their specials
-    // on trečiadienis; the notes would only confuse on other days).
+    // Show dated Wednesday announcements only for the networks with feeds.
     const isWed = new Date().getDay() === 3;
     if (isWed && legal === "UAB Viada LT" && VIADA_PROMO && VIADA_PROMO.prices
         && localTodayISO() === VIADA_PROMO.valid_date) {
@@ -1142,10 +1141,8 @@ function loyaltyRowHtml(label, legal) {
         && localTodayISO() === NESTE_PROMO.valid_date) {
         note += `<div class="loyalty-row-note wed on">🔥 ${esc(t("loyalty_neste_today", { cents: loyaltyFmt(NESTE_PROMO.cents) }))}</div>`;
     }
-    // Circle K's one-time app discount is also a Wednesday offer, but personal &
-    // login-gated — announce it; the user enters their own value.
-    if (isWed && legal === "UAB Circle K Lietuva") {
-        note += `<div class="loyalty-row-note wed on">🔥 ${esc(t("loyalty_ck_premium"))}</div>`;
+    if (legal === "UAB Circle K Lietuva") {
+        note += `<div class="loyalty-row-note"><a href="https://www.circlek.lt/10ct" target="_blank" rel="noopener noreferrer">${esc(t("loyalty_ck_terms"))}</a></div>`;
     }
     return `<div class="loyalty-item">
       <div class="loyalty-row">
