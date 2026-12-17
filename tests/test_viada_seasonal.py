@@ -1,7 +1,9 @@
 """Seasonal absence must have two successful, independent official checks."""
 import datetime as dt
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 import urllib.error
 from unittest.mock import patch
@@ -33,6 +35,8 @@ class ViadaSeasonalTests(unittest.TestCase):
         with patch.object(promo, '_http_get', return_value=(200, self.html.replace('Akcijos | VIADA LT', 'Unavailable'))):
             _, verified = promo.discover_listing_slugs()
         self.assertFalse(verified)
+        with patch.object(promo, '_http_get', return_value=(503, self.html)):
+            self.assertFalse(promo.discover_listing_slugs()[1])
 
     def test_direct_404_confirms_removal_without_fallback(self):
         error = urllib.error.HTTPError(promo.BASE + 'super-treciadieniai/', 404, 'Not Found', {}, None)
@@ -44,6 +48,81 @@ class ViadaSeasonalTests(unittest.TestCase):
         error = urllib.error.HTTPError(promo.BASE + 'super-treciadieniai/', 404, 'Not Found', {}, None)
         with patch.object(promo, '_http_get', side_effect=OSError('direct unavailable')), patch.object(promo, 'http_text', side_effect=error):
             self.assertEqual(promo.read_wednesday(), (None, False))
+
+    def test_loyalty_exclusions_and_fallback_error_pages_are_not_offers(self):
+        # Text fragments from Viada's terms and standing offers on December 17.
+        for text, expected in (("buitinių dujų balionus", False), ("Page not found", False),
+                               ("-10 ct/l", True), ("-10 ct litrui", True),
+                               ("degalams taikoma -10ct/l dydžio nuolaida", True)):
+            with self.subTest(text=text), patch.object(promo, 'http_text', return_value=(200, text)):
+                self.assertEqual(bool(promo.probe_promo(*promo.STANDING[0], "standing")), expected)
+                self.assertEqual(bool(promo.probe_promo(*promo.STANDING[0], "listed")), expected)
+                self.assertIsNone(promo.probe_promo(*promo.SEASONAL[0], "seasonal"))
+
+    def test_listed_lidl_plus_deal_is_a_link_only(self):
+        slug = "viada-klientams-nuolaidos-su-lidl-plus"
+        title = "„VIADA“ KLIENTAMS - NUOLAIDOS SU „LIDL PLUS“"
+        page = f"<title>{title} | VIADA LT</title>degalams taikoma -10ct/l dydžio nuolaida"
+        with patch.object(promo, "http_text", return_value=(200, page)):
+            self.assertEqual(promo.probe_promo(slug, slug, "listed"),
+                             promo.pointer(slug, title, "listed"))
+        self.assertIsNone(promo.parse_wednesday(page, promo.BASE + slug + "/"))
+
+    def refresh(self, now, checked, *, listed=False, prior=True, links=True):
+        # Dec 16 offer as published by the 21:56 UTC refresh.
+        old = {"generated": "2026-12-16T21:56:30Z",
+               "promos": [promo.pointer(s, t, "standing") for s, t in promo.STANDING] +
+                         [promo.pointer(s, t, "seasonal") for s, t in promo.SEASONAL],
+               "wednesday": {"valid_date": "2026-12-16", "url": promo.BASE + promo.WED_SLUG + "/",
+                             "prices": {"diesel": 1.899, "petrol95": 1.529, "lpg": .899}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'viada.json'
+            if prior:
+                path.write_text(json.dumps(old), encoding="utf-8")
+            with patch.object(promo, "OUT", str(path)), \
+                    patch.object(promo, "discover_listing_slugs", return_value=([], listed)), \
+                    patch.object(promo, "probe_promo", side_effect=promo.pointer if links else None,
+                                 return_value=None), \
+                    patch.object(promo, "read_wednesday", return_value=checked) as read:
+                promo.main(dt.datetime.fromisoformat(now))
+                read.assert_called_once()
+            return json.loads(path.read_bytes())
+
+    def test_stale_wednesday_and_missing_seasonal_link_not_advertised_as_active(self):
+        now = "2026-12-16T22:01:00Z"  # already Thursday in Lithuania
+        expired = {"valid_date": "2026-12-16", "prices": {"diesel": 1.899, "petrol95": 1.529}}
+        data = self.refresh(now, (expired, False))
+        self.assertNotIn("wednesday", data)
+        self.assertEqual(data["wednesday_check"]["status"], "unavailable")
+        self.assertEqual([p["slug"] for p in data["promos"]], [s for s, _ in promo.STANDING])
+        absent = self.refresh(now, (None, True), listed=True)
+        self.assertEqual(absent["wednesday_check"]["status"], "no_announcement")
+
+    def test_valid_december_offer_is_available_only_until_vilnius_midnight(self):
+        source = promo.BASE + promo.WED_SLUG + "/"
+        offer = {"valid_date": "2026-12-16", "url": source,
+                 "prices": {"diesel": 1.899, "petrol95": 1.529, "lpg": .899}}
+        data = self.refresh("2026-12-16T21:59:59Z", (offer, False), prior=False)
+        self.assertEqual(data["wednesday"], offer)
+        self.assertEqual(data["wednesday_check"]["status"], "announced")
+        self.assertEqual(sum(p["slug"] == promo.WED_SLUG for p in data["promos"]), 1)
+        next_day = self.refresh("2026-12-16T22:00:00Z", (offer, False), prior=False)
+        self.assertNotIn("wednesday", next_day)
+        self.assertFalse(any(p["slug"] == promo.WED_SLUG for p in next_day["promos"]))
+
+    def test_outage_retains_only_current_dated_offer_and_original_success_time(self):
+        current = self.refresh("2026-12-16T21:58:00Z", (None, False), links=False)
+        self.assertEqual(current["wednesday"]["valid_date"], "2026-12-16")
+        self.assertIn(promo.WED_SLUG, [p["slug"] for p in current["promos"]])
+        later = self.refresh("2026-12-17T07:45:00Z", (None, False), links=False)
+        self.assertNotIn("wednesday", later)
+        self.assertEqual(later["count"], len(promo.STANDING))
+        self.assertEqual(later["wednesday_check"]["status"], "unavailable")
+        for data in (current, later):
+            self.assertTrue(data["generated_stale_kept"])
+            self.assertEqual(data["generated"], "2026-12-16T21:56:30Z")
+        with self.assertRaises(RuntimeError):
+            self.refresh("2026-12-17T07:45:00Z", (None, False), links=False, prior=False)
 
     def check_wednesday(self, payload):
         with patch.object(gate, 'load', return_value=payload), patch.object(gate, 'FAILURES', []), patch.object(gate, 'WARNINGS', []):

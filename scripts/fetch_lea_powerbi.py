@@ -145,7 +145,8 @@ def norm_addr(a):
 
 def committed_pbi():
     try:
-        return json.load(open(CACHE, encoding="utf-8")).get("stations", [])
+        with open(CACHE, encoding="utf-8") as handle:
+            return json.load(handle).get("stations", [])
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -162,8 +163,8 @@ def main():
     else:
         try:
             pbi = fetch_powerbi()
-            json.dump({"count": len(pbi), "stations": pbi}, open(CACHE, "w", encoding="utf-8"),
-                      ensure_ascii=False, indent=2)
+            with open(CACHE, "w", encoding="utf-8") as handle:
+                json.dump({"count": len(pbi), "stations": pbi}, handle, ensure_ascii=False, indent=2)
             print(f"[ok] Power BI: {len(pbi)} stations in LEA's full registry")
         except Exception as e:
             print(f"[warn] Power BI fetch failed: {e}")
@@ -173,7 +174,8 @@ def main():
                 return
             print(f"[warn] using {len(pbi)} previously-committed Power BI stations")
 
-    data = json.load(open(STATIONS, encoding="utf-8"))
+    with open(STATIONS, encoding="utf-8") as handle:
+        data = json.load(handle)
     have = {norm_addr(s.get("address")) for s in data.get("stations", [])}
     added = 0
     for s in pbi:
@@ -186,7 +188,8 @@ def main():
         })
         have.add(norm_addr(s["address"]))
         added += 1
-    json.dump(data, open(STATIONS, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    with open(STATIONS, "w", encoding="utf-8") as handle:
+        json.dump(data, handle, ensure_ascii=False, indent=2)
     print(f"[ok] added {added} price-less stations -> stations.json now {len(data['stations'])}")
 
 

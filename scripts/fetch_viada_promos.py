@@ -58,10 +58,10 @@ import html as _html
 import json
 import os
 import re
-import ssl
 import sys
 import urllib.error
 import urllib.request
+from zoneinfo import ZoneInfo
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -102,11 +102,10 @@ STANDING = [
     ("nuolaidos-su-viada-study-kortele", "Nuolaidos su VIADA STUDY kortele"),
     ("nuolaidos-su-viada-agro-kortele",  "Nuolaidos su VIADA AGRO kortele"),
 ]
-# Seasonal fuel-promo slugs to also probe directly (may 404 when not running).
-SEASONAL = [
-    ("super-treciadieniai",   "Super trečiadieniai"),
-    ("savaitgaliauk-ir-keliauk", "Savaitgaliauk ir keliauk"),
-]
+# Wednesday has a dedicated dated offer. Other seasonal links require a listing.
+WED_SLUG = "super-treciadieniai"
+SEASONAL = [("savaitgaliauk-ir-keliauk", "Savaitgaliauk ir keliauk")]
+VILNIUS = ZoneInfo("Europe/Vilnius")
 
 # A NEW listing promo counts as fuel-related only if its page uses PER-LITRE
 # pricing wording. Calibrated (2026-07-07) against known pages: this fires on the
@@ -115,9 +114,9 @@ SEASONAL = [
 # signals and deliberately excluded; the discount number itself lives in the promo
 # IMAGE, so we never try to read it — presence of per-litre wording only flags that
 # a fuel deal exists, and we still just link out.
+# Generic fuel words also appear in exclusions (e.g. household gas bottles).
 FUEL_PAGE_RE = re.compile(
-    r"(\bct\s*/\s*l\b|\bct\s+litrui\b|cent\w*\s+litrui|\blitrui\b|"
-    r"\bbenzin\w*|\bdyzelin\w*|\bdujoms?\b|\bdujų\b)", re.I)
+    r"(?:ct|Eur|€)\s*/\s*l\b|\blitrui\b", re.I)
 
 
 # Fetch-failure diagnostics, committed by the workflow as
@@ -135,15 +134,12 @@ def _note(kind, url, err, body=""):
 
 
 def _http_get(url):
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE          # viada.lt has presented a self-signed chain
     req = urllib.request.Request(url, headers={"User-Agent": UA_WEB, "Accept-Language": "lt"})
-    resp = urllib.request.urlopen(req, timeout=40, context=ctx)
-    raw = resp.read()
-    if resp.headers.get("Content-Encoding") == "gzip":
-        raw = gzip.decompress(raw)
-    return resp.status, raw.decode("utf-8", "replace")
+    with urllib.request.urlopen(req, timeout=40) as resp:
+        raw = resp.read()
+        if resp.headers.get("Content-Encoding") == "gzip":
+            raw = gzip.decompress(raw)
+        return resp.status, raw.decode("utf-8", "replace")
 
 
 def _proxy_slug(url):
@@ -167,11 +163,11 @@ def _jina_get(url):
     if key:
         headers["Authorization"] = "Bearer " + key   # optional: lifts the shared-IP rate limit
     req = urllib.request.Request(JINA + url, headers=headers)
-    resp = urllib.request.urlopen(req, timeout=90)
-    raw = resp.read()
-    if resp.headers.get("Content-Encoding") == "gzip":
-        raw = gzip.decompress(raw)
-    return resp.status, raw.decode("utf-8", "replace")
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        raw = resp.read()
+        if resp.headers.get("Content-Encoding") == "gzip":
+            raw = gzip.decompress(raw)
+        return resp.status, raw.decode("utf-8", "replace")
 
 
 def _err_note(kind, url, exc):
@@ -249,7 +245,12 @@ def page_title(html, slug):
     return slug.replace("-", " ").capitalize()
 
 
-def probe_promo(slug, fallback_title, kind):
+def pointer(slug, title, kind):
+    return {"title": title, "url": BASE + slug + "/", "slug": slug,
+            "fuel_related": True, "kind": kind, "active": True}
+
+
+def probe_promo(slug, title, kind):
     """Return a price-free pointer dict if the page is live & fuel-related, else None."""
     url = BASE + slug + "/"
     try:
@@ -263,13 +264,14 @@ def probe_promo(slug, fallback_title, kind):
         return None
     if status != 200:
         return None
-    # For explicitly-known fuel promos we trust the curated flag; for auto-found
-    # listing slugs we require the MAIN CONTENT to use per-litre pricing wording.
-    fuel = kind in ("standing", "seasonal") or bool(FUEL_PAGE_RE.search(main_content(html)))
-    if not fuel:
+    # Cached error pages can arrive as HTTP 200. Require fuel wording or
+    # a matching campaign title for an image-only seasonal listing.
+    if kind == "seasonal":
+        if page_title(html, "").casefold() != title.casefold():
+            return None
+    elif not FUEL_PAGE_RE.search(main_content(html)):
         return None
-    return {"title": page_title(html, slug), "url": url, "slug": slug,
-            "fuel_related": True, "kind": kind, "active": True}
+    return pointer(slug, page_title(html, slug) if kind == "listed" else title, kind)
 
 
 def deaccent(s):
@@ -297,7 +299,10 @@ def parse_wednesday(html, url):
     if not md:
         print("[info] wednesday page has no explicit validity date — skipping prices")
         return None
-    valid = md.group(1)
+    try:
+        valid = dt.date.fromisoformat(md.group(1)).isoformat()
+    except ValueError:
+        return None
 
     prices = {}
     for m in re.finditer(r"([A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž0-9()\s]{3,60}?)\s*[–—−-]\s*([01],\d{3})\s*Eur\s*/?\s*l", txt):
@@ -325,11 +330,11 @@ def discover_listing_slugs():
     """Return (slugs, verified_direct); cached fallback cannot prove absence."""
     direct = True
     try:
-        _, html = _http_get(LISTING)
+        status, html = _http_get(LISTING)
     except Exception as e:
         direct = False
         try:
-            _, html = http_text(LISTING)
+            status, html = http_text(LISTING)
         except Exception as e:
             print(f"[warn] listing fetch failed: {e}")
             return [], False
@@ -338,13 +343,13 @@ def discover_listing_slugs():
         s = m.group(1)
         if s not in slugs:
             slugs.append(s)
-    verified = direct and page_title(html, "") == "Akcijos" and bool(slugs)
+    verified = direct and status == 200 and page_title(html, "") == "Akcijos" and bool(slugs)
     return slugs, verified
 
 
 def read_wednesday():
     """Only a direct 404 establishes removal; fallback failures remain unknown."""
-    url = BASE + "super-treciadieniai/"
+    url = BASE + WED_SLUG + "/"
     try:
         status, html = _http_get(url)
         return (parse_wednesday(html, url) if status == 200 else None), False
@@ -363,87 +368,93 @@ def read_wednesday():
 
 def load_existing():
     try:
-        return json.load(open(OUT, encoding="utf-8"))
+        with open(OUT, encoding="utf-8") as handle:
+            return json.load(handle)
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
 
-def main():
-    seen, promos = set(), []
+def main(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    today = now.astimezone(VILNIUS).date().isoformat()
+    prev = load_existing() or {}
+    promos = []
+    listed, listing_verified = discover_listing_slugs()
+    known = {slug for slug, _ in STANDING + SEASONAL} | {WED_SLUG}
 
-    # 1) Curated standing + seasonal fuel promos (trusted as fuel-related).
+    # 1) Recurring offers and any image-only campaign on the current listing.
     for slug, title in STANDING:
         p = probe_promo(slug, title, "standing")
         if p:
-            p["title"] = title            # keep the curated, unambiguous label
-            promos.append(p); seen.add(slug)
+            promos.append(p)
     for slug, title in SEASONAL:
+        if not listing_verified or slug not in listed:
+            continue
         p = probe_promo(slug, title, "seasonal")
         if p:
-            p["title"] = title
-            promos.append(p); seen.add(slug)
+            promos.append(p)
 
     # 2) Anything new on the live listing whose PAGE proves it's a fuel deal.
-    listed, listing_verified = discover_listing_slugs()
     for slug in listed:
-        if slug in seen:
+        if slug in known:
             continue
         p = probe_promo(slug, slug, "listed")
         if p:
-            promos.append(p); seen.add(slug)
-
-    print(f"[info] {len(promos)} fuel-related Viada promo pointers")
+            promos.append(p)
 
     # 3) Wednesday promo prices (plain text + explicit validity date — the one
     #    page whose numbers we DO extract; see the docstring for the guardrails).
     wednesday, wed_page_gone = read_wednesday()
-    no_announcement = listing_verified and wed_page_gone and "super-treciadieniai" not in listed
+    no_announcement = listing_verified and wed_page_gone and WED_SLUG not in listed
     if no_announcement:
-        promos = [p for p in promos if p.get("slug") != "super-treciadieniai"]
         print("[ok] official listing has no Wednesday offer and its direct page is 404")
+    if wednesday and wednesday["valid_date"] < today:
+        wednesday = None
 
     # Carry-forward guard: a fetch/parse hiccup must not clobber a wednesday
     # block that is still valid for today or later (that would silently strip
     # an active discount mid-day). Only listing absence PLUS a direct 404
     # proves removal; a changed URL alone cannot. The app's own validity-date
     # guard keeps a carried value restricted to its announced day.
+    stale = not promos and not wednesday and not no_announcement
     if wednesday is None and not no_announcement:
-        prev = load_existing()
-        pw = (prev or {}).get("wednesday")
-        if pw and pw.get("valid_date", "") >= dt.date.today().isoformat():
+        pw = prev.get("wednesday")
+        if pw and pw.get("valid_date", "") >= today:
             print(f"[info] wednesday parse unavailable this run — carrying forward the "
                   f"still-valid block ({pw.get('valid_date')})")
             wednesday = pw
+    # A cached seasonal page cannot prove that a campaign is still active.
+    # Preserve standing links on an outage, with their original generation time.
+    if stale:
+        if not prev.get("generated"):
+            raise RuntimeError("no verified Viada promotions or previous snapshot")
+        promos = [p for p in prev.get("promos", []) if p.get("kind") == "standing"]
+        print(f"[warn] keeping {len(promos)} standing links with the previous timestamp")
+    if wednesday:
+        promos.append(pointer(WED_SLUG, "Super trečiadieniai", "seasonal"))
 
-    # Fallback: if this run found nothing (site outage / datacenter-IP 403), keep the
-    # previously-committed pointers rather than clobbering a good file with an empty one.
-    if not promos:
-        prev = load_existing()
-        if prev and prev.get("promos"):
-            print(f"[warn] no promos this run — keeping {len(prev['promos'])} previously-committed")
-            prev["generated_stale_kept"] = True
-            json.dump(prev, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-            return
-        print("[warn] no promos and nothing committed before — writing empty (layer just hides)")
-
+    checked = now.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     payload = {
-        "generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0, tzinfo=None).isoformat() + "Z",
+        "generated": prev["generated"] if stale else checked,
         "network": "Viada",
         "source": "viada.lt (official promo pages)",
         "disclaimer": DISCLAIMER,
         "count": len(promos),
         "promos": promos,
     }
+    if stale:
+        payload["generated_stale_kept"] = True
     payload["wednesday_check"] = {
         "status": "announced" if wednesday else "no_announcement" if no_announcement else "unavailable",
-        "checked": payload["generated"],
+        "checked": checked,
         "listing_url": LISTING,
-        "source_url": BASE + "super-treciadieniai/",
+        "source_url": BASE + WED_SLUG + "/",
     }
     if wednesday:
         payload["wednesday"] = wednesday
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(payload, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    with open(OUT, "w", encoding="utf-8") as handle:
+        json.dump(payload, handle, ensure_ascii=False, indent=2)
     print(f"[ok] wrote {OUT}: {len(promos)} pointers")
 
 
@@ -456,7 +467,8 @@ def dump_debug():
     DEBUG["attempt_count"] = len(DEBUG["attempts"])
     try:
         os.makedirs(os.path.dirname(DEBUG_OUT), exist_ok=True)
-        json.dump(DEBUG, open(DEBUG_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        with open(DEBUG_OUT, "w", encoding="utf-8") as handle:
+            json.dump(DEBUG, handle, ensure_ascii=False, indent=2)
         print(f"[info] wrote {DEBUG_OUT} ({len(DEBUG['attempts'])} failed attempt(s) recorded)")
     except Exception as e:
         print(f"[warn] debug dump failed: {e}")

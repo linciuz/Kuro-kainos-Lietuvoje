@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-17T07:40:06Z",
+  "generated": "2026-12-17T07:54:09Z",
   "network": "Viada",
   "source": "viada.lt (official promo pages)",
   "disclaimer": "Pointer only. No price is fetched or implied — Viada bakes discount figures into promo images and gates exact prices behind app login. Confirm the amount on the official page / in the Viada app.",
-  "count": 5,
+  "count": 4,
   "promos": [
     {
       "title": "Nuolaidų savaitgaliai (ViadaPLUS)",
@@ -30,27 +30,18 @@
       "active": true
     },
     {
-      "title": "Super trečiadieniai",
-      "url": "https://www.viada.lt/akcija/super-treciadieniai/",
-      "slug": "super-treciadieniai",
+      "title": "„VIADA“ KLIENTAMS - NUOLAIDOS SU „LIDL PLUS“",
+      "url": "https://www.viada.lt/akcija/viada-klientams-nuolaidos-su-lidl-plus/",
+      "slug": "viada-klientams-nuolaidos-su-lidl-plus",
       "fuel_related": true,
-      "kind": "seasonal",
-      "active": true
-    },
-    {
-      "title": "Savaitgaliauk ir keliauk",
-      "url": "https://www.viada.lt/akcija/savaitgaliauk-ir-keliauk/",
-      "slug": "savaitgaliauk-ir-keliauk",
-      "fuel_related": true,
-      "kind": "seasonal",
+      "kind": "listed",
       "active": true
     }
   ],
   "wednesday_check": {
-    "status": "unavailable",
-    "checked": "2026-12-17T07:40:06Z",
+    "status": "no_announcement",
+    "checked": "2026-12-17T07:54:09Z",
     "listing_url": "https://www.viada.lt/akcijos/",
     "source_url": "https://www.viada.lt/akcija/super-treciadieniai/"
-  },
-  "generated_stale_kept": true
+  }
 }
