@@ -1894,7 +1894,7 @@ function evPopup(c) {
         <div class="popup-nav">${evNav(c)}</div>`;
 }
 
-function evSharedPopup(group, marker) {
+function evSharedPopup(group, marker, selected) {
     const wrap = document.createElement("div");
     const picker = document.createElement("select");
     picker.className = "ev-map-picker";
@@ -1908,9 +1908,12 @@ function evSharedPopup(group, marker) {
         picker.append(option);
     });
     const details = document.createElement("div");
-    details.innerHTML = evPopup(group[0]);
+    picker.selectedIndex = selected;
+    details.innerHTML = evPopup(group[selected]);
     picker.onchange = () => {
-        details.innerHTML = evPopup(group[picker.selectedIndex]);
+        const c = group[picker.selectedIndex];
+        marker.evKey = chargerKey(c);
+        details.innerHTML = evPopup(c);
         marker.getPopup().update();
     };
     wrap.append(picker, details);
@@ -1921,6 +1924,10 @@ function renderMapEv() {
     ensureMap();
     if (!map) return;
     setTimeout(() => map.invalidateSize(), 0);
+    // Both live status and driver reports can arrive after a pin was opened.
+    // Keep the selected charger by identity, even when the status order changes.
+    const openKey = markersLayer.getLayers().find(m => m.isPopupOpen())?.evKey;
+    let reopen;
     markersLayer.clearLayers();
     // One pin per exact coordinate. Keep entries separate, including reports,
     // prices and directions. Apply the 500-pin cap without splitting a group.
@@ -1944,11 +1951,16 @@ function renderMapEv() {
         const count = group.length > 1 ? `<span class="ev-pin-count">${group.length}</span>` : "";
         const icon = L.divIcon({ className: "", html: `<div class="${pinCls}">⚡${count}</div>`, iconSize: null, iconAnchor: [11, 11] });
         const marker = L.marker([c.lat, c.lon], { icon });
-        const popup = group.length > 1 ? evSharedPopup(group, marker) : evPopup(c);
+        const match = openKey ? group.findIndex(row => chargerKey(row) === openKey) : -1;
+        const selected = Math.max(0, match);
+        marker.evKey = chargerKey(group[selected]);
+        const popup = group.length > 1 ? evSharedPopup(group, marker, selected) : evPopup(c);
         marker.bindPopup(popup, { minWidth: 200 }).addTo(markersLayer);
+        if (match >= 0) reopen = marker;
         bounds.push([c.lat, c.lon]);
     });
-    if (!userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+    if (reopen) reopen.openPopup();
+    else if (!userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
     addUserMarker();   // keep the "you are here" pin on top of the charger pins
 }
 

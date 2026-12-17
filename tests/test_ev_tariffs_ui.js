@@ -4,14 +4,14 @@ const path = require("node:path");
 const vm = require("node:vm");
 const app = fs.readFileSync(path.join(__dirname, "../app.js"), "utf8");
 const i18n = JSON.parse(fs.readFileSync(path.join(__dirname, "../i18n_source.json"), "utf8"));
-const names = ["getChargers", "evConnectorRows", "evConnectorPrice", "evComparablePrice",
+const names = ["getChargers", "chargerKey", "evConnectorRows", "evConnectorPrice", "evComparablePrice",
     "evTariffs", "evInfo", "evAddress", "evNav", "evPopup", "evSharedPopup", "evStatusLabel", "evStatusBadge",
     "renderListEv", "renderMapEv", "renderSummaryEv"];
 const fns = names.map(name => {
-    const m = app.match(new RegExp("^function " + name + "\\([^]*?^}", "m"));
+    const m = app.match(new RegExp("^function " + name + "\\((?:.*}$|[^]*?^})", "m"));
     assert.ok(m, name); return m[0];
 }).join("\n");
-const list = {}, summary = {style: {}}, popups = [], icons = [];
+const list = {}, summary = {style: {}}, popups = [], icons = [], layers = [];
 function element() {
     return {children: [], append(...nodes) { this.children.push(...nodes); }, setAttribute() {}};
 }
@@ -23,9 +23,11 @@ const context = vm.createContext({
     document: {createElement: element,
         getElementById: id => id === "stations-list" ? list : id === "summary" ? summary : {value: ""}},
     ensureMap: () => {}, setTimeout: () => {}, addUserMarker: () => {},
-    map: {fitBounds() {}}, markersLayer: {clearLayers() { popups.length = icons.length = 0; }},
+    map: {fitBounds() {}}, markersLayer: {getLayers: () => layers,
+        clearLayers() { popups.length = icons.length = layers.length = 0; }},
     L: {divIcon: opts => icons.push(opts.html), marker: () => ({bindPopup(html) { popups.push(html); return this; },
-        getPopup: () => ({update() {}}), addTo() {}})},
+        getPopup: () => ({update() {}}), addTo() { layers.push(this); },
+        isPopupOpen() { return !!this.open; }, openPopup() { this.open = true; }})},
 });
 vm.runInContext(fns, context);
 const mk = (name, connectors, price = .05) => ({name, lat: 54.7, lon: 25.2, power_kw: 200, sockets: 4, connectors, price});
@@ -82,8 +84,30 @@ picker.selectedIndex = 1;
 picker.onchange();
 assert.match(details.innerHTML, /Užimta \(0\/2\)/);
 assert.doesNotMatch(details.innerHTML, /4\/8|×8/);
+// A late report refresh must keep the selection, including across a new
+// availability ordering. Closing the popup or filtering it out must stick.
+layers[0].openPopup();
+context.renderMapEv();
+assert.ok(layers[0].isPopupOpen());
+assert.equal(popups[0].children[0].selectedIndex, 1);
+assert.match(popups[0].children[1].innerHTML, /Užimta \(0\/2\)/);
+context.EV.chargers = [busy, {...free, status: null}];
+context.renderMapEv();
+assert.ok(layers[0].isPopupOpen());
+assert.equal(popups[0].children[0].selectedIndex, 0);
+assert.match(popups[0].children[1].innerHTML, /Užimta \(0\/2\)/);
+context.EV.chargers = [free];
+context.renderMapEv();
+assert.ok(!layers[0].isPopupOpen());
 context.EV.chargers = [busy];
 context.renderMapEv();
+assert.ok(!layers[0].isPopupOpen());
+layers[0].openPopup();
+context.renderMapEv();
+assert.ok(layers[0].isPopupOpen());
+layers[0].open = false;
+context.renderMapEv();
+assert.ok(!layers[0].isPopupOpen());
 assert.match(icons[0], /ev-busy/);
 assert.doesNotMatch(icons[0], /ev-pin-count/);
 assert.match(popups[0], /Užimta \(0\/2\)/);
