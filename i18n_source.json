@@ -506,6 +506,32 @@
   "no": "Stasjoner med sammenlignbare kontaktpriser: {n}",
   "pl": "Stacje z porównywalnymi cenami złączy: {n}"
  },
+ "ev_streetlights": {
+  "lt": "Įkrauti galima tik įjungus gatvių apšvietimą",
+  "en": "Charging only when the streetlights are on",
+  "lv": "Uzlāde tikai tad, kad ir ieslēgts ielu apgaismojums",
+  "et": "Laadida saab ainult siis, kui tänavavalgustus põleb",
+  "uk": "Заряджання лише за ввімкненого вуличного освітлення",
+  "ru": "Зарядка только при включённом уличном освещении",
+  "pl": "Ładowanie tylko przy włączonym oświetleniu ulicznym",
+  "de": "Laden nur bei eingeschalteter Straßenbeleuchtung",
+  "sv": "Laddning endast när gatubelysningen är tänd",
+  "fi": "Lataus vain katuvalojen palaessa",
+  "no": "Lading kun når gatelysene er på"
+ },
+ "ev_unavailable": {
+  "lt": "Neprieinama",
+  "en": "Unavailable",
+  "lv": "Nav pieejama",
+  "et": "Pole saadaval",
+  "uk": "Недоступна",
+  "ru": "Недоступна",
+  "pl": "Niedostępna",
+  "de": "Nicht verfügbar",
+  "sv": "Ej tillgänglig",
+  "fi": "Ei käytettävissä",
+  "no": "Utilgjengelig"
+ },
  "ev_status_free": {
   "lt": "Laisva {a}/{t}",
   "en": "Free {a}/{t}",
@@ -2080,17 +2106,17 @@
   "no": "status utdatert ({ago})"
  },
  "ev_stale_hint": {
-  "lt": "Operatorius seniai neatnaujino šios stotelės būsenos — ji gali būti netiksli.",
-  "en": "The operator hasn't refreshed this charger's status in a while — it may be inaccurate.",
-  "lv": "Operators kādu laiku nav atjauninājis šī lādētāja statusu — tas var būt neprecīzs.",
-  "et": "Operaator pole selle laadija olekut ammu värskendanud — see võib olla ebatäpne.",
-  "uk": "Оператор давно не оновлював статус цієї зарядки — він може бути неточним.",
-  "ru": "Оператор давно не обновлял статус этой зарядки — он может быть неточным.",
-  "pl": "Operator od dłuższego czasu nie odświeżał statusu tej ładowarki — może być niedokładny.",
-  "de": "Der Betreiber hat den Status dieser Ladesäule länger nicht aktualisiert — er kann ungenau sein.",
-  "sv": "Operatören har inte uppdaterat laddarens status på ett tag — den kan vara felaktig.",
-  "fi": "Operaattori ei ole päivittänyt tämän latauspisteen tilaa vähään aikaan — se voi olla epätarkka.",
-  "no": "Operatøren har ikke oppdatert denne laderens status på en stund — den kan være unøyaktig."
+  "lt": "„Via Lietuva“ duomenys nesikeitė daugiau kaip parą. Būsena gali būti netiksli.",
+  "en": "Via Lietuva has recorded no change for over 24 hours. Availability may differ.",
+  "lv": "Via Lietuva dati nav mainījušies vairāk nekā 24 stundas. Statuss var būt neprecīzs.",
+  "et": "Via Lietuva andmed pole üle 24 tunni muutunud. Olek võib olla ebatäpne.",
+  "uk": "Дані Via Lietuva не змінювалися понад добу. Статус може бути неточним.",
+  "ru": "Данные Via Lietuva не менялись больше суток. Статус может быть неточным.",
+  "pl": "Dane Via Lietuva nie zmieniły się od ponad doby. Status może być nieaktualny.",
+  "de": "Die Daten von Via Lietuva sind seit über 24 Stunden unverändert. Der Status kann abweichen.",
+  "sv": "Uppgifterna från Via Lietuva har varit oförändrade i över ett dygn. Statusen kan vara inaktuell.",
+  "fi": "Via Lietuva ei ole kirjannut muutoksia yli vuorokauteen. Tila voi olla vanhentunut.",
+  "no": "Dataene fra Via Lietuva har vært uendret i over et døgn. Statusen kan være utdatert."
  },
  "ev_user_broken": {
   "lt": "Naudotojai pranešė: neveikia ({ago})",
