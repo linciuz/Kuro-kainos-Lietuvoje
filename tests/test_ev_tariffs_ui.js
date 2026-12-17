@@ -11,7 +11,7 @@ const fns = names.map(name => {
     const m = app.match(new RegExp("^function " + name + "\\((?:.*}$|[^]*?^})", "m"));
     assert.ok(m, name); return m[0];
 }).join("\n");
-const list = {}, summary = {style: {}}, popups = [], icons = [], layers = [];
+const list = {}, summary = {style: {}}, search = {value: ""}, popups = [], icons = [], layers = [];
 function element() {
     return {children: [], append(...nodes) { this.children.push(...nodes); }, setAttribute() {}};
 }
@@ -21,7 +21,7 @@ const context = vm.createContext({
     esc: s => String(s).replaceAll("<", "&lt;"), evUserNote: () => "",
     evStatus: c => c.status, isFav: () => false, favKey: () => "k", evReportRow: () => "",
     document: {createElement: element,
-        getElementById: id => id === "stations-list" ? list : id === "summary" ? summary : {value: ""}},
+        getElementById: id => id === "stations-list" ? list : id === "summary" ? summary : id === "search" ? search : {value: ""}},
     ensureMap: () => {}, setTimeout: () => {}, addUserMarker: () => {},
     map: {fitBounds() {}}, markersLayer: {getLayers: () => layers,
         clearLayers() { popups.length = icons.length = layers.length = 0; }},
@@ -140,6 +140,22 @@ assert.equal(context.evAddress({address: "Studentų g. 47, Vilnius, Lithuania", 
     "Studentų g. 47, Vilnius, Lithuania");
 assert.equal(context.evAddress({address: "Vaitkaus g. 13", city: "Vilnius"}), "Vaitkaus g. 13, Vilnius");
 assert.equal(context.evAddress({city: "Vilnius"}), "");
+
+// The street on the card can be absent from the operator and location names.
+const pervaza = {lat: 55.745173, lon: 24.371571, name: "Pervaža Hotel | Inbalance grid",
+    operator: "In Balance grid, UAB", address: "Smėlynės str. 112", city: "Panevėžys"};
+const architektu = {lat: 54.68012, lon: 25.215875, name: "Architektų 111, Vilnius | Vilniaus Apšvietimas | Inbalance grid",
+    operator: "In Balance grid, UAB", address: "Architektų g. 111", city: "Vilnius"};
+context.EV.chargers = [pervaza, architektu];
+for (const query of ["Smėlynės str. 112", " PANEVĖŽYS ", context.evAddress(pervaza), "Pervaža Hotel"]) {
+    search.value = query;
+    assert.deepEqual(Array.from(context.getChargers()), [pervaza], query);
+}
+search.value = "Architektų g. 111";
+assert.deepEqual(Array.from(context.getChargers()), [architektu]);
+search.value = "In Balance grid";
+assert.equal(context.getChargers().length, 2);
+search.value = "";
 
 // Two real versions of the same connectors at Taikos pr. 80, Visaginas.
 async function checkReload() {

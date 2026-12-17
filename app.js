@@ -1818,7 +1818,7 @@ function getChargers() {
     const q = (document.getElementById("search").value || "").toLowerCase().trim();
     let rows = (EV.chargers || []).filter(c => c.lat != null && c.lon != null);
     if (muni) rows = rows.filter(c => c._muni === muni);
-    if (q) rows = rows.filter(c => ((c.operator || "") + " " + (c.name || "")).toLowerCase().includes(q));
+    if (q) rows = rows.filter(c => [c.operator, c.name, evAddress(c)].join(" ").toLowerCase().includes(q));
     if (showFavsOnly) rows = rows.filter(c => isFav(favKey(c)));
     if (userPos) rows.forEach(c => c._dist = haversine(userPos.lat, userPos.lon, c.lat, c.lon));
     if (userPos && radiusKm) rows = rows.filter(c => c._dist != null && c._dist <= radiusKm);
