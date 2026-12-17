@@ -1,45 +1,45 @@
 {
  "$schema_version": 1,
- "price_date": "2026-12-16",
+ "price_date": "2026-12-17",
  "currency": "EUR",
- "stations_with_prices": 745,
+ "stations_with_prices": 715,
  "national": {
   "petrol95": {
-   "min": 1.499,
-   "avg": 1.656,
-   "max": 1.879,
-   "count": 724
+   "min": 1.529,
+   "avg": 1.692,
+   "max": 1.8,
+   "count": 698
   },
   "diesel": {
-   "min": 1.874,
-   "avg": 2.055,
+   "min": 0.94,
+   "avg": 2.077,
    "max": 2.21,
-   "count": 726
+   "count": 700
   },
   "lpg": {
-   "min": 0.89,
-   "avg": 1.028,
+   "min": 0.909,
+   "avg": 1.041,
    "max": 1.14,
-   "count": 589
+   "count": 559
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.499,
-   "network": "UAB Alauša",
-   "address": "Vilnius, Šv. Stepono g. 44, 01312",
-   "municipality": "Vilniaus m. sav."
+   "price": 1.529,
+   "network": "UAB Stateta",
+   "address": "Alytus, Santaikos g. 28 B, 62123",
+   "municipality": "Alytaus m. sav."
   },
   "diesel": {
-   "price": 1.874,
-   "network": "UAB Alauša",
-   "address": "Anykščiai, A. Vienuolio g. 32A, 29149",
-   "municipality": "Anykščių r. sav."
+   "price": 0.94,
+   "network": "UAB Bonsa",
+   "address": "Rietavo g. 32 Tverai",
+   "municipality": "Rietavo sav."
   },
   "lpg": {
-   "price": 0.89,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Betygalos g. 8, 47183",
+   "price": 0.909,
+   "network": "UAB Skulas",
+   "address": "Kaunas, Ašigalio g. 1A, 49161",
    "municipality": "Kauno m. sav."
   }
  },
