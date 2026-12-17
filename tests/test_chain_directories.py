@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import fetch_chain_stations as chains
 import verify_sources as verify
 import fetch_lea_portal as portal
+import merge_chain_coords
 
 
 class ChainTests(unittest.TestCase):
@@ -34,6 +35,25 @@ class ChainTests(unittest.TestCase):
         cls.portal = json.loads(cls.temp_map.read_bytes())
         cls.portal["generated"] = "2026-12-17T13:40:00Z"
         cls.temp_map.write_text(json.dumps(cls.portal), encoding="utf-8")
+
+    def test_forecourt_corrections_use_the_reviewed_source_for_each_exact_site(self):
+        # The LEA pin is better for four sites. For the Viada franchise in
+        # Elektrėnai, LEA places the pin on the road and the app is closer.
+        targets = ("Gėlių g. 1A, 53335", "Pavilnės g. 1, 11236", "Margavos k., 54471",
+                   "Sodų g. 1, 71136", "Dubijos g. 36, 26130")
+        viada = chains.parse_fscc("Viada", self.docs["viadalt"])
+        boost, = [s for s in viada if s["address"] == "Elektrėnai, Dubijos g. 36"]
+        rows, expected = [], []
+        for suffix in targets:
+            lea, = [s for s in self.portal["stations"] if s["address"].endswith(suffix)]
+            rows.append({"network": lea["company"], "address": lea["address"],
+                         "municipality": lea["municipality"], **lea["prices"]})
+            point = boost if lea["company"] == "UAB Boost Petrol" else lea
+            expected.append({**rows[-1], "lat": point["lat"], "lon": point["lon"],
+                             "coord_source": "verified", "approx": False})
+        for _ in range(2):
+            self.assertEqual(merge_chain_coords.apply_overrides(rows), len(targets))
+            self.assertEqual(rows, expected)
 
     def test_direct_preserves_identity_and_observation_time(self):
         for name, (slug, _, _) in chains.FSCC.items():

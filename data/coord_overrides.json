@@ -251,11 +251,13 @@
     },
     {
       "station_key": "UAB Viada LT|Margavos k., 54471|Kauno r. sav.",
-      "lat": 54.958815,
-      "lon": 24.039164,
-      "coordinate_source": "https://www.viada.lt/degalines/degaliniu-zemelapis/",
-      "verified_on": "2026-10-06",
-      "label": "Preserve current operator Margavos station point; LEA and branded OSM premises corroborate area within85m. Strict matcher declines address without house. Explicit exact-key override prevents next cron exposing5.48km wrong village-geocoder point; not a survey/driveway claim."
+      "lat": 54.959513,
+      "lon": 24.039321,
+      "coordinate_source": "https://degalukainos.ena.lt/",
+      "corroboration": "https://www.openstreetmap.org/way/520974228",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "LEA pin on the fuel canopy, 17 m from the mapped shop. The old Viada website pin was on the A6, 85 m from the shop. Retain the exact key as the address has no house number."
     },
     {
       "station_key": "UAB Viada LT|Klaipėda, Taikos pr. 70A-1, 93202|Klaipėdos m. sav.",
@@ -484,6 +486,46 @@
       "corroboration": "https://www.openstreetmap.org/way/414574587",
       "verified_on": "2026-12-17",
       "label": "Viada name, street and house match. LEA point ~11 m from mapped shop centre, app point ~32 m away. Premises-level check only."
+    },
+    {
+      "station_key": "UAB Baltic Petroleum|Ringaudų k., Gėlių g. 1A, 53335|Kauno r. sav.",
+      "lat": 54.889495,
+      "lon": 23.804724,
+      "coordinate_source": "https://degalukainos.ena.lt/",
+      "corroboration": "https://www.openstreetmap.org/way/921432566",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "LEA pin at the forecourt, 6 m from the mapped shop. The app point is in the shopping centre car park, 119 m from the shop."
+    },
+    {
+      "station_key": "UAB Baltic Petroleum|Grigaičiai, Pavilnės g. 1, 11236|Vilniaus r. sav.",
+      "lat": 54.681138,
+      "lon": 25.41215,
+      "coordinate_source": "https://degalukainos.ena.lt/",
+      "corroboration": "https://www.openstreetmap.org/way/1111737935",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "LEA pin on the fuel canopy, 18 m from the mapped shop. The app point is by the roundabout, 71 m from the shop."
+    },
+    {
+      "station_key": "UAB Baltic Petroleum|Šakiai, Sodų g. 1, 71136|Šakių r. sav.",
+      "lat": 54.945578,
+      "lon": 23.045856,
+      "coordinate_source": "https://degalukainos.ena.lt/",
+      "corroboration": "https://www.openstreetmap.org/way/171128490",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "LEA pin on the fuel canopy, 24 m from the mapped shop. The app point is near the far entrance, 49 m from the shop."
+    },
+    {
+      "station_key": "UAB Boost Petrol|Elektrėnai, Dubijos g. 36, 26130|Elektrėnų sav.",
+      "lat": 54.78679,
+      "lon": 24.713959,
+      "coordinate_source": "https://mobileapi.fscc.lt/viadalt/api/stations?pageSize=500",
+      "corroboration": "https://www.openstreetmap.org/way/214737351",
+      "imagery_source": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+      "verified_on": "2026-12-17",
+      "label": "Viada app pin by the fuel canopy. LEA lists this address as VIADA under UAB Boost Petrol and places its pin on the road. Keep the legal operator unchanged."
     }
   ]
 }
