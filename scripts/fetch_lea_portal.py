@@ -34,7 +34,7 @@ def _timestamp(value):
 
 
 def fetch_rows():
-    """Unpack the map's station objects into one record per declared fuel."""
+    """Unpack declared fuels, retaining a location-only row for empty listings."""
     response = requests.get(API, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=45)
     response.raise_for_status()
     payload = response.json()
@@ -44,6 +44,7 @@ def fetch_rows():
             or (payload.get("meta") or {}).get("last_page", 1) > 1):
         raise ValueError("incomplete LEA public map")
     rows, seen = [], set()
+    undeclared = 0
     for station in stations:
         company = station["company"]
         key = (company["name"].strip(), station["address"].strip(), station["municipality"].strip())
@@ -52,11 +53,16 @@ def fetch_rows():
         seen.add(key)
         prices = station["prices"]
         fuels = station["fuel_types"]
-        if not isinstance(fuels, list) or not isinstance(prices, dict) or set(prices) - set(fuels):
+        if (not isinstance(fuels, list) or not isinstance(prices, dict)
+                or not all(isinstance(code, str) for code in fuels)):
             raise ValueError("invalid LEA fuel listing")
-        for code in dict.fromkeys(fuels):
-            if code not in FUELS:
-                continue
+        # LEA can retain a previous quote after removing the fuel (Topgas,
+        # Kaišiadorys, 2026-12-17). Like the official map, use fuel_types
+        # for availability. Keep the identity so the older registry cannot
+        # reintroduce the station with a different set of fuels.
+        undeclared += len(set(prices) - set(fuels))
+        declared = [code for code in dict.fromkeys(fuels) if code in FUELS]
+        for code in declared or [None]:
             quote = prices.get(code)
             price = quote["price"] if quote is not None else None
             submitted = _timestamp(quote.get("submitted_at")) if quote is not None else None
@@ -70,8 +76,10 @@ def fetch_rows():
                 "logo_url": station.get("logo_url") or company.get("logo_url"),
                 "fuel_type": code, "price": price, "submitted_at": submitted,
             })
-    if len({r["municipality"] for r in rows}) < 55:
+    if len({r["municipality"] for r in rows if r["fuel_type"] is not None}) < 55:
         raise ValueError("incomplete LEA municipality coverage")
+    if undeclared:
+        print(f"[portal] ignored {undeclared} quote(s) outside LEA's declared fuel lists")
     return rows
 
 
@@ -121,6 +129,8 @@ def write_snapshot(rows):
         xy = sane_coord(r.get("latitude"), r.get("longitude"))
         if xy:
             s["lat"], s["lon"] = xy
+        if r["fuel_type"] is None:
+            continue
         fuel = FUELS[r["fuel_type"]]
         s["fuels"].append(fuel)
         if r["price"] is not None:
