@@ -37,9 +37,12 @@ app works exactly as before.
 
 - `GET  /reports` → `{ "network|address|municipality": { "petrol95": {price, ts}, ... } }`
 - `POST /report`  `{ station, fuel, price }` → stores it (validates fuel + 0.3–3.5 €/L range)
-- `GET  /ev-status` → live EV occupancy `{ "<ocpi_id>": {a, t, s} }` (a=available,
-  t=total, s=available|busy|down). Proxies Lithuania's official OCPI feed
-  (`ev.vialietuva.lt`), which is open but blocks browser CORS. Edge-cached ~45s.
+- `GET  /ev-status` → EV occupancy `{ "<ocpi_id>": {a, t, s, m} }` (a=available,
+  t=distinct non-removed charging points, s=available|busy|down|unknown,
+  m=minutes since last update when known). Via Lietuva groups locations after
+  pagination. Advance by the requested page size or a smaller server limit.
+  Complete snapshots are cached for 180s. Failed downloads return HTTP 503
+  without caching a partial response.
 - `POST /hit`   → increments the visitor counter, returns `{ total, today }`. The
   app calls this at most once per device per day.
 - `GET  /count` → reads `{ total, today }` WITHOUT incrementing (owner check:

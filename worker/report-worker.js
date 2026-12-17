@@ -175,7 +175,7 @@ async function refreshViadaCache(env) {
 
 // Live EV occupancy proxy: the Lithuania NAP OCPI endpoint is open but blocks
 // browser CORS, so we fetch it here and return a compact {ocpi_id: {a,t,s}} map
-// (a=available, t=total connectors, s=overall status). Edge-cached ~45s.
+// (a=available, t=total charging points, s=overall status). Edge-cached 180s.
 const OCPI_LOCATIONS = "https://ev.vialietuva.lt/ocpi/2.3.0/locations";
 
 // The feed's last_updated stamps are NAIVE Europe/Vilnius local time. Build a
@@ -186,54 +186,66 @@ function vilniusNowMs() {
 }
 
 async function evStatus() {
-  // The OCPI feed paginates (X-Total-Count ~2943, ~94 rows/page). Fetch the
-  // first page to learn the total + real page size, then pull the rest with
-  // bounded concurrency (was sequential = ~40s; now ~4-6s). Ids repeat across
-  // pages — union the EVSEs.
-  const sites = {};
-  const H = { headers: { "Accept": "application/json" } };
+  // Via Lietuva groups rows into locations after pagination. A 1000-row
+  // request can return 866 locations, but the next offset is still 1000.
+  const limit = 1000;
+  const sites = new Map();
+  async function page(offset) {
+    const r = await fetch(`${OCPI_LOCATIONS}?offset=${offset}&limit=${limit}`,
+                          { headers: { "Accept": "application/json" } });
+    if (!r.ok) throw new Error("OCPI location page unavailable");
+    const { status_code, data } = await r.json();
+    if (status_code !== 1000 || !Array.isArray(data) || !data.length)
+      throw new Error("Invalid OCPI location page");
+    return { data, total: Number(r.headers.get("X-Total-Count")),
+             step: Math.min(limit, Number(r.headers.get("X-Limit") || limit)) };
+  }
   const collect = (batch) => {
-    for (const loc of batch || []) {
+    for (const loc of batch) {
+      if (loc.id == null) continue;
       const id = String(loc.id);
-      const slot = (sites[id] = sites[id] || { evses: [], ts: 0 });
+      if (!sites.has(id)) sites.set(id, { evses: new Map(), ts: 0 });
+      const slot = sites.get(id);
       for (const e of loc.evses || []) {
-        if (e.status === "REMOVED") continue;   // decommissioned — not a real point
-        slot.evses.push(e);
+        const key = String(e.uid ?? e.evse_id ?? "");
+        if (!key) continue;
         const t = Date.parse(e.last_updated || "") || 0;
-        if (t > slot.ts) slot.ts = t;
+        const prev = slot.evses.get(key);
+        // Pages can overlap or change while we read them. Retain the newest
+        // observation, including removals, before calculating occupancy.
+        if (!prev || t > prev.t) slot.evses.set(key, { status: e.status, t });
+        else if (t === prev.t && prev.status !== e.status)
+          prev.status = prev.status === "REMOVED" || e.status === "REMOVED" ? "REMOVED" : "UNKNOWN";
       }
       const lt = Date.parse(loc.last_updated || "") || 0;
       if (lt > slot.ts) slot.ts = lt;
     }
   };
-  const page = (offset) =>
-    fetch(`${OCPI_LOCATIONS}?offset=${offset}&limit=1000`, H)
-      .then((r) => (r.ok ? r.json() : { data: [] }))
-      .then((j) => j.data || [])
-      .catch(() => []);
-
-  const firstR = await fetch(`${OCPI_LOCATIONS}?offset=0&limit=1000`, H);
-  if (!firstR.ok) return {};
-  const total = parseInt(firstR.headers.get("X-Total-Count") || "0", 10) || 0;
-  const first = (await firstR.json()).data || [];
-  collect(first);
-  const step = first.length || 100;
-
-  const offsets = [];
-  for (let o = step; o < total; o += step) offsets.push(o);
+  const { data, step, total } = await page(0);
+  if (!Number.isSafeInteger(step) || step < 1 || !Number.isSafeInteger(total) || total < data.length)
+    throw new Error("Invalid OCPI pagination");
+  collect(data);
   const CONC = 10;
-  for (let i = 0; i < offsets.length; i += CONC) {
-    const batches = await Promise.all(offsets.slice(i, i + CONC).map(page));
-    batches.forEach(collect);
+  for (let start = step; start < total; start += step * CONC) {
+    const requests = [];
+    for (let offset = start; offset < total && requests.length < CONC; offset += step)
+      requests.push(page(offset));
+    for (const batch of await Promise.all(requests)) {
+      if (batch.total !== total || batch.step !== step) throw new Error("OCPI pagination changed");
+      collect(batch.data);
+    }
   }
 
   const out = {};
   const nowV = vilniusNowMs();
-  for (const [id, slot] of Object.entries(sites)) {
-    const evses = slot.evses;
+  for (const [id, slot] of sites) {
+    const evses = [...slot.evses.values()].filter(e => e.status !== "REMOVED");
     if (!evses.length) continue;               // all points removed — no status to show
     let avail = 0;
-    for (const e of evses) if (e.status === "AVAILABLE") avail++;
+    for (const e of evses) {
+      if (e.status === "AVAILABLE") avail++;
+      if (e.t > slot.ts) slot.ts = e.t;
+    }
     let s = "unknown";
     if (avail > 0) s = "available";
     else if (evses.some(e => e.status === "CHARGING" || e.status === "BLOCKED")) s = "busy";
@@ -334,10 +346,11 @@ export default {
       // Fixed cache key (ignore ?query) — otherwise a ?_=random cache-buster
       // bypasses the edge cache and turns us into an amplifier hammering the
       // upstream OCPI feed on every request.
-      const cacheKey = new Request(url.origin + "/ev-status");
+      const cacheKey = new Request(url.origin + "/ev-status?v=2");
       let hit = await cache.match(cacheKey);
       if (hit) return hit;
-      const data = await evStatus();
+      const data = await evStatus().catch(() => null);
+      if (!data || !Object.keys(data).length) return json({}, 503);
       const resp = new Response(JSON.stringify(data), {
         headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=180" },
       });
