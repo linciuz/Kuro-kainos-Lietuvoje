@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-18T10:31:00Z",
+    "resolved_utc": "2026-12-18T10:46:07Z",
     "winner_counts": {
       "unpriced": 52,
       "portal": 706
@@ -17,7 +17,7 @@
         "date": "2026-12-18",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-18T10:31:00Z"
+        "fetched_utc": "2026-12-18T10:46:07Z"
       }
     ]
   },
@@ -3328,7 +3328,7 @@
       "address": "Kaunas, Ateities pl. 37A, 52119",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.749,
+      "petrol95": 1.739,
       "diesel": 2.139,
       "lpg": 1.049,
       "fuels": [
@@ -3336,8 +3336,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T12:33:12+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:33",
       "lat": 54.918186,
       "lon": 24.03998,
       "approx": false,
@@ -3492,16 +3494,18 @@
       "address": "Kaunas, Veiverių g. 117, 46354",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.769,
-      "diesel": 2.149,
+      "petrol95": 1.699,
+      "diesel": 2.119,
       "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T12:33:12+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:33",
       "lat": 54.8665,
       "lon": 23.889237,
       "approx": false,
@@ -3512,7 +3516,7 @@
       "address": "Kaunas, T. Masiulio g. 22B, 52447",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.769,
+      "petrol95": 1.739,
       "diesel": 2.129,
       "lpg": 1.099,
       "fuels": [
@@ -3520,8 +3524,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T12:33:12+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:33",
       "lat": 54.880954,
       "lon": 24.009885,
       "approx": false,
@@ -3532,16 +3538,18 @@
       "address": "Kaunas, Veiverių g. 124B, 46282",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.769,
-      "diesel": 2.149,
+      "petrol95": 1.699,
+      "diesel": 2.119,
       "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T12:33:12+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:33",
       "lat": 54.883351,
       "lon": 23.893813,
       "approx": false,
@@ -4057,16 +4065,18 @@
       "address": "Margavos k., 54471",
       "municipality": "Kauno r. sav.",
       "locality": "",
-      "petrol95": 1.769,
-      "diesel": 2.169,
+      "petrol95": 1.759,
+      "diesel": 2.159,
       "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T12:33:12+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:33",
       "lat": 54.959513,
       "lon": 24.039321,
       "approx": false,
