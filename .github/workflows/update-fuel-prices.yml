@@ -147,6 +147,13 @@ jobs:
             # regeneration (-X theirs). Fail loudly if it truly can't push.
             for i in 1 2 3 4 5; do
               if git fetch origin main && git rebase -X theirs origin/main; then
+                # Another run may have alerted or added a different failure.
+                # Reconcile on every push attempt, even if we end up skipping it.
+                python scripts/verify_sources.py --reconcile
+                git add data/_alarm_state.json
+                if ! git diff --cached --quiet; then
+                  git commit -m "Reconcile daily source alerts"
+                fi
                 # A PARALLEL run may have published the same data while we worked.
                 # Measured 2026-08-07T04:48:04Z: two runs started in the same
                 # second from the same base commit, so GitHub's concurrency group
@@ -167,10 +174,8 @@ jobs:
             echo "::error::failed to publish updated data after 5 attempts"; exit 1
           fi
 
-      # FINAL GATES. (1) network: our published date vs the live LEA listing;
-      # (2) local: per-source business-day freshness + integrity rules that
-      # catch any silently-failing fetcher (the steps above are all non-fatal).
-      # Either failing FAILS the run (red X + email) — stale can never be green.
+      # Recheck LEA live. Replay alerts once per distinct source failure
+      # each Lithuanian business day and logs repeats as warnings.
       - name: Freshness gate (fail loudly if still behind LEA)
         run: python scripts/verify_freshness.py --check-only
       - name: Source staleness gate (replays the pre-commit decision)
