@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_prices as fp
 import fetch_lea_portal as portal
 import price_engine
+import verify_sources as sources
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -57,13 +58,13 @@ def our_date():
 # therefore only WARNS; only a gap that PERSISTS goes red (one honest email,
 # no publish-moment alarm spam). verify_sources.py's 13:00 rule stays the
 # independent hard backstop.
-GAP_MARKER = os.path.join("data", "_lea_gap.json")
-GRACE_MINUTES = 45
+GAP_MARKER = sources.GAP_MARKER
+GRACE_MINUTES = sources.GRACE_MINUTES
 
 
 def _read_gap():
     try:
-        return json.load(open(GAP_MARKER, encoding="utf-8"))
+        return sources.load(GAP_MARKER)
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -76,7 +77,8 @@ def _note_gap(lea, ours):
         g = {"lea": lea, "ours": ours,
              "first_seen_utc": dt.datetime.now(dt.timezone.utc)
                  .replace(microsecond=0).isoformat()}
-        json.dump(g, open(GAP_MARKER, "w", encoding="utf-8"), indent=2)
+        with open(GAP_MARKER, "w", encoding="utf-8") as out:
+            json.dump(g, out, indent=2)
         print(f"[freshness] gap marker written: behind {lea} since {g['first_seen_utc']}")
     return g
 
@@ -91,15 +93,13 @@ def _gap_age_minutes(g):
     try:
         first = dt.datetime.fromisoformat(g["first_seen_utc"])
         return (dt.datetime.now(dt.timezone.utc) - first).total_seconds() / 60
-    except (KeyError, ValueError):
+    except (KeyError, TypeError, ValueError):
         return None
 
 
 def check_only():
-    """Just compare — no re-fetch. Used as the final GATE after commit.
-    Behind LEA and the gap has PERSISTED past GRACE_MINUTES -> exit 1 (red run,
-    owner gets an email). A younger gap -> ::warning:: only, because the dense
-    15-min schedule usually heals the publish-moment race on the next run."""
+    """Recheck the live publication after commit. Replay owns the daily alert
+    unless the pre-commit evaluation failed to produce a verdict."""
     lea, ours = lea_newest_price_date(), our_date()
     print(f"[freshness gate] LEA newest PRICE file: {lea or '?'} | our data: {ours or '?'}")
     if lea is None:
@@ -113,25 +113,15 @@ def check_only():
         g = _read_gap() or {}
         age = _gap_age_minutes(g) if g.get("lea") == lea else None
         if age is not None and age > GRACE_MINUTES:
-            # One red per gap: only the run whose self-heal ARMED the alarm
-            # (alarmed_at within ~20 min) fails; later runs warn on green so a
-            # persistent external outage sends one email, not four an hour.
-            recent_alarm = False
-            try:
-                aat = g.get("alarmed_at")
-                recent_alarm = bool(aat) and (dt.datetime.now(dt.timezone.utc)
-                    - dt.datetime.fromisoformat(aat)).total_seconds() < 20 * 60
-            except (TypeError, ValueError):
-                pass
-            if recent_alarm or not g.get("alarmed"):
-                print(f"::error::STALE PUBLISH: LEA has {lea} but we still publish {ours} "
-                      f"after {age:.0f} min of retries. fetch_prices cannot pick it up "
-                      f"(bot-block? SharePoint link/format change?). "
-                      f"Run `python scripts/verify_freshness.py` locally to reproduce.")
-                return 1
-            print(f"::warning::[repeat — already alarmed] still behind LEA ({ours} vs {lea}, "
-                  f"{age:.0f} min) — retries continue every run; a NEW gap re-alarms red.")
-            return 0
+            # The pre-commit station check owns the daily alert, including
+            # the 13:00 backstop. Without a verdict, fail loudly as before.
+            if os.path.exists(sources.GATE_VERDICT):
+                print(f"::warning::Still behind LEA ({ours} vs {lea}, {age:.0f} min). "
+                      "Daily alert handled by the station freshness check.")
+                return 0
+            print(f"::error::STALE PUBLISH: LEA has {lea} but we still publish {ours} "
+                  f"after {age:.0f} min of retries. No source verdict available.")
+            return 1
         print(f"::warning::Behind LEA ({ours} vs {lea}) — publish-moment race, within the "
               f"{GRACE_MINUTES}-min grace (age: {age if age is not None else 0:.0f} min). "
               f"The next scheduled run should heal it; persisting past grace turns this red.")
@@ -165,17 +155,12 @@ def self_heal():
         time.sleep(3)
     # Still behind: stamp (or keep) the gap marker so the gate can tell a fresh
     # publish-moment race from a persistent failure. Committed with the data.
-    # Once the gap outlives the grace period, mark it alarmed (with a timestamp)
-    # so the gate reds exactly ONCE per gap instead of every 15-min run.
     lea, ours = lea_newest_price_date(), our_date()
     if lea and (not ours or ours < lea):
-        g = _note_gap(lea, ours)
-        age = _gap_age_minutes(g)
-        if age is not None and age > GRACE_MINUTES and not g.get("alarmed"):
-            g["alarmed"] = True
-            g["alarmed_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
-            json.dump(g, open(GAP_MARKER, "w", encoding="utf-8"), indent=2)
-            print("[freshness] gap outlived the grace period — alarm armed for this run's gate.")
+        _note_gap(lea, ours)
+    elif lea:
+        _clear_gap()
+        return 0
     print("[freshness] still behind after 3 attempts — the post-commit gate decides loudness.")
     return 0
 

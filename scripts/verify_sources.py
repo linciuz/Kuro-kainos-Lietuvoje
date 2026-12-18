@@ -3,8 +3,7 @@
 """
 Local-file staleness & integrity gate — the "never again" system.
 
-Runs as the FINAL step of both data workflows (and standalone anytime). Reads
-ONLY committed files + the clock (no network), so it catches the failure class
+Runs before publishing and replays the verdict after publishing. Catches the failure class
 that network checks structurally can't: a source site blocking the runner while
 every fetch step shrugs it off with "|| echo non-fatal" and the run ends green.
 That exact pattern silently starved the Viada Wednesday promo for a week
@@ -13,11 +12,10 @@ That exact pattern silently starved the Viada Wednesday promo for a week
 For each data file there is one mechanically-checkable rule (derived from a
 2026-07-15 ten-source audit): when must fresh data exist, given that LEA and
 our crons run Mon–Fri only, promos matter only on Wednesdays, and Lithuanian
-public holidays suppress publication. Any violation prints ::error:: and the
-step FAILS the run → red X + email. False-alarm avoidance is part of each
-rule's design (weekends, holidays, pre-publication mornings never fire).
+public holidays suppress publication. Each distinct failure alerts once per
+Lithuanian business day. Later observations still appear as warnings.
 
-Exit codes: 0 all fresh/sane; 1 at least one source stale or corrupt.
+Final gate exit codes: 0 no new failures, 1 at least one new failure.
 """
 
 import datetime as dt
@@ -25,6 +23,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
@@ -175,6 +174,11 @@ def check_stations(now):
             fail(src, f"summary.{f}.count={cnt} (<300) — prices failed to parse?")
     # LEA publishes ~11:00-12:00 LT on business days; by 13:00 we must have today.
     need = required_date(now, cutoff_hour=13)
+    # A confirmed map gap can mature before the 13:00 backstop. Both
+    # observations describe the same missed publication.
+    gap = overdue_lea_date(now)
+    if gap:
+        need = max(need, gap)
     if updated < need:
         fail(src, f"official prices are from {updated}, but {need} data must exist by now "
                   f"(LEA business-day rule) - users are seeing outdated prices.")
@@ -815,17 +819,17 @@ def main():
     for w in WARNINGS:
         print(f"::warning::{w}")
     if FAILURES:
-        fresh, repeats = split_by_episode(FAILURES, now)
+        fresh, repeats = classify(FAILURES, now, daily_state(now))
         for f in fresh:
             print(f"::error::{f}")
         for f in repeats:
-            print(f"::warning::[repeat — already alarmed this episode] {f}")
+            print(f"::warning::[repeat — already alerted this business day] {f}")
         if fresh:
             print(f"[verify_sources] {len(fresh)} NEW stale/corrupt finding(s) — failing the run "
                   f"so this cannot pass as success. ({len(repeats)} known repeat(s).)")
             return 1
         print(f"[verify_sources] {len(repeats)} known stale finding(s), all already alarmed this "
-              f"episode — run stays green to avoid alarm spam; a NEW day or a NEW problem "
+              f"business day — run stays green to avoid alarm spam; a NEW business day or problem "
               f"re-alarms. Truth remains visible above, in /health, and in the app's date line.")
         return 0
     print(f"[verify_sources] all 12 sources fresh & sane"
@@ -833,104 +837,113 @@ def main():
     return 0
 
 
-# --- one-red-per-episode damping ---------------------------------------------
-# 2026-07-17 (LEA page outage + restored 15-min crons): an unhealable external
-# failure produced an IDENTICAL red email every 15 minutes. Fix: the FIRST run
-# that records a failure fingerprint goes red (the alarm); repeats of the same
-# fingerprint downgrade to warnings on green runs. The state file is committed
-# by the pipeline's normal `git add -A data/` — but that happens in the COMMIT
-# step, which runs BEFORE this gate. So the workflows call `--record-state`
-# pre-commit (writes the file, always exits 0) and the post-commit gate only
-# READS it: a fingerprint first seen within the last 20 min (i.e. by THIS run's
-# record step) alarms red; older ones are known repeats. Healing a source
-# clears its fingerprints, ending the episode.
+# Both price workflows publish this daily history with their data. The verdict
+# stays outside data/ and belongs only to the current run.
 ALARM_STATE = os.path.join("data", "_alarm_state.json")
-# Deliberately OUTSIDE data/ so it is never committed — it is a within-run
-# handoff from the evaluate step to the final gate step.
 GATE_VERDICT = "_gate_verdict.json"
+GAP_MARKER = os.path.join("data", "_lea_gap.json")
+GRACE_MINUTES = 45
 
 
-def _fingerprint(msg, now):
-    """Digit-runs normalized (ages/dates vary run-to-run) + keyed by business
-    day: the same persisting problem alarms once per day, a different problem
-    or a new day alarms immediately."""
-    head = re.sub(r"\d+", "N", msg)[:140]
-    # Keyed by the business day the data SHOULD have (not the wall date), plus
-    # how many business days we are actually behind. Without the second term a
-    # single fingerprint spans a long weekend/holiday — demonstrated in
-    # production 2026-07-29, where a 2-day price outage kept reporting
-    # "[repeat - already alarmed]" on GREEN runs. Each further day of staleness
-    # is genuinely new news and earns exactly one more alarm.
-    behind = ""
+def overdue_lea_date(now):
+    """The self-heal pass records a confirmed gap after retrying LEA."""
     try:
-        pub = load("data/stations.json").get("updated")
-        if pub:
-            d0, need = dt.date.fromisoformat(pub), required_date(now, 13)
-            n = 0
-            while d0 < need and n < 30:
-                need = prev_business_day(need)
-                n += 1
-            behind = f"|behind{n}"
-    except Exception:
+        g = load(GAP_MARKER)
+        if now - parse_utc(g["first_seen_utc"]) > dt.timedelta(minutes=GRACE_MINUTES):
+            return dt.date.fromisoformat(g["lea"])
+    except (FileNotFoundError, ValueError, KeyError, TypeError, AttributeError):
         pass
-    return f"{head}|{required_date(now, 13).isoformat()}{behind}"
+    return None
 
 
-def _load_alarm_state():
-    try:
-        return json.load(open(ALARM_STATE, encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
-        return {}
+def _fingerprint(msg):
+    # Keep the source and rule. Times, prices and counts change between checks.
+    msg = re.sub(r" (missing/implausible|missing/non-finite|invalid|implausible|unparseable): .*",
+                 r" \1", msg)
+    msg = re.sub(r"^(.+?\] unreadable(?:/malformed)? [^:]+): .*", r"\1", msg)
+    return re.sub(r"\d+", "N", msg)[:140]
 
 
-def split_by_episode(failures, now):
-    """Split current failures into NEW (alarm red) vs already-alarmed repeats.
-    A fingerprint counts as already-alarmed only if a PREVIOUS run persisted it
-    (>20 min ago); anything this run just discovered is fresh."""
-    state = _load_alarm_state()
-    fresh, repeats = [], []
-    for f in failures:
-        first = state.get(_fingerprint(f, now))
+def daily_state(now, entries=None):
+    """Keep earlier alerts through recovery, weekends and Lithuanian holidays."""
+    if entries is None:
         try:
-            age_min = (now - dt.datetime.fromisoformat(first)).total_seconds() / 60 if first else 0
-        except (TypeError, ValueError):
-            age_min = 0
-        (repeats if first and age_min > 20 else fresh).append(f)
+            entries = load(ALARM_STATE)
+        except (FileNotFoundError, json.JSONDecodeError):
+            return {}
+    if not isinstance(entries, dict):
+        return {}
+    day = required_date(now.astimezone(VILNIUS), 0)
+    seen = {}
+    for key, stamp in entries.items():
+        try:
+            first = dt.datetime.fromisoformat(stamp)
+            if first.tzinfo is None:
+                continue
+            if required_date(first.astimezone(VILNIUS), 0) == day:
+                # The old suffix described LEA's deadline, even for other sources.
+                key = re.sub(r"\|\d{4}-\d\d-\d\d(?:\|behind\d+)?$", "", key)
+                seen.setdefault(_fingerprint(key), stamp)
+        except (TypeError, ValueError, OverflowError):
+            continue
+    return seen
+
+
+def classify(failures, now, seen):
+    fresh, repeats = [], []
+    for msg in failures:
+        key = _fingerprint(msg)
+        if key in seen:
+            repeats.append(msg)
+        else:
+            fresh.append(msg)
+            seen[key] = now.isoformat()
     return fresh, repeats
 
 
-def evaluate(now):
-    """PRE-COMMIT pass: decide red/green ONCE, persist both the decision and the
-    alarm state together, then let the commit step publish the state file.
-
-    This replaces the old two-step design (a --record-state pass that guessed
-    what the later gate would do). That guess was unsound: the state said "an
-    alarm was emitted" whenever a fingerprint was WRITTEN, so any divergence
-    between the two passes — or a gate step that never ran — silently burned an
-    episode's only red. Now one evaluation produces both artifacts, and the
-    final step just replays them.
-    """
-    run_all_checks(now)
-    state = _load_alarm_state()
-    fresh, repeats = split_by_episode(FAILURES, now)
-    # Persist ONLY currently-failing fingerprints: a healed source drops out, so
-    # a recurrence alarms again instead of being mistaken for an old episode.
-    new_state = {}
-    for f in FAILURES:
-        fp = _fingerprint(f, now)
-        new_state[fp] = state.get(fp) or now.isoformat()
-    json.dump(new_state, open(ALARM_STATE, "w", encoding="utf-8"), indent=1)
-
+def record_verdict(now, failures, warnings, seen):
+    fresh, repeats = classify(failures, now, seen)
     verdict = {
         "rc": 1 if fresh else 0,
         "errors": fresh,
-        "warnings": WARNINGS + [f"[repeat — already alarmed this episode] {f}" for f in repeats],
-        "checked_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+        "warnings": warnings + [f"[repeat — already alerted this business day] {f}" for f in repeats],
+        "checked_utc": now.astimezone(dt.timezone.utc).isoformat(),
     }
-    json.dump(verdict, open(GATE_VERDICT, "w", encoding="utf-8"), indent=1)
+    with open(GATE_VERDICT, "w", encoding="utf-8") as out:
+        json.dump(verdict, out, indent=1)
+    with open(ALARM_STATE, "w", encoding="utf-8") as out:
+        json.dump(seen, out, indent=1, sort_keys=True)
     print(f"[verify_sources] evaluated: {len(fresh)} new finding(s), {len(repeats)} known repeat(s), "
-          f"{len(WARNINGS)} warning(s); state has {len(new_state)} active fingerprint(s).")
+          f"{len(warnings)} warning(s); {len(seen)} alert(s) this business day.")
     return 0
+
+
+def evaluate(now):
+    run_all_checks(now)
+    return record_verdict(now, FAILURES, WARNINGS, daily_state(now))
+
+
+def reconcile():
+    """A competing run may have claimed alerts while this one was fetching data."""
+    if not os.path.exists(GATE_VERDICT):
+        return 0  # replay will check live
+    verdict = load(GATE_VERDICT)
+    # A queued retry can cross midnight. Never replace the new business
+    # day's alerts with yesterday's state.
+    now = now_vilnius()
+    checked = parse_utc(verdict["checked_utc"]).astimezone(VILNIUS)
+    try:
+        upstream = json.loads(subprocess.check_output(
+            ["git", "show", "origin/main:data/_alarm_state.json"]))
+    except json.JSONDecodeError:
+        upstream = {}
+    seen = daily_state(now, upstream)
+    if required_date(now, 0) != required_date(checked, 0):
+        # Keep the original verdict for yesterday, only publish today's history.
+        with open(ALARM_STATE, "w", encoding="utf-8") as out:
+            json.dump(seen, out, indent=1, sort_keys=True)
+        return 0
+    return record_verdict(checked, verdict["errors"], verdict["warnings"], seen)
 
 
 def replay():
@@ -938,7 +951,7 @@ def replay():
     If the verdict file is missing (the evaluate step never ran), fall back to a
     LIVE run that alarms on ANY failure — erring toward noise, never silence."""
     try:
-        v = json.load(open(GATE_VERDICT, encoding="utf-8"))
+        v = load(GATE_VERDICT)
     except (FileNotFoundError, json.JSONDecodeError):
         print("::warning::gate verdict missing — the evaluate step did not run; "
               "checking live and alarming on ANY failure (damping deliberately bypassed).")
@@ -963,6 +976,8 @@ def replay():
 
 
 if __name__ == "__main__":
+    if "--reconcile" in sys.argv:
+        sys.exit(reconcile())
     if "--evaluate" in sys.argv or "--record-state" in sys.argv:   # old flag kept working
         sys.exit(evaluate(now_vilnius()))
     if "--replay" in sys.argv:
