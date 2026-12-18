@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-18T12:01:03Z",
+    "resolved_utc": "2026-12-18T12:40:32Z",
     "winner_counts": {
       "portal": 736,
       "unpriced": 22
@@ -17,7 +17,7 @@
         "date": "2026-12-18",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-18T12:01:03Z"
+        "fetched_utc": "2026-12-18T12:40:32Z"
       }
     ]
   },
@@ -3475,18 +3475,18 @@
       "address": "Kaunas, Miežėnų g. 18, 47115",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.769,
-      "diesel": 2.129,
+      "petrol95": 1.699,
+      "diesel": 2.089,
       "lpg": 1.029,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T12:47:56+02:00",
+      "price_updated": "2026-12-18T14:01:55+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "12:47",
+      "price_time": "14:01",
       "lat": 54.917625,
       "lon": 23.863202,
       "approx": false,
@@ -6337,15 +6337,17 @@
       "municipality": "Lazdijų r. sav.",
       "locality": "",
       "petrol95": 1.61,
-      "diesel": 2.06,
-      "lpg": 1.02,
+      "diesel": 2.02,
+      "lpg": 1.0,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T14:27:04+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "14:27",
       "lat": 54.239512,
       "lon": 23.82307,
       "approx": false
@@ -7052,7 +7054,7 @@
       "address": "Židikai, Mažeikių g. 10, 89442",
       "municipality": "Mažeikių r. sav.",
       "locality": "",
-      "petrol95": 1.8,
+      "petrol95": 1.75,
       "diesel": 2.21,
       "lpg": 1.08,
       "fuels": [
@@ -7060,8 +7062,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T10:00:00+02:00",
+      "price_updated": "2026-12-18T14:27:31+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "14:27",
       "lat": 56.31764,
       "lon": 22.013597,
       "approx": false
@@ -9512,10 +9516,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-18T12:47:58+02:00",
+      "price_updated": "2026-12-18T14:04:58+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "12:47",
+      "price_time": "14:04",
       "lat": 55.944646,
       "lon": 25.585552,
       "approx": false,
