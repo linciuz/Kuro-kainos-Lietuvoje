@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-18T09:16:27Z",
+ "generated_utc": "2026-12-18T09:31:17Z",
  "price_date": "2026-12-18",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -18,14 +18,14 @@
  "terms": "Fuelis offers its cleaned, geocoded compilation free to use, including commercially. Credit the indicated source (LEA or marked operator) and link to https://fuelis.lt. This is the compilation offer, not a new licence over underlying source data. No warranty - always confirm at the pump.",
  "summary": {
   "petrol95": {
-   "min": 1.52,
+   "min": 1.519,
    "avg": 1.678,
    "max": 1.818,
    "count": 685
   },
   "diesel": {
    "min": 1.89,
-   "avg": 2.07,
+   "avg": 2.069,
    "max": 2.218,
    "count": 687
   },
@@ -38,10 +38,10 @@
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.52,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Baltų pr. 141A, 47126",
-   "municipality": "Kauno m. sav."
+   "price": 1.519,
+   "network": "UAB Bonsa",
+   "address": "Taurai, Tilžės pl. 46, 72142",
+   "municipality": "Tauragės r. sav."
   },
   "diesel": {
    "price": 1.89,
@@ -7104,10 +7104,10 @@
    "municipality": "Tauragės r. sav.",
    "lat": 55.242392,
    "lon": 22.249694,
-   "petrol95": 1.539,
-   "diesel": 1.999,
+   "petrol95": 1.519,
+   "diesel": 1.899,
    "lpg": 0.92,
-   "price_updated": "2026-12-18T10:00:00+02:00",
+   "price_updated": "2026-12-18T11:27:40+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
