@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-21T06:46:00Z",
+ "checked_utc": "2026-12-21T07:01:03Z",
  "engine": "FAILED",
  "error": "RuntimeError: every price source failed",
  "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Kuro-kainos-Lietuvoje/Kuro-kainos-Lietuvoje/scripts/fetch_prices.py\", line 64, in main\n    stations, file_date, engine_meta = price_engine.resolve(results)\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Kuro-kainos-Lietuvoje/Kuro-kainos-Lietuvoje/scripts/price_engine.py\", line 322, in resolve\n    raise RuntimeError(\"every price source failed\")\nRuntimeError: every price source failed\n"
