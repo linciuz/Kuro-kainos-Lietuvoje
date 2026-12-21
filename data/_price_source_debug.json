@@ -1,20 +1,6 @@
 {
- "checked_utc": "2026-12-18T22:01:01Z",
- "engine": "ok",
- "file_date": "2026-12-18",
- "stations": 758,
- "winners": {
-  "portal": 736,
-  "unpriced": 22
- },
- "sources": [
-  {
-   "source": "portal",
-   "ok": true,
-   "date": "2026-12-18",
-   "error": null,
-   "retired": false,
-   "fetched_utc": "2026-12-18T22:01:02Z"
-  }
- ]
+ "checked_utc": "2026-12-21T04:00:58Z",
+ "engine": "FAILED",
+ "error": "RuntimeError: every price source failed",
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/Kuro-kainos-Lietuvoje/Kuro-kainos-Lietuvoje/scripts/fetch_prices.py\", line 64, in main\n    stations, file_date, engine_meta = price_engine.resolve(results)\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Kuro-kainos-Lietuvoje/Kuro-kainos-Lietuvoje/scripts/price_engine.py\", line 322, in resolve\n    raise RuntimeError(\"every price source failed\")\nRuntimeError: every price source failed\n"
 }
