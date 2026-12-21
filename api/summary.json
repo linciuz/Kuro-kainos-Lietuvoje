@@ -1,46 +1,46 @@
 {
  "$schema_version": 1,
- "price_date": "2026-12-18",
+ "price_date": "2026-12-21",
  "currency": "EUR",
- "stations_with_prices": 736,
+ "stations_with_prices": 744,
  "national": {
   "petrol95": {
-   "min": 1.519,
-   "avg": 1.664,
-   "max": 1.818,
-   "count": 715
+   "min": 1.529,
+   "avg": 1.662,
+   "max": 1.799,
+   "count": 723
   },
   "diesel": {
-   "min": 1.89,
-   "avg": 2.057,
-   "max": 2.218,
-   "count": 717
+   "min": 1.899,
+   "avg": 2.052,
+   "max": 2.21,
+   "count": 723
   },
   "lpg": {
-   "min": 0.89,
+   "min": 0.91,
    "avg": 1.032,
-   "max": 1.14,
-   "count": 582
+   "max": 1.12,
+   "count": 589
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.519,
-   "network": "UAB Bonsa",
-   "address": "Taurai, Tilžės pl. 46, 72142",
-   "municipality": "Tauragės r. sav."
+   "price": 1.529,
+   "network": "UAB Stateta",
+   "address": "Alytus, Santaikos g. 28 B, 62123",
+   "municipality": "Alytaus m. sav."
   },
   "diesel": {
-   "price": 1.89,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Betygalos g. 8, 47183",
+   "price": 1.899,
+   "network": "UAB Baltic Petroleum",
+   "address": "Kaunas, Chemijos g. 6, 51344",
    "municipality": "Kauno m. sav."
   },
   "lpg": {
-   "price": 0.89,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Betygalos g. 8, 47183",
-   "municipality": "Kauno m. sav."
+   "price": 0.91,
+   "network": "UAB Madalva",
+   "address": "Tauragė, Dariaus ir Girėno g. 49, 72221",
+   "municipality": "Tauragės r. sav."
   }
  },
  "source": "LEA ir pažymėtos naujesnės operatorių kainos, kai pateiktos",
