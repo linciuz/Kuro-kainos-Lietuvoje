@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-21T10:31:10Z",
+    "resolved_utc": "2026-12-21T10:45:58Z",
     "winner_counts": {
       "portal": 745,
       "unpriced": 13
@@ -17,7 +17,7 @@
         "date": "2026-12-21",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-21T10:31:10Z"
+        "fetched_utc": "2026-12-21T10:45:58Z"
       }
     ]
   },
@@ -9833,15 +9833,17 @@
       "address": "Gaudikaičių k., Šiaulių pl. 1A, 87100",
       "municipality": "Telšių r. sav.",
       "locality": "",
-      "petrol95": 1.759,
-      "diesel": 2.129,
+      "petrol95": 1.754,
+      "diesel": 2.124,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-21T10:00:00+02:00",
+      "price_updated": "2026-12-21T12:39:22+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "12:39",
       "lat": 56.004996,
       "lon": 22.24023,
       "approx": false,
