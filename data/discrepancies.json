@@ -1,10 +1,45 @@
 {
-  "generated": "2026-12-22T09:01:18Z",
+  "generated": "2026-12-22T09:16:53Z",
   "lea_date": "2026-12-22",
   "threshold": 0.015,
   "sources": [
     "Circle K",
     "Saurida"
   ],
-  "items": []
+  "items": [
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "petrol95",
+      "lea_min": 1.61,
+      "live": 1.59,
+      "delta": -0.02,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Vilnius, Jankiškių g. 43a, 02300|Vilniaus m. sav.",
+      "address": "Vilnius, Jankiškių g. 43a, 02300"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "diesel",
+      "lea_min": 2.03,
+      "live": 2.01,
+      "delta": -0.02,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Vilnius, Jankiškių g. 43a, 02300|Vilniaus m. sav.",
+      "address": "Vilnius, Jankiškių g. 43a, 02300"
+    }
+  ]
 }
