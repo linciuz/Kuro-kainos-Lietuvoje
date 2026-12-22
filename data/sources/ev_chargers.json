@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T19:41:17Z",
+  "generated": "2026-12-22T20:01:59Z",
   "source": "Via Lietuva (OCPI + DATEX II) + Ignitis ON + OpenStreetMap",
   "attribution": "Via Lietuva (https://ev.vialietuva.lt/atviri-duomenys-1, https://creativecommons.org/licenses/by/4.0/). Records filtered, grouped and matched with Ignitis ON connector rates and site status. OpenStreetMap contributors (https://www.openstreetmap.org/copyright).",
   "count": 2086,
@@ -8,19 +8,19 @@
   "source_health": {
     "ocpi": {
       "live": true,
-      "last_success_utc": "2026-12-22T19:41:17Z"
+      "last_success_utc": "2026-12-22T20:01:59Z"
     },
     "datex": {
       "live": true,
-      "last_success_utc": "2026-12-22T19:41:17Z"
+      "last_success_utc": "2026-12-22T20:01:59Z"
     },
     "ignitis": {
       "live": true,
-      "last_success_utc": "2026-12-22T19:41:17Z"
+      "last_success_utc": "2026-12-22T20:01:59Z"
     },
     "osm": {
       "live": true,
-      "last_success_utc": "2026-12-22T12:59:02Z"
+      "last_success_utc": "2026-12-22T20:01:59Z"
     }
   },
   "chargers": [
@@ -467,7 +467,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -475,7 +475,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -483,7 +483,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -507,7 +507,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -537,7 +537,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -545,7 +545,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -569,7 +569,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -577,7 +577,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -601,7 +601,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -609,7 +609,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -617,7 +617,7 @@
           "price_kwh": 0.27,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -641,7 +641,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -665,7 +665,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -722,7 +722,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -730,7 +730,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -738,7 +738,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -762,7 +762,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -786,7 +786,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -794,7 +794,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -802,7 +802,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -826,7 +826,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -834,7 +834,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -842,7 +842,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -887,7 +887,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -895,7 +895,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -903,7 +903,7 @@
           "price_kwh": 0.27,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -927,7 +927,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -935,7 +935,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -943,7 +943,7 @@
           "price_kwh": 0.27,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -967,7 +967,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -975,7 +975,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -983,7 +983,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1007,7 +1007,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1015,7 +1015,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1023,7 +1023,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1047,7 +1047,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1125,7 +1125,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1149,7 +1149,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1173,7 +1173,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1197,7 +1197,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1221,7 +1221,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1229,7 +1229,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1237,7 +1237,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1261,7 +1261,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1269,7 +1269,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1277,7 +1277,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1301,7 +1301,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1325,7 +1325,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1349,7 +1349,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1357,7 +1357,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1365,7 +1365,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1389,7 +1389,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1413,7 +1413,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -1442,7 +1442,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1450,7 +1450,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1458,7 +1458,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1482,7 +1482,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1506,7 +1506,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1514,7 +1514,7 @@
           "price_kwh": 0.32,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1522,7 +1522,7 @@
           "price_kwh": 0.27,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1546,7 +1546,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1554,7 +1554,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1562,7 +1562,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1586,7 +1586,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1610,7 +1610,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1634,7 +1634,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1658,7 +1658,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1682,7 +1682,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1690,7 +1690,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1698,7 +1698,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1743,7 +1743,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1767,7 +1767,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1775,7 +1775,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1783,7 +1783,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1807,7 +1807,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1815,7 +1815,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1823,7 +1823,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1847,7 +1847,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1855,7 +1855,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1863,7 +1863,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1887,7 +1887,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1895,7 +1895,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1903,7 +1903,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1927,7 +1927,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1951,7 +1951,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -1959,7 +1959,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -1967,7 +1967,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -1991,7 +1991,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -2037,7 +2037,7 @@
           "price_kwh": 0.27,
           "count": 8,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -2216,7 +2216,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -2240,7 +2240,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -2248,7 +2248,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -2256,7 +2256,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -2286,7 +2286,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -2294,7 +2294,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -2318,7 +2318,7 @@
           "price_kwh": 0.47,
           "count": 18,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -3220,7 +3220,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -3228,7 +3228,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -3236,7 +3236,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -3260,7 +3260,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -3268,7 +3268,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -3292,7 +3292,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -3379,7 +3379,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -3403,7 +3403,7 @@
           "price_kwh": 0.32,
           "count": 8,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -3427,7 +3427,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -3435,7 +3435,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -3922,7 +3922,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -3930,7 +3930,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4038,7 +4038,7 @@
           "price_kwh": 0.27,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4062,7 +4062,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4317,7 +4317,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4341,7 +4341,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4365,7 +4365,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4389,7 +4389,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4455,7 +4455,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4479,7 +4479,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -4487,7 +4487,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -4495,7 +4495,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4519,7 +4519,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4543,7 +4543,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4588,7 +4588,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -4596,7 +4596,7 @@
           "price_kwh": 0.29,
           "count": 10,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4683,7 +4683,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4707,7 +4707,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4731,7 +4731,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -4739,7 +4739,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4763,7 +4763,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -4771,7 +4771,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4816,7 +4816,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -4824,7 +4824,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -4832,7 +4832,7 @@
           "price_kwh": 0.27,
           "count": 18,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4856,7 +4856,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4880,7 +4880,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -4888,7 +4888,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4912,7 +4912,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4936,7 +4936,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4960,7 +4960,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -4984,7 +4984,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -4992,7 +4992,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5016,7 +5016,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -5024,7 +5024,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5102,7 +5102,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ]
     },
@@ -5125,7 +5125,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5149,7 +5149,7 @@
           "price_kwh": 0.32,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5173,7 +5173,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5197,7 +5197,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5221,7 +5221,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -5622,7 +5622,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5667,7 +5667,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5691,7 +5691,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -5699,7 +5699,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -5750,7 +5750,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6299,7 +6299,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6323,7 +6323,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6331,7 +6331,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6382,7 +6382,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6406,7 +6406,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6430,7 +6430,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6454,7 +6454,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6478,7 +6478,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6502,7 +6502,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6574,7 +6574,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6582,7 +6582,7 @@
           "price_kwh": 0.29,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6606,7 +6606,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6614,7 +6614,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6659,7 +6659,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6667,7 +6667,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6712,7 +6712,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6736,7 +6736,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6744,7 +6744,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6768,7 +6768,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6776,7 +6776,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6800,7 +6800,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6808,7 +6808,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6832,7 +6832,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -6840,7 +6840,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6906,7 +6906,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -6914,7 +6914,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6959,7 +6959,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -6983,7 +6983,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7007,7 +7007,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7015,7 +7015,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7039,7 +7039,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7063,7 +7063,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7087,7 +7087,7 @@
           "price_kwh": 0.29,
           "count": 10,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7111,7 +7111,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7135,7 +7135,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7159,7 +7159,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7167,7 +7167,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7197,7 +7197,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7221,7 +7221,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7245,7 +7245,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7253,7 +7253,7 @@
           "price_kwh": 0.27,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7277,7 +7277,7 @@
           "price_kwh": 0.32,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7301,7 +7301,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7325,7 +7325,7 @@
           "price_kwh": 0.29,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7370,7 +7370,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7394,7 +7394,7 @@
           "price_kwh": 0.44,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7418,7 +7418,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7426,7 +7426,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7450,7 +7450,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7474,7 +7474,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7498,7 +7498,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7522,7 +7522,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7546,7 +7546,7 @@
           "price_kwh": 0.32,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7570,7 +7570,7 @@
           "price_kwh": 0.32,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7594,7 +7594,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7602,7 +7602,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7632,7 +7632,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7640,7 +7640,7 @@
           "price_kwh": 0.34,
           "count": 6,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7664,7 +7664,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7672,7 +7672,7 @@
           "price_kwh": 0.27,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7696,7 +7696,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7720,7 +7720,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7744,7 +7744,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -7752,7 +7752,7 @@
           "price_kwh": 0.27,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7839,7 +7839,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7863,7 +7863,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7887,7 +7887,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7911,7 +7911,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7935,7 +7935,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -7980,7 +7980,7 @@
           "price_kwh": 0.44,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8004,7 +8004,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8012,7 +8012,7 @@
           "price_kwh": 0.29,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8036,7 +8036,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8060,7 +8060,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -8068,7 +8068,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8092,7 +8092,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8116,7 +8116,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8140,7 +8140,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8164,7 +8164,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8188,7 +8188,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8217,7 +8217,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8519,7 +8519,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8543,7 +8543,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8594,7 +8594,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8639,7 +8639,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8663,7 +8663,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8687,7 +8687,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -8695,7 +8695,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8703,7 +8703,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8727,7 +8727,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -8735,7 +8735,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8743,7 +8743,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8789,7 +8789,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8813,7 +8813,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8821,7 +8821,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8845,7 +8845,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -8895,7 +8895,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -8962,7 +8962,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -9008,7 +9008,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -9032,7 +9032,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -9078,7 +9078,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10633,7 +10633,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -10641,7 +10641,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -10649,7 +10649,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10673,7 +10673,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10697,7 +10697,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10721,7 +10721,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10745,7 +10745,7 @@
           "price_kwh": 0.29,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10769,7 +10769,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10793,7 +10793,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10817,7 +10817,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10841,7 +10841,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10865,7 +10865,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10889,7 +10889,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10913,7 +10913,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10937,7 +10937,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -10961,7 +10961,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11006,7 +11006,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11030,7 +11030,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11054,7 +11054,7 @@
           "price_kwh": 0.32,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11078,7 +11078,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -11107,7 +11107,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11131,7 +11131,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11723,7 +11723,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11747,7 +11747,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11771,7 +11771,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11795,7 +11795,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11819,7 +11819,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11843,7 +11843,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11867,7 +11867,7 @@
           "price_kwh": 0.44,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11891,7 +11891,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11915,7 +11915,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11939,7 +11939,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -11963,7 +11963,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12180,7 +12180,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12204,7 +12204,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -12212,7 +12212,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12263,7 +12263,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -12271,7 +12271,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -12279,7 +12279,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12303,7 +12303,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12327,7 +12327,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12351,7 +12351,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -12359,7 +12359,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12383,7 +12383,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12494,7 +12494,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12518,7 +12518,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -12526,7 +12526,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12550,7 +12550,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -12558,7 +12558,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12582,7 +12582,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12606,7 +12606,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12657,7 +12657,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12681,7 +12681,7 @@
           "price_kwh": 0.44,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12705,7 +12705,7 @@
           "price_kwh": 0.32,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12729,7 +12729,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12753,7 +12753,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12798,7 +12798,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12822,7 +12822,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -12846,7 +12846,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -12998,7 +12998,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13022,7 +13022,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13046,7 +13046,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13070,7 +13070,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13094,7 +13094,7 @@
           "price_kwh": 0.44,
           "count": 3,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -13102,7 +13102,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13126,7 +13126,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13150,7 +13150,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13174,7 +13174,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13429,7 +13429,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -13443,7 +13443,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13467,7 +13467,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13539,7 +13539,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13563,7 +13563,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -13636,7 +13636,7 @@
           "price_kwh": 0.44,
           "count": 7,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -13644,7 +13644,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14244,7 +14244,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14268,7 +14268,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14292,7 +14292,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -14300,7 +14300,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -14308,7 +14308,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14782,7 +14782,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14806,7 +14806,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14830,7 +14830,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14854,7 +14854,7 @@
           "price_kwh": 0.44,
           "count": 5,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -14862,7 +14862,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14886,7 +14886,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14910,7 +14910,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14934,7 +14934,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14958,7 +14958,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -14966,7 +14966,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -14990,7 +14990,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15035,7 +15035,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -15043,7 +15043,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15067,7 +15067,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15091,7 +15091,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15115,7 +15115,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15139,7 +15139,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15163,7 +15163,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15187,7 +15187,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15403,7 +15403,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15694,7 +15694,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15718,7 +15718,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15742,7 +15742,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15766,7 +15766,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15790,7 +15790,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15814,7 +15814,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -15822,7 +15822,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15930,7 +15930,7 @@
           "price_kwh": 0.4,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -15938,7 +15938,7 @@
           "price_kwh": 0.4,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -15946,7 +15946,7 @@
           "price_kwh": 0.4,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -15970,7 +15970,7 @@
           "price_kwh": 0.4,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -15978,7 +15978,7 @@
           "price_kwh": 0.4,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -15986,7 +15986,7 @@
           "price_kwh": 0.4,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -16115,7 +16115,7 @@
           "price_kwh": 0.4,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -16224,7 +16224,7 @@
       "address": "Panerių g. 51, Vilnius",
       "city": "Vilnius",
       "power_kw": 22.0,
-      "price": 0.6733,
+      "price": 0.6734,
       "sockets": 1,
       "ocpi_id": "3166",
       "source": "vialietuva-ocpi",
@@ -16245,7 +16245,7 @@
       "address": "Panerių g. 51, Vilnius",
       "city": "Vilnius",
       "power_kw": 22.0,
-      "price": 0.6733,
+      "price": 0.6734,
       "sockets": 1,
       "ocpi_id": "3167",
       "source": "vialietuva-ocpi",
@@ -16470,7 +16470,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -16749,7 +16749,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -16815,7 +16815,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -16956,7 +16956,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -16964,7 +16964,7 @@
           "price_kwh": 0.32,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -17145,7 +17145,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -17153,7 +17153,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -17177,7 +17177,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -17185,7 +17185,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -17209,7 +17209,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -17368,7 +17368,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -18034,7 +18034,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20209,7 +20209,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -20217,7 +20217,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20304,7 +20304,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20328,7 +20328,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20352,7 +20352,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20430,7 +20430,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20454,7 +20454,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20478,7 +20478,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20502,7 +20502,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -20510,7 +20510,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20534,7 +20534,7 @@
           "price_kwh": 0.35,
           "count": 12,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20669,7 +20669,7 @@
           "price_kwh": 0.39,
           "count": 3,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -20677,7 +20677,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -20761,7 +20761,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21085,7 +21085,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21109,7 +21109,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21133,7 +21133,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -21141,7 +21141,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21165,7 +21165,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21189,7 +21189,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CCS",
@@ -21197,7 +21197,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21389,7 +21389,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -21397,7 +21397,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -21490,7 +21490,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ]
     },
@@ -21513,7 +21513,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:41:39+00:00"
         }
       ]
     },
@@ -21536,7 +21536,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ]
     },
@@ -21559,7 +21559,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ]
     },
@@ -21582,7 +21582,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -21606,7 +21606,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -21630,7 +21630,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -21678,7 +21678,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -21726,7 +21726,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -21819,7 +21819,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -21843,7 +21843,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -21867,7 +21867,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -21915,7 +21915,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -22401,7 +22401,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -22425,7 +22425,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -22449,7 +22449,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -22569,7 +22569,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -22617,7 +22617,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -22641,7 +22641,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -22665,7 +22665,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -22783,7 +22783,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -22877,7 +22877,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -22973,7 +22973,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -22997,7 +22997,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -23021,7 +23021,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:39:02+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -23069,7 +23069,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -23141,7 +23141,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -23165,7 +23165,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -23213,7 +23213,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -23237,7 +23237,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T18:19:15+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -23285,7 +23285,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -23333,7 +23333,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -23357,7 +23357,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -23640,7 +23640,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -23710,7 +23710,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -23972,7 +23972,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -24020,7 +24020,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -24092,7 +24092,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -24140,7 +24140,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -24185,7 +24185,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -24193,7 +24193,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -24217,7 +24217,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -24241,7 +24241,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -24359,7 +24359,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -24407,7 +24407,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -24600,7 +24600,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -24608,7 +24608,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -24632,7 +24632,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -24680,7 +24680,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -24821,7 +24821,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -24829,7 +24829,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -24837,7 +24837,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -24861,7 +24861,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -24869,7 +24869,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -24877,7 +24877,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -24901,7 +24901,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -24909,7 +24909,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -24917,7 +24917,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -24941,7 +24941,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -24949,7 +24949,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -24957,7 +24957,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -25009,7 +25009,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -25017,7 +25017,7 @@
           "price_kwh": 0.39,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -25025,7 +25025,7 @@
           "price_kwh": 0.34,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -25049,7 +25049,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -25057,7 +25057,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -25065,7 +25065,7 @@
           "price_kwh": 0.29,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -25161,7 +25161,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:39:17+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -25185,7 +25185,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25209,7 +25209,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25233,7 +25233,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -25329,7 +25329,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -25449,7 +25449,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25473,7 +25473,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -25481,7 +25481,7 @@
           "price_kwh": 0.35,
           "count": 1,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -25526,7 +25526,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -25598,7 +25598,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -25646,7 +25646,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25670,7 +25670,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25694,7 +25694,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25718,7 +25718,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -25742,7 +25742,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -25766,7 +25766,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -25860,7 +25860,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -25908,7 +25908,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -26023,7 +26023,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -26047,7 +26047,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -26119,7 +26119,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -26187,7 +26187,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -26448,7 +26448,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -26472,7 +26472,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -26518,7 +26518,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -26638,7 +26638,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -26662,7 +26662,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -26826,7 +26826,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -26850,7 +26850,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -26946,7 +26946,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -26994,7 +26994,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27088,7 +27088,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -27184,7 +27184,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27208,7 +27208,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -27256,7 +27256,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27280,7 +27280,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27328,7 +27328,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27496,7 +27496,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:39:17+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -27544,7 +27544,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -27568,7 +27568,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27638,7 +27638,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27758,7 +27758,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27806,7 +27806,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -27922,7 +27922,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:39:00+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -27970,7 +27970,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -28135,7 +28135,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -28183,7 +28183,7 @@
           "price_kwh": 0.39,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -28714,7 +28714,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -28834,7 +28834,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -28858,7 +28858,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -28930,7 +28930,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -29238,7 +29238,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -29262,7 +29262,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -29358,7 +29358,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -29382,7 +29382,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ]
     },
@@ -29546,7 +29546,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -29570,7 +29570,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -29594,7 +29594,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -29736,7 +29736,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T18:44:03+00:00"
+          "valid_until": "2026-12-26T19:51:05+00:00"
         }
       ],
       "streetlight_only": true
@@ -29808,7 +29808,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -29856,7 +29856,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:39:03+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -29972,7 +29972,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -30068,7 +30068,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ],
       "streetlight_only": true
@@ -30162,7 +30162,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -30185,7 +30185,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -30208,7 +30208,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ]
     },
@@ -30231,7 +30231,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ]
     },
@@ -30254,7 +30254,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ]
     },
@@ -30277,7 +30277,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ]
     },
@@ -30513,7 +30513,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -30580,7 +30580,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -30626,7 +30626,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ]
     },
@@ -30693,7 +30693,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -30826,7 +30826,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -31013,7 +31013,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -31057,7 +31057,7 @@
           "price_kwh": 0.3,
           "count": 2,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:59:59+00:00"
         }
       ]
     },
@@ -31123,7 +31123,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -31219,7 +31219,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -31516,7 +31516,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -31524,7 +31524,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -31548,7 +31548,7 @@
           "price_kwh": 0.39,
           "count": 6,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -31556,7 +31556,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -31580,7 +31580,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -31712,7 +31712,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:59:58+00:00"
         }
       ],
       "streetlight_only": true
@@ -31760,7 +31760,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -31832,7 +31832,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -32075,7 +32075,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -32083,7 +32083,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -32173,7 +32173,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -32359,7 +32359,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:57+00:00"
         }
       ],
       "streetlight_only": true
@@ -32431,7 +32431,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:59:56+00:00"
         }
       ],
       "streetlight_only": true
@@ -32525,7 +32525,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -32597,7 +32597,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -32621,7 +32621,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -32669,7 +32669,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -32693,7 +32693,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -32857,7 +32857,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:34:17+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -32881,7 +32881,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -32929,7 +32929,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -33023,7 +33023,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -33071,7 +33071,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:38:54+00:00"
+          "valid_until": "2026-12-26T19:51:34+00:00"
         }
       ],
       "streetlight_only": true
@@ -33119,7 +33119,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:45:14+00:00"
         }
       ],
       "streetlight_only": true
@@ -33143,7 +33143,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T18:28:34+00:00"
+          "valid_until": "2026-12-26T19:44:55+00:00"
         }
       ],
       "streetlight_only": true
@@ -33167,7 +33167,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T13:38:54+00:00"
+          "valid_until": "2026-12-26T19:45:09+00:00"
         }
       ],
       "streetlight_only": true
@@ -33239,7 +33239,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -33335,7 +33335,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -33380,7 +33380,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -33428,7 +33428,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -33524,7 +33524,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -33569,7 +33569,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -33593,7 +33593,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -33704,7 +33704,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "Type 2",
@@ -33712,7 +33712,7 @@
           "price_kwh": 0.29,
           "count": 24,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -33875,7 +33875,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -33947,7 +33947,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -33955,7 +33955,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -33979,7 +33979,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34051,7 +34051,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34097,7 +34097,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34167,7 +34167,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34191,7 +34191,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34310,7 +34310,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -34425,7 +34425,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -34449,7 +34449,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34518,7 +34518,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -34542,7 +34542,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -34587,7 +34587,7 @@
           "price_kwh": 0.32,
           "count": 8,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -34882,7 +34882,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -34976,7 +34976,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -35000,7 +35000,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -35144,7 +35144,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -35168,7 +35168,7 @@
           "price_kwh": 0.44,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -35192,7 +35192,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -35262,7 +35262,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -35286,7 +35286,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -35691,7 +35691,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         },
         {
           "standard": "CHAdeMO",
@@ -35699,7 +35699,7 @@
           "price_kwh": 0.35,
           "count": 2,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -35777,7 +35777,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -35823,7 +35823,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -37846,7 +37846,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -37894,7 +37894,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -37942,7 +37942,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -37966,7 +37966,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -39559,7 +39559,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -39583,7 +39583,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -39607,7 +39607,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -39673,7 +39673,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:40+00:00"
         }
       ]
     },
@@ -39876,7 +39876,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:36+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
@@ -39942,7 +39942,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -40260,7 +40260,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -40284,7 +40284,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -40945,7 +40945,7 @@
           "price_kwh": 0.44,
           "count": 12,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -41359,7 +41359,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -41425,7 +41425,7 @@
           "price_kwh": 0.39,
           "count": 6,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -41512,7 +41512,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ]
     },
@@ -41535,7 +41535,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -41559,7 +41559,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:34+00:00"
+          "valid_until": "2026-12-26T19:51:37+00:00"
         }
       ],
       "streetlight_only": true
@@ -41937,7 +41937,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T19:36:35+00:00"
+          "valid_until": "2026-12-26T19:51:38+00:00"
         }
       ],
       "streetlight_only": true
@@ -42274,7 +42274,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -44890,7 +44890,7 @@
           "price_kwh": 0.35,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -45671,7 +45671,7 @@
       "address": "Savanorių pr. 276, Kaunas",
       "city": "Kaunas",
       "power_kw": 22.0,
-      "price": 0.4249,
+      "price": 0.425,
       "sockets": 40,
       "ocpi_id": "15756",
       "source": "vialietuva-ocpi",
@@ -45692,7 +45692,7 @@
       "address": "Savanorių pr. 276, Kaunas",
       "city": "Kaunas",
       "power_kw": 22.0,
-      "price": 0.4249,
+      "price": 0.425,
       "sockets": 28,
       "ocpi_id": "15757",
       "source": "vialietuva-ocpi",
@@ -45766,7 +45766,7 @@
           "price_kwh": 0.39,
           "count": 8,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -46489,7 +46489,7 @@
           "price_kwh": 0.39,
           "count": 4,
           "price_source": "ignitis",
-          "valid_until": "2026-12-26T19:41:02+00:00"
+          "valid_until": "2026-12-26T20:01:15+00:00"
         }
       ],
       "ignitis_service": "in_operation"
@@ -46972,7 +46972,7 @@
           "price_kwh": 0.29,
           "count": 1,
           "price_source": "datex",
-          "valid_until": "2026-12-26T18:43:45+00:00"
+          "valid_until": "2026-12-26T19:51:39+00:00"
         }
       ],
       "streetlight_only": true
