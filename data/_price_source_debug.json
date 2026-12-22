@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-22T07:46:18Z",
+ "checked_utc": "2026-12-22T08:01:03Z",
  "engine": "ok",
  "file_date": "2026-12-21",
  "stations": 758,
@@ -14,7 +14,15 @@
    "date": "2026-12-21",
    "error": null,
    "retired": false,
-   "fetched_utc": "2026-12-22T07:46:19Z"
+   "fetched_utc": "2026-12-22T08:01:04Z"
+  },
+  {
+   "source": "sharepoint",
+   "ok": false,
+   "date": null,
+   "error": "ValueError: unexpected LEA download redirect",
+   "retired": false,
+   "fetched_utc": "2026-12-22T08:01:07Z"
   }
  ]
 }
