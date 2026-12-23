@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T11:47:10Z",
+  "generated": "2026-12-23T12:42:36Z",
   "source": "Via Lietuva (OCPI + DATEX II) + Ignitis ON + OpenStreetMap",
   "attribution": "Via Lietuva (https://ev.vialietuva.lt/atviri-duomenys-1, https://creativecommons.org/licenses/by/4.0/). Records filtered, grouped and matched with Ignitis ON connector rates and site status. OpenStreetMap contributors (https://www.openstreetmap.org/copyright).",
   "count": 2086,
@@ -7,20 +7,20 @@
   "with_price": 1660,
   "source_health": {
     "ocpi": {
-      "live": true,
+      "live": false,
       "last_success_utc": "2026-12-23T11:47:10Z"
     },
     "datex": {
-      "live": true,
+      "live": false,
       "last_success_utc": "2026-12-23T11:47:10Z"
     },
     "ignitis": {
       "live": true,
-      "last_success_utc": "2026-12-23T11:47:10Z"
+      "last_success_utc": "2026-12-23T12:42:36Z"
     },
     "osm": {
       "live": true,
-      "last_success_utc": "2026-12-22T20:01:59Z"
+      "last_success_utc": "2026-12-23T12:42:36Z"
     }
   },
   "chargers": [
@@ -485,8 +485,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.685762,
@@ -509,8 +508,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.789133,
@@ -547,8 +545,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.94807,
@@ -579,8 +576,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.871432,
@@ -619,8 +615,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.68852,
@@ -643,8 +638,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.717045,
@@ -667,8 +661,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.773609,
@@ -740,8 +733,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.740739,
@@ -764,8 +756,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.724843,
@@ -804,8 +795,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.662336,
@@ -844,8 +834,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.669595,
@@ -905,8 +894,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.707169,
@@ -945,8 +933,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.685284,
@@ -985,8 +972,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.71679,
@@ -1025,8 +1011,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.679763,
@@ -1049,8 +1034,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.708627,
@@ -1127,8 +1111,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.734441,
@@ -1151,8 +1134,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.643,
@@ -1175,8 +1157,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.711443,
@@ -1199,8 +1180,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.673299,
@@ -1239,8 +1219,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.692091,
@@ -1279,8 +1258,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.730837,
@@ -1303,8 +1281,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.73482,
@@ -1327,8 +1304,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.717007,
@@ -1367,8 +1343,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.727296,
@@ -1391,8 +1366,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.753079,
@@ -1460,8 +1434,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.67073,
@@ -1484,8 +1457,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.686201,
@@ -1524,8 +1496,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.704065,
@@ -1564,8 +1535,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.669338,
@@ -1588,8 +1558,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.676315,
@@ -1612,8 +1581,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.698074,
@@ -1636,8 +1604,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.682287,
@@ -1660,8 +1627,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.671264,
@@ -1700,8 +1666,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.678535,
@@ -1745,8 +1710,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.776811,
@@ -1785,8 +1749,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.643896,
@@ -1825,8 +1788,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.692641,
@@ -1865,8 +1827,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.703397,
@@ -1905,8 +1866,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.698989,
@@ -1929,8 +1889,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.698125,
@@ -1969,8 +1928,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.693937,
@@ -1993,8 +1951,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.709983,
@@ -2015,8 +1972,7 @@
           "price_kwh": null,
           "count": 4
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.69348,
@@ -2039,8 +1995,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.67268,
@@ -2088,8 +2043,7 @@
           "price_kwh": null,
           "count": 4
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.648798,
@@ -2110,8 +2064,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.251926,
@@ -2150,8 +2103,7 @@
           "price_kwh": null,
           "count": 1
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.056279,
@@ -2172,8 +2124,7 @@
           "price_kwh": null,
           "count": 1
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.252508,
@@ -2194,8 +2145,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.234961,
@@ -2218,8 +2168,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.634313,
@@ -2258,8 +2207,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.933476,
@@ -2296,8 +2244,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.653257,
@@ -3238,8 +3185,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.930534,
@@ -3270,8 +3216,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.928865,
@@ -3294,8 +3239,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.686014,
@@ -3381,8 +3325,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.676199,
@@ -3405,8 +3348,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.927594,
@@ -3437,8 +3379,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.919007,
@@ -3900,8 +3841,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.769683,
@@ -3932,8 +3872,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.339825,
@@ -4040,8 +3979,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.737849,
@@ -4064,8 +4002,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.61064,
@@ -4319,8 +4256,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.734415,
@@ -4343,8 +4279,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.732245,
@@ -4367,8 +4302,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.810072,
@@ -4391,8 +4325,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.412706,
@@ -4457,8 +4390,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.865655,
@@ -4497,8 +4429,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.738415,
@@ -4521,8 +4452,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.735471,
@@ -4545,8 +4475,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.682077,
@@ -4598,8 +4527,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.569608,
@@ -4685,8 +4613,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.736136,
@@ -4709,8 +4636,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.717128,
@@ -4741,8 +4667,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.744039,
@@ -4773,8 +4698,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.365003,
@@ -4834,8 +4758,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.727258,
@@ -4858,8 +4781,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.998921,
@@ -4890,8 +4812,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.80713,
@@ -4914,8 +4835,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.73645,
@@ -4938,8 +4858,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.287462,
@@ -4962,8 +4881,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.073573,
@@ -4994,8 +4912,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.231587,
@@ -5026,8 +4943,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.634011,
@@ -5127,8 +5043,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.902948,
@@ -5151,8 +5066,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.241763,
@@ -5175,8 +5089,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.180694,
@@ -5199,8 +5112,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.919173,
@@ -5624,8 +5536,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.695898,
@@ -5669,8 +5580,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.21265,
@@ -5701,8 +5611,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.736341,
@@ -5752,8 +5661,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.668621,
@@ -6301,8 +6209,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.761816,
@@ -6333,8 +6240,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.749107,
@@ -6384,8 +6290,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.518234,
@@ -6408,8 +6313,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.759145,
@@ -6432,8 +6336,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.727032,
@@ -6456,8 +6359,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.42672,
@@ -6480,8 +6382,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.256915,
@@ -6504,8 +6405,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.844803,
@@ -6584,8 +6484,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.597878,
@@ -6616,8 +6515,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.653265,
@@ -6669,8 +6567,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.780703,
@@ -6714,8 +6611,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.825233,
@@ -6746,8 +6642,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.290751,
@@ -6778,8 +6673,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.253842,
@@ -6810,8 +6704,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.815117,
@@ -6842,8 +6735,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.65309,
@@ -6916,8 +6808,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.653706,
@@ -6961,8 +6852,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.737315,
@@ -6985,8 +6875,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.928352,
@@ -7017,8 +6906,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.823041,
@@ -7041,8 +6929,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.899638,
@@ -7065,8 +6952,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.691078,
@@ -7089,8 +6975,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.557182,
@@ -7113,8 +6998,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.239921,
@@ -7137,8 +7021,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.500291,
@@ -7169,8 +7052,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.919368,
@@ -7199,8 +7081,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.914799,
@@ -7223,8 +7104,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 53.98804,
@@ -7255,8 +7135,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.753707,
@@ -7279,8 +7158,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.551976,
@@ -7303,8 +7181,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.065504,
@@ -7327,8 +7204,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.71363,
@@ -7372,8 +7248,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.781128,
@@ -7396,8 +7271,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.723799,
@@ -7428,8 +7302,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.6967,
@@ -7452,8 +7325,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.566498,
@@ -7476,8 +7348,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.077512,
@@ -7500,8 +7371,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.91174,
@@ -7524,8 +7394,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.211287,
@@ -7548,8 +7417,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.553764,
@@ -7572,8 +7440,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.593979,
@@ -7604,8 +7471,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.939316,
@@ -7642,8 +7508,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.676596,
@@ -7674,8 +7539,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.776694,
@@ -7698,8 +7562,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.413208,
@@ -7722,8 +7585,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.378506,
@@ -7754,8 +7616,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.979437,
@@ -7841,8 +7702,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.563674,
@@ -7865,8 +7725,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.564197,
@@ -7889,8 +7748,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.556386,
@@ -7913,8 +7771,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.550333,
@@ -7937,8 +7794,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.340455,
@@ -7982,8 +7838,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.727361,
@@ -8014,8 +7869,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.946514,
@@ -8038,8 +7892,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.517222,
@@ -8070,8 +7923,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.336568,
@@ -8094,8 +7946,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.040481,
@@ -8118,8 +7969,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.716934,
@@ -8142,8 +7992,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.54642,
@@ -8166,8 +8015,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.245738,
@@ -8521,8 +8369,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.542755,
@@ -8545,8 +8392,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.826461,
@@ -8596,8 +8442,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.017332,
@@ -8641,8 +8486,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.690064,
@@ -8665,8 +8509,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.699051,
@@ -8705,8 +8548,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.719052,
@@ -8745,8 +8587,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.897724,
@@ -8767,8 +8608,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.807777,
@@ -8791,8 +8631,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.39607,
@@ -8823,8 +8662,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.566722,
@@ -8897,8 +8735,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.972888,
@@ -8940,8 +8777,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.087917,
@@ -8964,8 +8800,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.916833,
@@ -8986,8 +8821,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.974976,
@@ -9010,8 +8844,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.351163,
@@ -9034,8 +8867,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.260319,
@@ -9056,8 +8888,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.809248,
@@ -9080,8 +8911,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.525145,
@@ -10651,8 +10481,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.651878,
@@ -10675,8 +10504,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.548061,
@@ -10699,8 +10527,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.568116,
@@ -10723,8 +10550,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.563645,
@@ -10747,8 +10573,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.64865,
@@ -10771,8 +10596,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.918842,
@@ -10795,8 +10619,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.391232,
@@ -10819,8 +10642,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.062477,
@@ -10843,8 +10665,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.97742,
@@ -10867,8 +10688,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.226236,
@@ -10891,8 +10711,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.279449,
@@ -10915,8 +10734,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.910273,
@@ -10939,8 +10757,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.587028,
@@ -10963,8 +10780,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.719704,
@@ -11008,8 +10824,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.250222,
@@ -11032,8 +10847,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.721766,
@@ -11056,8 +10870,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.187936,
@@ -11109,8 +10922,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.079032,
@@ -11133,8 +10945,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.97079,
@@ -11155,8 +10966,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.934805,
@@ -11725,8 +11535,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.638751,
@@ -11749,8 +11558,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.703452,
@@ -11773,8 +11581,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.921047,
@@ -11797,8 +11604,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.887294,
@@ -11821,8 +11627,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.31323,
@@ -11845,8 +11650,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.728171,
@@ -11869,8 +11673,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.675459,
@@ -11893,8 +11696,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.916614,
@@ -11917,8 +11719,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.862231,
@@ -11941,8 +11742,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.464225,
@@ -11965,8 +11765,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.896164,
@@ -12062,8 +11861,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "under_repair"
+      ]
     },
     {
       "lat": 54.688393,
@@ -12182,8 +11980,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.748713,
@@ -12214,8 +12011,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.279771,
@@ -12281,8 +12077,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.765455,
@@ -12305,8 +12100,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.012007,
@@ -12329,8 +12123,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.309545,
@@ -12361,8 +12154,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.656996,
@@ -12385,8 +12177,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.721675,
@@ -12496,8 +12287,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.208206,
@@ -12528,8 +12318,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.727905,
@@ -12560,8 +12349,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.411294,
@@ -12584,8 +12372,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.750998,
@@ -12608,8 +12395,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.017228,
@@ -12659,8 +12445,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.706581,
@@ -12683,8 +12468,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.221406,
@@ -12707,8 +12491,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.367231,
@@ -12731,8 +12514,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.24111,
@@ -12755,8 +12537,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.701201,
@@ -12800,8 +12581,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.296432,
@@ -12824,8 +12604,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.937839,
@@ -13000,8 +12779,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.509312,
@@ -13024,8 +12802,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.74223,
@@ -13048,8 +12825,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.929935,
@@ -13072,8 +12848,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.904799,
@@ -13104,8 +12879,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.072399,
@@ -13128,8 +12902,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.013779,
@@ -13152,8 +12925,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.343888,
@@ -13176,8 +12948,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.242287,
@@ -13445,8 +13216,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.563458,
@@ -13469,8 +13239,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.272722,
@@ -13541,8 +13310,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.57723,
@@ -13565,8 +13333,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.715235,
@@ -13589,8 +13356,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.629052,
@@ -13648,8 +13414,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.702152,
@@ -14248,8 +14013,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.693475,
@@ -14272,8 +14036,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.894476,
@@ -14312,8 +14075,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.731758,
@@ -14786,8 +14548,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.780538,
@@ -14810,8 +14571,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.915434,
@@ -14834,8 +14594,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.732262,
@@ -14866,8 +14625,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.632333,
@@ -14890,8 +14648,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.893037,
@@ -14914,8 +14671,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.197737,
@@ -14938,8 +14694,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.90873,
@@ -14970,8 +14725,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.579477,
@@ -14994,8 +14748,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.643978,
@@ -15047,8 +14800,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.909521,
@@ -15071,8 +14823,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.020053,
@@ -15095,8 +14846,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.626709,
@@ -15119,8 +14869,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.401476,
@@ -15143,8 +14892,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.912815,
@@ -15167,8 +14915,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.91752,
@@ -15191,8 +14938,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.011765,
@@ -15407,8 +15153,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.909407,
@@ -15698,8 +15443,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.51825,
@@ -15722,8 +15466,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.721442,
@@ -15746,8 +15489,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.300168,
@@ -15770,8 +15512,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.522305,
@@ -15794,8 +15535,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.663257,
@@ -15826,8 +15566,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.90389,
@@ -15950,8 +15689,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.542101,
@@ -15990,8 +15728,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.907447,
@@ -16119,8 +15856,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.130645,
@@ -16333,8 +16069,7 @@
           "price_kwh": null,
           "count": 4
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.91428,
@@ -16474,8 +16209,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.287643,
@@ -16753,8 +16487,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.24236,
@@ -16819,8 +16552,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.714853,
@@ -16968,8 +16700,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.674702,
@@ -17157,8 +16888,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.303713,
@@ -17189,8 +16919,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.396933,
@@ -17213,8 +16942,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.312512,
@@ -17372,8 +17100,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.689014,
@@ -18038,8 +17765,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.759167,
@@ -20221,8 +19947,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.969576,
@@ -20308,8 +20033,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.038403,
@@ -20332,8 +20056,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.662197,
@@ -20356,8 +20079,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.081567,
@@ -20434,8 +20156,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.380639,
@@ -20458,8 +20179,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.565519,
@@ -20482,8 +20202,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.245773,
@@ -20514,8 +20233,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.937783,
@@ -20538,8 +20256,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.255298,
@@ -20681,8 +20398,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.666914,
@@ -20765,8 +20481,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.692983,
@@ -21089,8 +20804,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.863677,
@@ -21113,8 +20827,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.813873,
@@ -21145,8 +20858,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.718301,
@@ -21169,8 +20881,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.912619,
@@ -21201,8 +20912,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.371082,
@@ -21401,8 +21111,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.711204,
@@ -24197,8 +23906,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.716894,
@@ -24612,8 +24320,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.729196,
@@ -24841,8 +24548,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.674274,
@@ -24881,8 +24587,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.661717,
@@ -24921,8 +24626,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.692032,
@@ -24961,8 +24665,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.678474,
@@ -24989,8 +24692,7 @@
           "price_kwh": null,
           "count": 1
         }
-      ],
-      "ignitis_service": "under_repair"
+      ]
     },
     {
       "lat": 54.624096,
@@ -25029,8 +24731,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.778715,
@@ -25069,8 +24770,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.731885,
@@ -25485,8 +25185,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.753567,
@@ -28187,8 +27886,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.74349,
@@ -31528,8 +31226,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.699316,
@@ -31560,8 +31257,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.713069,
@@ -31836,8 +31532,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.194326,
@@ -32087,8 +31782,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.72093,
@@ -32177,8 +31871,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.204231,
@@ -33716,8 +33409,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.700805,
@@ -33959,8 +33651,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.740983,
@@ -34522,8 +34213,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.900776,
@@ -34546,8 +34236,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.674766,
@@ -34591,8 +34280,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.717077,
@@ -35148,8 +34836,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.538326,
@@ -35172,8 +34859,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.701253,
@@ -35703,8 +35389,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.914268,
@@ -35781,8 +35466,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.682272,
@@ -38112,8 +37796,7 @@
           "price_kwh": 0.387,
           "count": 1
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.779305,
@@ -38161,8 +37844,7 @@
           "price_kwh": null,
           "count": 8
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.955211,
@@ -39563,8 +39245,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.978757,
@@ -39587,8 +39268,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.200861,
@@ -39611,8 +39291,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.920145,
@@ -39946,8 +39625,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.38083,
@@ -40264,8 +39942,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.858338,
@@ -40288,8 +39965,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.928061,
@@ -40574,8 +40250,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.21078,
@@ -40949,8 +40624,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.931229,
@@ -41429,8 +41103,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.675692,
@@ -41984,8 +41657,7 @@
           "price_kwh": null,
           "count": 4
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.928976,
@@ -42278,8 +41950,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 54.418834,
@@ -44894,8 +44565,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.741913,
@@ -45770,8 +45440,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 56.302341,
@@ -46089,8 +45758,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "under_repair"
+      ]
     },
     {
       "lat": 54.863112,
@@ -46493,8 +46161,7 @@
           "price_source": "ignitis",
           "valid_until": "2026-12-27T11:46:58+00:00"
         }
-      ],
-      "ignitis_service": "in_operation"
+      ]
     },
     {
       "lat": 55.225912,
@@ -47066,8 +46733,7 @@
           "price_kwh": null,
           "count": 2
         }
-      ],
-      "ignitis_service": "under_repair"
+      ]
     },
     {
       "lat": 54.747886,

@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-23T12:01:14Z",
+    "resolved_utc": "2026-12-23T12:41:37Z",
     "winner_counts": {
       "portal": 742,
       "unpriced": 17
@@ -17,7 +17,7 @@
         "date": "2026-12-23",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-23T12:01:14Z"
+        "fetched_utc": "2026-12-23T12:41:37Z"
       }
     ]
   },
@@ -6903,18 +6903,18 @@
       "address": "Marijampolė, Geležinkelio g. 5, 68305",
       "municipality": "Marijampolės sav.",
       "locality": "",
-      "petrol95": 1.729,
-      "diesel": 2.109,
+      "petrol95": 1.669,
+      "diesel": 2.059,
       "lpg": 1.049,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-23T13:54:15+02:00",
+      "price_updated": "2026-12-23T14:04:15+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "13:54",
+      "price_time": "14:04",
       "lat": 54.554229,
       "lon": 23.362244,
       "approx": false,
@@ -6925,18 +6925,18 @@
       "address": "Marijampolė, J. Ambrazevičiaus-Brazaičio g. 2, 68161",
       "municipality": "Marijampolės sav.",
       "locality": "",
-      "petrol95": 1.729,
-      "diesel": 2.109,
+      "petrol95": 1.669,
+      "diesel": 2.059,
       "lpg": 1.049,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-23T13:54:15+02:00",
+      "price_updated": "2026-12-23T14:04:15+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "13:54",
+      "price_time": "14:04",
       "lat": 54.567736,
       "lon": 23.339448,
       "approx": false,
@@ -7234,10 +7234,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-23T13:29:27+02:00",
+      "price_updated": "2026-12-23T14:06:20+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "13:29",
+      "price_time": "14:06",
       "lat": 56.300281,
       "lon": 22.360747,
       "approx": false,
@@ -8639,14 +8639,14 @@
       "locality": "",
       "petrol95": null,
       "diesel": null,
-      "lpg": 0.93,
+      "lpg": 0.9,
       "fuels": [
         "lpg"
       ],
-      "price_updated": "2026-12-23T11:36:51+02:00",
+      "price_updated": "2026-12-23T14:39:09+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "11:36",
+      "price_time": "14:39",
       "lat": 55.92141,
       "lon": 21.852581,
       "approx": false
@@ -9958,18 +9958,18 @@
       "address": "Žygaičių k., Žygaičių g. 2, 73282",
       "municipality": "Tauragės r. sav.",
       "locality": "",
-      "petrol95": 1.58,
+      "petrol95": 1.56,
       "diesel": 1.96,
-      "lpg": 0.91,
+      "lpg": 0.9,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-23T11:36:51+02:00",
+      "price_updated": "2026-12-23T14:39:09+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "11:36",
+      "price_time": "14:39",
       "lat": 55.303981,
       "lon": 22.041423,
       "approx": false,
@@ -9982,14 +9982,14 @@
       "locality": "",
       "petrol95": null,
       "diesel": null,
-      "lpg": 0.91,
+      "lpg": 0.9,
       "fuels": [
         "lpg"
       ],
-      "price_updated": "2026-12-23T11:36:51+02:00",
+      "price_updated": "2026-12-23T14:39:09+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "11:36",
+      "price_time": "14:39",
       "lat": 55.258347,
       "lon": 22.294142,
       "approx": false
@@ -10001,14 +10001,14 @@
       "locality": "",
       "petrol95": null,
       "diesel": null,
-      "lpg": 0.91,
+      "lpg": 0.9,
       "fuels": [
         "lpg"
       ],
-      "price_updated": "2026-12-23T11:36:51+02:00",
+      "price_updated": "2026-12-23T14:39:09+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "11:36",
+      "price_time": "14:39",
       "lat": 55.236448,
       "lon": 22.296789,
       "approx": false
@@ -10039,16 +10039,18 @@
       "address": "Tauragė, Dariaus ir Girėno g. 138, 72194",
       "municipality": "Tauragės r. sav.",
       "locality": "",
-      "petrol95": 1.739,
-      "diesel": 2.099,
-      "lpg": 1.059,
+      "petrol95": 1.699,
+      "diesel": 2.059,
+      "lpg": 1.039,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-23T10:00:00+02:00",
+      "price_updated": "2026-12-23T14:05:17+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "14:05",
       "lat": 55.266514,
       "lon": 22.311565,
       "approx": false
@@ -10058,16 +10060,18 @@
       "address": "Tauragė, Pramonės g. 1, 72338",
       "municipality": "Tauragės r. sav.",
       "locality": "",
-      "petrol95": 1.719,
-      "diesel": 2.089,
-      "lpg": 1.039,
+      "petrol95": 1.669,
+      "diesel": 2.039,
+      "lpg": 1.009,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-23T10:00:00+02:00",
+      "price_updated": "2026-12-23T14:07:19+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "14:07",
       "lat": 55.240848,
       "lon": 22.305187,
       "approx": false,
@@ -15090,10 +15094,10 @@
       "fuels": [
         "lpg"
       ],
-      "price_updated": "2026-12-23T11:36:51+02:00",
+      "price_updated": "2026-12-23T14:39:09+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "11:36",
+      "price_time": "14:39",
       "lat": 55.541885,
       "lon": 22.491621,
       "approx": false,
