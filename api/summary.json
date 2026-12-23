@@ -1,46 +1,46 @@
 {
  "$schema_version": 1,
- "price_date": "2026-12-22",
+ "price_date": "2026-12-23",
  "currency": "EUR",
- "stations_with_prices": 744,
+ "stations_with_prices": 616,
  "national": {
   "petrol95": {
-   "min": 1.539,
-   "avg": 1.679,
+   "min": 1.519,
+   "avg": 1.657,
    "max": 1.8,
-   "count": 720
+   "count": 602
   },
   "diesel": {
-   "min": 1.899,
-   "avg": 2.068,
+   "min": 1.919,
+   "avg": 2.05,
    "max": 2.21,
-   "count": 724
+   "count": 602
   },
   "lpg": {
-   "min": 0.91,
-   "avg": 1.032,
+   "min": 0.899,
+   "avg": 1.021,
    "max": 1.14,
-   "count": 589
+   "count": 428
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.539,
-   "network": "UAB Bonsa",
-   "address": "Taurai, Tilžės pl. 46, 72142",
-   "municipality": "Tauragės r. sav."
+   "price": 1.519,
+   "network": "UAB Alauša",
+   "address": "Vilnius, Šv. Stepono g. 44, 01312",
+   "municipality": "Vilniaus m. sav."
   },
   "diesel": {
-   "price": 1.899,
-   "network": "UAB Baltic Petroleum",
-   "address": "Kaunas, Chemijos g. 6, 51344",
-   "municipality": "Kauno m. sav."
+   "price": 1.919,
+   "network": "UAB Alauša",
+   "address": "Vilnius, Šv. Stepono g. 44, 01312",
+   "municipality": "Vilniaus m. sav."
   },
   "lpg": {
-   "price": 0.91,
-   "network": "UAB Madalva",
-   "address": "Tauragė, Dariaus ir Girėno g. 49, 72221",
-   "municipality": "Tauragės r. sav."
+   "price": 0.899,
+   "network": "UAB Alauša",
+   "address": "Anykščiai, A. Vienuolio g. 32A, 29149",
+   "municipality": "Anykščių r. sav."
   }
  },
  "source": "LEA ir pažymėtos naujesnės operatorių kainos, kai pateiktos",
