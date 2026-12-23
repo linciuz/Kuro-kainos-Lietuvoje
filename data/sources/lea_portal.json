@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-23T08:46:04Z",
+ "generated": "2026-12-23T09:01:02Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-23T08:00:00Z",
+ "api_last_updated": "2026-12-23T09:00:19Z",
  "count": 759,
  "with_coords": 759,
- "priced": 616,
+ "priced": 617,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -1279,10 +1279,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.75,
+    "diesel": 2.15,
+    "lpg": 1.12
+   },
    "gas_station_id": null,
    "logo_url": null,
-   "submitted_at": "2026-12-23T08:00:00Z"
+   "submitted_at": "2026-12-23T09:00:19Z"
   },
   {
    "company": "UAB Žibalas",
