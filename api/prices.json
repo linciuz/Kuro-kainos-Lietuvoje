@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-25T13:42:32Z",
+ "generated_utc": "2026-12-25T15:32:09Z",
  "price_date": "2026-12-23",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -579,17 +579,12 @@
    "petrol95": 1.599,
    "diesel": 1.999,
    "lpg": 1.059,
-   "price_updated": "2026-12-25T11:24:17+02:00",
+   "price_updated": "2026-12-25T17:05:17+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null,
-   "fuel_updated": {
-    "petrol95": "2026-12-25T11:24:17+02:00",
-    "diesel": "2026-12-25T11:24:17+02:00",
-    "lpg": "2026-12-25T10:00:00+02:00"
-   }
+   "display_address_source": null
   },
   {
    "network": "UAB Viada LT",
@@ -6973,14 +6968,18 @@
    "lat": 55.81384,
    "lon": 23.54581,
    "petrol95": 1.629,
-   "diesel": 2.029,
+   "diesel": 2.044,
    "lpg": null,
-   "price_updated": "2026-12-23T15:29:20+02:00",
+   "price_updated": "2026-12-25T17:04:18+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-23T15:29:20+02:00",
+    "diesel": "2026-12-25T17:04:18+02:00"
+   }
   },
   {
    "network": "UAB Saurida",
