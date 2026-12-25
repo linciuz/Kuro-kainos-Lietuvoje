@@ -2,8 +2,10 @@
 
 import datetime as dt
 import io
+import os
 import re
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
@@ -59,7 +61,10 @@ def _download():
     with requests.Session() as session:
         if ARCHIVE_PAGE not in _Links(_get(session, fp.PAGE_URL)).urls:
             raise ValueError("LEA no longer links its raw-data page")
-        links = [url for url in _Links(_get(session, ARCHIVE_PAGE)).urls
+        index = _get(session, ARCHIVE_PAGE)
+        if os.getenv("LEA_JOB_WORKBOOK"):
+            Path(os.environ["LEA_JOB_WORKBOOK"]).with_suffix(".html").write_bytes(index)
+        links = [url for url in _Links(index).urls
                  if url.startswith("https://ltenergagen.sharepoint.com/:x:/")]
         if len(links) != 1:
             raise ValueError(f"expected one LEA workbook, found {len(links)}")
@@ -106,8 +111,8 @@ def _check_coverage(stations):
         raise ValueError(f"incomplete LEA archive snapshot ({priced} priced stations)")
 
 
-def _snapshot(content, today):
-    """Keep only the newest date in memory. An incomplete final day fails closed."""
+def _rows(content, today):
+    """Validate the workbook structure and dates before accepting any batch."""
     book = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
     try:
         if len(book.worksheets) != 1 or not re.fullmatch(r"DK-20\d\d", book.active.title):
@@ -115,27 +120,47 @@ def _snapshot(content, today):
         rows = book.active.iter_rows(min_row=7, max_col=6, values_only=True)
         if next(rows, None) != HEADERS:
             raise ValueError("unexpected LEA archive columns")
-        newest, batch = None, []
         for row in rows:
             stamp = row[5]
             if not isinstance(stamp, dt.datetime) or stamp.date() > today:
                 raise ValueError("invalid LEA archive date")
-            day = stamp.date()
-            if newest is None or day > newest:
-                newest, batch = day, []
-            if day == newest:
-                if len(batch) >= 10000:
-                    raise ValueError("too many rows for one LEA archive day")
-                batch.append(row)
+            yield stamp.date(), row
     finally:
         book.close()
+
+
+def _snapshot(content, today):
+    """Keep only the newest date in memory. An incomplete final day fails closed."""
+    newest, batch = None, []
+    for day, row in _rows(content, today):
+        if newest is None or day > newest:
+            newest, batch = day, []
+        if day == newest:
+            if len(batch) >= 10000:
+                raise ValueError("too many rows for one LEA archive day")
+            batch.append(row)
     stations = _stations(batch)
     _check_coverage(stations)
     return stations, newest.isoformat()
 
 
-def latest():
+def workbook():
+    """Share a single attempt across price and history steps of the same full job."""
+    cache = os.getenv("LEA_JOB_WORKBOOK")
+    path = Path(cache) if cache else None
+    if path:
+        if path.exists():
+            if not path.stat().st_size:
+                raise RuntimeError("LEA archive was already unavailable in this run")
+            return path.read_bytes()
+        path.touch()  # A failed request must not be repeated in the history step.
     content = _download()
     if not content.startswith(b"PK\x03\x04"):
         raise ValueError("LEA archive link returned a non-Excel response")
-    return _snapshot(content, dt.datetime.now(ZoneInfo("Europe/Vilnius")).date())
+    if path:
+        path.write_bytes(content)
+    return content
+
+
+def latest():
+    return _snapshot(workbook(), dt.datetime.now(ZoneInfo("Europe/Vilnius")).date())

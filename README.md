@@ -79,6 +79,21 @@ gali trūkti degalinių ir dienos metu pasikeitusių kainų. Jis nepakeičia jau
 tos pačios dienos kainų. 2026 m. gruodžio 3–15 d. trūkstami devyni šalies kainų
 suvestinių įrašai atkurti iš LEA rytinių pranešimų.
 
+Kai kainų istorijoje tarp dviejų įrašų trūksta darbo dienos, per pilną atnaujinimą
+`fetch_lea_history.py` patikrina tų metų LEA duomenis. Naudojamas jau atsisiųstas
+failas, jei jo prireikė kainoms. Jei spragų nėra, papildomų užklausų neatliekama.
+Diena įtraukiama tik tada, kai visų trijų degalų rūšių mažiausios, vidutinės ir
+didžiausios kainos sutampa su tos dienos LEA pranešimu. Jei duomenys nesutampa,
+žurnale lieka įspėjimas. Esami istorijos įrašai nekeičiami.
+
+2026 m. balandžio 20 d. ir birželio 11–30 d. trūko 14 darbo dienų.
+Šių dienų kainų ribos atkurtos iš [LEA pranešimų](https://www.ena.lt/dk-pr-pr-duomenys/),
+o 42 vidurkiai patikrinti pagal [LEA savaitines apžvalgas](https://www.ena.lt/eda-savaiciu-apzvalgos/).
+Birželio 11 d. dyzelino (1,851 Eur/l) ir birželio 19 d. benzino (1,699 Eur/l)
+vidurkius patvirtino savaitinės apžvalgos ir metų lentelė, nors dienos pranešimuose
+skaičiai skyrėsi. Birželio 22 d. SND vidurkį (0,793 Eur/l) patvirtino savaitinė
+apžvalga ir dviejų dienų pranešimai, nors metų lentelėje jis skyrėsi.
+
 ---
 
 ## 🚀 Paleidimas lokaliai

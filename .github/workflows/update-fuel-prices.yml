@@ -38,13 +38,17 @@ jobs:
 
       # One observed publication for prices, coordinates and both date checks.
       - name: Refresh LEA prices and check publication date
+        env:
+          LEA_JOB_WORKBOOK: ${{ runner.temp }}/lea.xlsx
         run: python scripts/verify_freshness.py --reuse-recent || echo "::warning::LEA refresh failed, keeping last good prices"
 
       - name: Snapshot daily national price for the history trend
         run: python scripts/append_history.py || echo "history snapshot failed (non-fatal)"
 
-      - name: Backfill LEA historical prices (2026-04-08 onward, idempotent)
-        run: python scripts/fetch_lea_history.py || echo "history backfill failed (non-fatal)"
+      - name: Recover missing business days from the LEA annual workbook
+        env:
+          LEA_JOB_WORKBOOK: ${{ runner.temp }}/lea.xlsx
+        run: python scripts/fetch_lea_history.py || echo "::warning::Could not recover missing LEA history. Keeping existing dates."
 
       - name: Add full station list from LEA Power BI (price-less registry stations)
         run: python scripts/fetch_lea_powerbi.py || echo "Power BI fetch failed (non-fatal)"
