@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-25T16:22:52Z",
+    "resolved_utc": "2026-12-25T16:28:05Z",
     "winner_counts": {
       "portal": 741,
       "unpriced": 72,
@@ -18,11 +18,11 @@
         "date": null,
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-25T16:22:52Z",
+        "fetched_utc": "2026-12-25T16:28:05Z",
         "partial": true
       }
     ],
-    "reports_applied": 6
+    "reports_applied": 3
   },
   "summary": {
     "petrol95": {
@@ -6092,14 +6092,14 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-25T10:00:00+02:00",
+      "price_updated": "2026-12-25T18:25:13+02:00",
       "price_src": "portal",
       "lat": 55.70433,
       "lon": 21.221737,
       "approx": false,
       "coord_source": "chain",
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "18:25"
     },
     {
       "network": "UAB Viada LT",
