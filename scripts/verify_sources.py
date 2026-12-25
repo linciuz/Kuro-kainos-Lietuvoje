@@ -594,7 +594,8 @@ def check_scheduler(now):
         age_h = (dt.datetime.now(dt.timezone.utc) - parse_utc(last)).total_seconds() / 3600
     except ValueError:
         return warn(src, f"unparseable last_cron_fire: {last!r}")
-    # Crons run Mon-Fri only, so raw age is the wrong measure (a normal weekend
+    # last_cron_fire tracks the full Mon-Fri runs. LEA-only dispatches update
+    # last_dispatch without probing Viada. Raw age is misleading (a normal weekend
     # gap is ~62h, while a MISSED FRIDAY is only ~34h and must not hide behind a
     # weekend allowance — that is exactly what happened 2026-07-24). Instead:
     # find the most recent business day whose cron window has already passed;
@@ -610,9 +611,10 @@ def check_scheduler(now):
                   f"worker/wrangler.toml and redeploy to force re-registration (that revived "
                   f"it on 2026-07-17).")
     disp = h.get("last_dispatch") or {}
-    if disp.get("status") not in (None, 204):
-        warn(src, f"last GitHub dispatch returned {disp.get('status')} {disp.get('error') or ''} — "
-                  f"GH_TOKEN may be expired/revoked.")
+    if disp.get("status") not in (None, 200, 204):
+        warn(src, f"last GitHub dispatch ({disp.get('source') or 'unknown'}) returned "
+                  f"{disp.get('status')} {disp.get('error') or ''}. Check workflow inputs "
+                  f"and dispatch permissions.")
 
 
 def check_price_engine(now):

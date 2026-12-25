@@ -66,7 +66,7 @@ const VIADA_HEADERS = {
 };
 
 // Fire the price workflow and record the outcome (see /health). `source` says
-// which trigger asked — cron or the traffic dead-man — for diagnosability.
+// whether this is a full check, an hourly LEA check or a visitor fallback.
 async function dispatchPriceRun(env, source) {
   const rec = { ts: new Date().toISOString(), source, status: null, error: null };
   try {
@@ -83,10 +83,12 @@ async function dispatchPriceRun(env, source) {
             "Content-Type": "application/json",
             "User-Agent": "fuelis-cron-worker",
           },
-          body: JSON.stringify({ ref: "main" }),
+          body: JSON.stringify(source === "cron-lea"
+            ? { ref: "main", inputs: { lea_only: true } }
+            : { ref: "main" }),
         },
       );
-      rec.status = r.status;   // 204 = accepted; 401/403 = token dead
+      rec.status = r.status;   // GitHub returns 204 or 200 with run details.
     }
   } catch (e) {
     rec.error = String(e && e.message || e).slice(0, 120);
@@ -636,11 +638,7 @@ export default {
     return json({ error: "not found" }, 404);
   },
 
-  // Cron trigger (see wrangler.toml): GitHub's own scheduler has been dropping
-  // most of its slots (2026-07-08/09: hour-plus gaps straight across LEA's 10:00
-  // publication), so Cloudflare — whose crons fire reliably — pokes the price
-  // workflow via workflow_dispatch instead. The workflow's concurrency group +
-  // no-change commit skip make redundant pokes free.
+  // Dispatch independently of GitHub's scheduled events, which can run late.
   async scheduled(event, env, ctx) {
     // WEEKDAY GATE LIVES HERE, NOT IN THE CRON EXPRESSION.
     //
@@ -656,12 +654,18 @@ export default {
     // "revival lever" never revived anything; Friday, a LEA PUBLISH DAY, simply
     // had no Cloudflare cron at all, while Sunday ran ~27 times for nothing.
     //
-    // So the cron expressions no longer carry a day field (they fire every day)
-    // and the weekday decision is made here, where getUTCDay() is unambiguously
-    // 0=Sunday. Correct under either numbering, and it cannot silently drift
-    // again. LEA does not publish on weekends.
-    const dow = new Date(event.scheduledTime || Date.now()).getUTCDay();
-    if (dow === 0 || dow === 6) return;
+    // Voluntary LEA reports arrive after the national window and on days off.
+    // Use the scheduled slot even if Cloudflare delivers the event late.
+    const slot = new Date(event.scheduledTime ?? Date.now());
+    const dow = slot.getUTCDay();
+    const hour = slot.getUTCHours();
+    const weekend = dow === 0 || dow === 6;
+    if (weekend || (hour >= 13 && hour <= 19)) {
+      if (hour >= 6 && hour <= 19 && slot.getUTCMinutes() === 0) {
+        ctx.waitUntil(dispatchPriceRun(env, "cron-lea"));
+      }
+      return;
+    }
 
     // Refresh the Viada promo-page KV cache BEFORE poking the workflow, so the
     // run that this poke triggers already finds today's pages in /proxy/viada.

@@ -51,7 +51,7 @@ simple = { limit = 30, period = 60 }
 # — silently had no Cloudflare cron for weeks, while Sunday ran ~27 times for
 # nothing. Nothing was ever broken; the day field was.
 crons = [
-  "0 4,5 * * *",         # 07:00, 08:00 LT (early — Orlen wholesale posts before LEA)
-  "*/15 6-11 * * *",     # every 15 min: 09:00–14:59 LT summer AND 08:00–13:59 LT winter — season-proof
-  "0 12,22 * * *",       # 15:00 LT + 01:00 LT (next day)
+  "0 4,5 * * *",         # Early weekday checks for ORLEN
+  "*/15 6-11 * * *",     # Full checks on weekdays, hourly LEA only at weekends
+  "0 12-19,22 * * *",    # Full at 12 and 22 UTC weekdays, hourly LEA through 19 UTC
 ]

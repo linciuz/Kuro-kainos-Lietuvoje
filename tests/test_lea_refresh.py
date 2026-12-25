@@ -2,11 +2,14 @@
 import datetime as dt
 import gzip
 import hashlib
+import io
 import json
 from email.utils import format_datetime
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -42,6 +45,31 @@ def read(path):
 
 def keyed(stations):
     return {(s["network"], s["address"], s["municipality"]): s for s in stations}
+
+
+class ScheduleTests(unittest.TestCase):
+    def test_worker_and_workflow_agree_on_lea_only_slots(self):
+        config = tomllib.loads((ROOT / "worker/wrangler.toml").read_text(encoding="utf-8"))
+        self.assertCountEqual(config["triggers"]["crons"], [
+            "0 4,5 * * *", "*/15 6-11 * * *", "0 12-19,22 * * *",
+        ])
+        workflow = (ROOT / ".github/workflows/update-prices.yml").read_text(encoding="utf-8")
+        self.assertIn("inputs.lea_only == true", workflow)
+        for schedule in ("23 13-19 * * 1-5", "23 6-19 * * 0,6"):
+            self.assertIn(f'- cron: "{schedule}"', workflow)
+            self.assertIn(f"github.event.schedule == '{schedule}'", workflow)
+        subprocess.run(["node", str(ROOT / "tests/test_price_schedule.js")], check=True)
+
+    def test_github_dispatch_accepts_both_success_responses_and_flags_rejection(self):
+        for status in (200, 204, 422):
+            payload = {"last_cron_fire": "2026-12-25T12:00:46.254Z",
+                       "last_dispatch": {"status": status, "source": "cron-lea"}}
+            with self.subTest(status=status), patch.object(gate.sources, "WARNINGS", []), \
+                    patch("urllib.request.urlopen", return_value=io.BytesIO(json.dumps(payload).encode())):
+                gate.sources.check_scheduler(NOW.astimezone(gate.sources.VILNIUS))
+                self.assertEqual(len(gate.sources.WARNINGS), int(status == 422))
+                if status == 422:
+                    self.assertIn("422", gate.sources.WARNINGS[0])
 
 
 class RefreshTests(unittest.TestCase):
