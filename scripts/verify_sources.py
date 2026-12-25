@@ -723,7 +723,9 @@ def check_history(now):
     if not isinstance(h, list) or not h:
         return fail(src, "history array missing/empty")
     try:
-        if dt.date.fromisoformat(last) > now.date():
+        last = h[-1]["date"]
+        last_d = dt.date.fromisoformat(last)
+        if last_d > now.date():
             return fail(src, "future date in price history")
         missing = history_gaps(h)
     except (KeyError, ValueError, TypeError):
@@ -731,7 +733,6 @@ def check_history(now):
     if missing:
         warn(src, f"{len(missing)} missing business day(s) in price history, first {missing[0]}. "
                   "The full refresh checks the LEA workbook for complete missing days.")
-    last = h[-1].get("date")
     if last != s_updated:
         fail(src, f"history last entry {last} != published stations date {s_updated} — "
                   f"today's snapshot was never appended (trend chart silently frozen).")
@@ -750,10 +751,6 @@ def check_history(now):
     # (Fri run, last publish Mon: 3 business days behind, calendar gap only 4).
     # check_stations stays the primary detector (red at 13:00 on the FIRST
     # missed publication); this is the redundant backstop behind it.
-    try:
-        last_d = dt.date.fromisoformat(last)
-    except (TypeError, ValueError):
-        return fail(src, f"history last date unparseable: {last!r}")
     gap, probe = 0, now.date()
     while probe > last_d and gap < 30:
         probe = prev_business_day(probe)
