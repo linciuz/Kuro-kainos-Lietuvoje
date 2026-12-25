@@ -2,10 +2,10 @@ name: Fuelis logic regressions
 
 on:
   pull_request:
-    paths: ["app.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", ".github/workflows/logic-tests.yml"]
+    paths: ["app.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", "worker/**", ".github/workflows/logic-tests.yml", ".github/workflows/update-prices.yml"]
   push:
     branches: [main, "codex/**"]
-    paths: ["app.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", ".github/workflows/logic-tests.yml"]
+    paths: ["app.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", "worker/**", ".github/workflows/logic-tests.yml", ".github/workflows/update-prices.yml"]
 
 permissions:
   contents: read

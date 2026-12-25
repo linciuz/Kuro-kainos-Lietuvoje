@@ -7,23 +7,8 @@ name: Update prices (frequent)
 # Slots below use UTC. Lithuania is UTC+3 in summer, UTC+2 in winter.
 on:
   schedule:
-    # 2026-07-25: the Cloudflare Worker cron is no longer treated as the SOLE
-    # primary. Delivery stopped twice in 8 days (07-17, and 07-23T22:00 -> 07-25,
-    # losing all of Friday) with every trigger still registered — re-deploying
-    # eventually revives it, but not immediately, so it cannot be the only layer.
-    # These GitHub slots are now a REAL layer, not a sparse dead-man: every 30 min across
-    # LEA's publish window in both DST regimes, at odd minutes to dodge GitHub's
-    # congested :00/:15/:30/:45 peaks. Two further layers back them up: the Worker's
-    # traffic dead-man (a visitor request pokes a run) and .github/poke.
-    # 2026-08-07: Cloudflare cron delivery died for the THIRD time (07-17,
-    # 07-23, and 08-06T22:00 -> silent for 11h), and this time pulling the
-    # revival lever (changing the schedule set + redeploying) did NOT bring it
-    # back within two hours. It cannot be trusted with the one window that
-    # matters, and until today GitHub's own slots started at 08:13 UTC =
-    # 11:13 LT — TWO HOURS AFTER LEA's ~10:00 LT publish. The publish window was
-    # covered only by Cloudflare's */15 and the traffic dead-man (which needs a
-    # visitor to show up and self-throttles to one poke per 30 min).
-    # These two hours are now covered by GitHub itself, depending on nobody:
+    # Keep GitHub's own checks offset from the Worker's quarter-hour calls.
+    # Either scheduler can be late, including during LEA's morning publication.
     - cron: "11,41 6,7 * * 1-5"         # every 30 min, 09:11–10:41 LT summer (08:11–09:41 winter)
     - cron: "13,43 8,9,10,11 * * 1-5"   # every 30 min, 11:13–14:43 LT summer (10:13–13:43 winter)
     - cron: "47 12 * * 1-5"             # 15:47 LT afternoon safety net
@@ -31,7 +16,13 @@ on:
     # on holidays. Extra hourly slots only poll LEA, not the other providers.
     - cron: "23 13-19 * * 1-5"
     - cron: "23 6-19 * * 0,6"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      lea_only:
+        description: Refresh only LEA station prices
+        type: boolean
+        required: false
+        default: false
   # Token-free manual trigger: committing any change to .github/poke starts a
   # price run via plain git push (workflow_dispatch needs an API token; this
   # doesn't). Added 2026-07-17 when BOTH schedulers went quiet overnight.
@@ -51,7 +42,7 @@ jobs:
   prices:
     runs-on: ubuntu-latest
     env:
-      LEA_ONLY: ${{ github.event.schedule == '23 13-19 * * 1-5' || github.event.schedule == '23 6-19 * * 0,6' }}
+      LEA_ONLY: ${{ inputs.lea_only == true || github.event.schedule == '23 13-19 * * 1-5' || github.event.schedule == '23 6-19 * * 0,6' }}
     steps:
       - uses: actions/checkout@v4
         with:
