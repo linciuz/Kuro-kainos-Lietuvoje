@@ -53,5 +53,5 @@ simple = { limit = 30, period = 60 }
 crons = [
   "0 4,5 * * *",         # Early weekday checks for ORLEN
   "*/15 6-11 * * *",     # Full checks on weekdays, hourly LEA only at weekends
-  "0 12-19,22 * * *",    # Full at 12 and 22 UTC weekdays, hourly LEA through 19 UTC
+  "0 12-22 * * *",       # Full at 12 and 22 UTC on weekdays, LEA only otherwise
 ]

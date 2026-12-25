@@ -61,8 +61,11 @@ pagal tą pačią vieno pranešimo per darbo dieną taisyklę.
 Kai šalies suvestinės dar nėra, taikomos tik naujesnės atskirų degalinių kainos.
 Turi sutapti įmonė, adresas ir savivaldybė. Tuščias įrašas ankstesnės kainos neištrina.
 Kiekvienos kuro rūšies laikas tikrinamas atskirai. Ankstesnės dienos šalies suvestinė
-ir kainų istorija lieka nepakeistos. Papildomos LEA patikros suplanuotos kas valandą
-13–19 val. UTC pirmadieniais–penktadieniais ir 6–19 val. UTC savaitgaliais.
+ir kainų istorija lieka nepakeistos. „Cloudflare“ kas valandą inicijuoja LEA patikrą
+13–22 val. UTC pirmadieniais–penktadieniais ir 6–22 val. UTC savaitgaliais.
+Darbo savaitės dienomis 22 val. UTC taip pat tikrinami kiti šaltiniai.
+Tais pačiais valandų intervalais „GitHub Actions“ numatyta atsarginė
+LEA patikra 23-ią kiekvienos valandos minutę.
 
 LEA portalas pateikia operatorių registruotas GPS koordinates. Jos ir tiesioginiai
 operatorių degalinių katalogai naudojami tikslesnėms vietoms; `geocode.py` yra atsarginis
