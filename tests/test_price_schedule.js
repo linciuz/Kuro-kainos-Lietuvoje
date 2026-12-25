@@ -23,10 +23,9 @@ test("full weekday checks and hourly LEA reports cover every day including Frida
         }},
     };
     const target = "https://api.github.com/repos/linciuz/Kuro-kainos-Lietuvoje/actions/workflows/update-prices.yml/dispatches";
-    const hours = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 22];
     for (let day = 21; day <= 27; ++day) { // Monday through Sunday, December 2026
         let full = 0, lea = 0;
-        for (const hour of hours) {
+        for (let hour = 4; hour <= 22; ++hour) {
             const minutes = hour >= 6 && hour < 12 ? [0, 15, 30, 45] : [0];
             for (const minute of minutes) {
                 posts.length = probes.length = outcomes.length = 0;
@@ -35,7 +34,7 @@ test("full weekday checks and hourly LEA reports cover every day including Frida
                 await worker.scheduled({scheduledTime}, env, {waitUntil: p => pending.push(p)});
                 await Promise.all(pending);
                 const weekend = day >= 26;
-                if (weekend && (minute || hour < 6 || hour === 22)) {
+                if (weekend && (minute || hour < 6)) {
                     assert.equal(posts.length + probes.length + outcomes.length, 0);
                     continue;
                 }
@@ -55,6 +54,6 @@ test("full weekday checks and hourly LEA reports cover every day including Frida
                 assert.equal(outcomes[0].status, 204);
             }
         }
-        assert.deepEqual([full, lea], day < 26 ? [28, 7] : [0, 14]);
+        assert.deepEqual([full, lea], day < 26 ? [28, 9] : [0, 17]);
     }
 });

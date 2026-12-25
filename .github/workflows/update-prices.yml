@@ -14,8 +14,9 @@ on:
     - cron: "47 12 * * 1-5"             # 15:47 LT afternoon safety net
     # LEA publishes voluntary station reports after the national window, even
     # on holidays. Extra hourly slots only poll LEA, not the other providers.
-    - cron: "23 13-19 * * 1-5"
-    - cron: "23 6-19 * * 0,6"
+    # Evening changes included a 21:55 UTC report on 2026-12-22.
+    - cron: "23 13-22 * * 1-5"
+    - cron: "23 6-22 * * 0,6"
   workflow_dispatch:
     inputs:
       lea_only:
@@ -42,7 +43,7 @@ jobs:
   prices:
     runs-on: ubuntu-latest
     env:
-      LEA_ONLY: ${{ inputs.lea_only == true || github.event.schedule == '23 13-19 * * 1-5' || github.event.schedule == '23 6-19 * * 0,6' }}
+      LEA_ONLY: ${{ inputs.lea_only == true || github.event.schedule == '23 13-22 * * 1-5' || github.event.schedule == '23 6-22 * * 0,6' }}
     steps:
       - uses: actions/checkout@v4
         with:

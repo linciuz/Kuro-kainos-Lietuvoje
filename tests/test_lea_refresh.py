@@ -51,11 +51,11 @@ class ScheduleTests(unittest.TestCase):
     def test_worker_and_workflow_agree_on_lea_only_slots(self):
         config = tomllib.loads((ROOT / "worker/wrangler.toml").read_text(encoding="utf-8"))
         self.assertCountEqual(config["triggers"]["crons"], [
-            "0 4,5 * * *", "*/15 6-11 * * *", "0 12-19,22 * * *",
+            "0 4,5 * * *", "*/15 6-11 * * *", "0 12-22 * * *",
         ])
         workflow = (ROOT / ".github/workflows/update-prices.yml").read_text(encoding="utf-8")
         self.assertIn("inputs.lea_only == true", workflow)
-        for schedule in ("23 13-19 * * 1-5", "23 6-19 * * 0,6"):
+        for schedule in ("23 13-22 * * 1-5", "23 6-22 * * 0,6"):
             self.assertIn(f'- cron: "{schedule}"', workflow)
             self.assertIn(f"github.event.schedule == '{schedule}'", workflow)
         subprocess.run(["node", str(ROOT / "tests/test_price_schedule.js")], check=True)

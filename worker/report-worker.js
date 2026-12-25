@@ -660,8 +660,9 @@ export default {
     const dow = slot.getUTCDay();
     const hour = slot.getUTCHours();
     const weekend = dow === 0 || dow === 6;
-    if (weekend || (hour >= 13 && hour <= 19)) {
-      if (hour >= 6 && hour <= 19 && slot.getUTCMinutes() === 0) {
+    // The full weekday check at 22 UTC also captures late evening prices.
+    if (weekend || (hour >= 13 && hour < 22)) {
+      if (hour >= 6 && hour <= 22 && slot.getUTCMinutes() === 0) {
         ctx.waitUntil(dispatchPriceRun(env, "cron-lea"));
       }
       return;
