@@ -172,6 +172,29 @@ class HistoryTests(unittest.TestCase):
             self.assertEqual(self.trend.read_bytes(), before)
         self.get.assert_not_called()
 
+    def test_published_history_gate_checks_the_actual_latest_entry(self):
+        data = json.loads((ROOT / "data/price_history.json").read_bytes())
+        stations = json.loads((ROOT / "data/stations.json").read_bytes())
+        when = dt.datetime.fromisoformat(stations["updated"]).replace(tzinfo=verify_sources.VILNIUS)
+        with patch.object(verify_sources, "FAILURES", []), patch.object(verify_sources, "WARNINGS", []), \
+                patch.object(verify_sources, "load", side_effect=[data, stations] * 2):
+            verify_sources.check_history(when)
+            self.assertEqual(verify_sources.FAILURES, [])
+            verify_sources.check_history(when - dt.timedelta(days=1))
+            self.assertTrue(any("future date" in f for f in verify_sources.FAILURES))
+
+    def test_history_gate_flags_gaps_and_rejects_bad_dates(self):
+        data = {"history": [{"date": "2026-06-19"}, {"date": "2026-06-23"}]}
+        stations = {"updated": "2026-06-23"}
+        with patch.object(verify_sources, "FAILURES", []), patch.object(verify_sources, "WARNINGS", []), \
+                patch.object(verify_sources, "load", side_effect=[data, stations] * 2):
+            verify_sources.check_history(dt.datetime(2026, 6, 23))
+            self.assertEqual(verify_sources.FAILURES, [])
+            self.assertTrue(any("2026-06-22" in w for w in verify_sources.WARNINGS))
+            data["history"][-1] = {}
+            verify_sources.check_history(dt.datetime(2026, 6, 23))
+            self.assertTrue(any("invalid" in f for f in verify_sources.FAILURES))
+
     def test_job_does_not_repeat_failed_workbook_request(self):
         self.get.side_effect = RuntimeError("archive unavailable")
         with self.assertRaises(RuntimeError):
