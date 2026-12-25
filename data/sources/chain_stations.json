@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-25T12:38:42Z",
-  "last_success_utc": "2026-12-25T12:38:40Z",
+  "generated": "2026-12-25T19:27:45Z",
+  "last_success_utc": "2026-12-25T19:27:43Z",
   "chains_live": 3,
-  "chains_via_lea": 0,
+  "chains_via_lea": 2,
   "count": 501,
   "networks": [
     "Baltic Petroleum",
@@ -13,10 +13,10 @@
   ],
   "source_health": {
     "Baltic Petroleum": {
-      "mode": "cached",
+      "mode": "lea",
       "last_success_utc": "2026-12-17T11:22:06Z",
-      "lea_checked_utc": "2026-12-23T19:42:16Z",
-      "lea_submitted_utc": "2026-12-23T11:04:07Z",
+      "lea_checked_utc": "2026-12-25T19:27:35Z",
+      "lea_submitted_utc": "2026-12-25T08:00:00Z",
       "lea_count": 94,
       "lea_exact": 74,
       "lea_added": 0,
@@ -25,24 +25,24 @@
     },
     "Emsi": {
       "mode": "direct",
-      "last_success_utc": "2026-12-25T12:38:38Z",
+      "last_success_utc": "2026-12-25T19:27:40Z",
       "count": 81
     },
     "Neste": {
       "mode": "direct",
-      "last_success_utc": "2026-12-25T12:38:39Z",
+      "last_success_utc": "2026-12-25T19:27:42Z",
       "count": 86
     },
     "Circle K": {
       "mode": "direct",
-      "last_success_utc": "2026-12-25T12:38:40Z",
+      "last_success_utc": "2026-12-25T19:27:43Z",
       "count": 96
     },
     "Viada": {
-      "mode": "cached",
+      "mode": "lea",
       "last_success_utc": "2026-12-17T11:22:09Z",
-      "lea_checked_utc": "2026-12-23T19:42:16Z",
-      "lea_submitted_utc": "2026-12-23T17:45:14Z",
+      "lea_checked_utc": "2026-12-25T19:27:35Z",
+      "lea_submitted_utc": "2026-12-25T16:57:14Z",
       "lea_count": 140,
       "lea_exact": 132,
       "lea_added": 0,
