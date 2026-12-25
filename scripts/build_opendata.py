@@ -346,7 +346,7 @@ stabilia, dokumentuota schema, kad juos galėtum tiesiog <code>fetch</code>-inti
 <tr><td class="ep"><a href="{SITE}/api/summary.json">/api/summary.json</a></td><td>Šalies vidurkiai + pigiausia degalinė kiekvienam kurui. <strong>Pradėk nuo šito</strong> — botams ir valdikliams to paprastai užtenka.</td><td>~1 KB</td></tr>
 <tr><td class="ep"><a href="{SITE}/api/prices.json">/api/prices.json</a></td><td>Visos degalinės: tinklas, adresas, savivaldybė, koordinatės, trys kainos, atnaujinimo laikas.</td><td>~{max(1, n * 230 // 1024)} KB</td></tr>
 <tr><td class="ep"><a href="{SITE}/api/prices.csv">/api/prices.csv</a></td><td>Tas pats CSV — „Excel“, „Google Sheets“, R, pandas.</td><td>~{max(1, n * 130 // 1024)} KB</td></tr>
-<tr><td class="ep"><a href="{SITE}/api/history.json">/api/history.json</a></td><td>Dienos šalies min./vid./maks. nuo 2026-04-08 — grafikams ir tendencijoms.</td><td>~30 KB</td></tr>
+<tr><td class="ep"><a href="{SITE}/api/history.json">/api/history.json</a></td><td>Dienos šalies min./vid./maks. nuo 2026-04-08 — grafikams ir tendencijoms.</td><td>{sz('api/history.json')}</td></tr>
 <tr><td class="ep"><a href="{SITE}/feed.xml">/feed.xml</a></td><td>RSS: kasdienė kainų santrauka.</td><td>—</td></tr>
 </table>
 <p>Visi failai atiduodami su <code>Access-Control-Allow-Origin: *</code>, tad juos gali kviesti tiesiai iš naršyklės.</p>

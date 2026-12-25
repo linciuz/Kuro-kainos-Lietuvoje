@@ -699,6 +699,20 @@ def check_portal(now):
             warn(src, msg + f" Snapshot taken {lt:%H:%M} LT, outside the business-day deadline.")
 
 
+def history_gaps(history):
+    """Missing business days inside the retained trend, never a not-yet-due day."""
+    dates = [dt.date.fromisoformat(h["date"]) for h in history]
+    if sorted(set(dates)) != dates:
+        raise ValueError("Duplicate or unordered price history")
+    missing = []
+    for left, right in zip(dates, dates[1:]):
+        day = prev_business_day(right)
+        while day > left:
+            missing.append(day)
+            day = prev_business_day(day)
+    return sorted(missing)
+
+
 def check_history(now):
     src = "history"
     try:
@@ -708,6 +722,15 @@ def check_history(now):
         return fail(src, f"unreadable price_history/stations json: {type(e).__name__}: {e}")
     if not isinstance(h, list) or not h:
         return fail(src, "history array missing/empty")
+    try:
+        if dt.date.fromisoformat(last) > now.date():
+            return fail(src, "future date in price history")
+        missing = history_gaps(h)
+    except (KeyError, ValueError, TypeError):
+        return fail(src, "invalid, unordered or duplicate dates in price history")
+    if missing:
+        warn(src, f"{len(missing)} missing business day(s) in price history, first {missing[0]}. "
+                  "The full refresh checks the LEA workbook for complete missing days.")
     last = h[-1].get("date")
     if last != s_updated:
         fail(src, f"history last entry {last} != published stations date {s_updated} — "

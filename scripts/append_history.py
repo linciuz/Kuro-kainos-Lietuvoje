@@ -8,9 +8,29 @@ keeps ~1 year. Run after fetch_prices.py.
 
 import json
 import os
+from pathlib import Path
 
 STATIONS = os.path.join("data", "stations.json")
 HIST = os.path.join("data", "price_history.json")
+
+
+def read_history():
+    try:
+        with open(HIST, encoding="utf-8") as source:
+            history = json.load(source)["history"]
+    except FileNotFoundError:
+        return []
+    if not isinstance(history, list):
+        raise ValueError("Invalid price history. Refusing to replace it.")
+    return history
+
+
+def write_history(history):
+    history.sort(key=lambda h: h["date"])
+    path = Path(HIST)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"history": history[-400:]}, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def main():
@@ -29,21 +49,13 @@ def main():
         if s:
             entry[f] = {"min": s.get("min"), "avg": s.get("avg"), "max": s.get("max")}
 
-    try:
-        with open(HIST, encoding="utf-8") as source:
-            prev = json.load(source).get("history", [])
-        if not isinstance(prev, list):
-            prev = []
-    except (FileNotFoundError, json.JSONDecodeError):
-        prev = []
-
-    hist = [h for h in prev if h.get("date") != date]   # replace same-day
+    previous = read_history()
+    if previous and previous[-1]["date"] > date:
+        raise ValueError("Refusing to append a stale price snapshot")
+    hist = [h for h in previous if h["date"] != date]
     hist.append(entry)
-    hist.sort(key=lambda h: h.get("date", ""))
-    hist = hist[-400:]                                  # ~1 year
-    with open(HIST, "w", encoding="utf-8") as handle:
-        json.dump({"history": hist}, handle, ensure_ascii=False, indent=2)
-    print(f"[ok] price history: {len(hist)} day(s), latest {date}")
+    write_history(hist)
+    print(f"[ok] price history: {min(len(hist), 400)} day(s), latest {date}")
 
 
 if __name__ == "__main__":

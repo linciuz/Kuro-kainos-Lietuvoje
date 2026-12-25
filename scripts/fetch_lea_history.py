@@ -1,127 +1,124 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Backfill data/price_history.json with LEA's OWN historical national prices.
+"""Fill only gaps between recorded Lithuanian business days.
 
-The ena.lt Power BI report carries a `degalu_kainos_senos` ("old prices") table
-with a real per-station daily history (Data + Degalų tipas + Kaina) going back
-to when LEA launched the portal (2026-04-08). We aggregate it to the daily
-national min/avg/max per fuel — the exact shape append_history.py accumulates
-going forward — and MERGE it in (only dates not already present, so today's
-retail snapshots are never overwritten). Verified: these are retail prices
-(April diesel avg €2.30 → June €1.87), consistent with the live history's basis,
-NOT the pre-tax figure the wide `degalu_kainos.Kaina` sometimes shows.
-
-Idempotent: re-running just re-adds the same historical days, deduped.
-Reuses fetch_lea_powerbi.py for the resource-key scrape + host/ids.
+The old Power BI history table stopped at 2026-06-10. The LEA workbook
+contains 10:00 prices, never a replacement for observed intraday reports.
 """
 
-import datetime
-import gzip
-import json
+import datetime as dt
 import os
-import sys
-import urllib.request
+import re
+from html import unescape
+from html.parser import HTMLParser
+from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import fetch_lea_powerbi as pbi   # resource_key(), _get, PBI_HOST, DATASET_ID, REPORT_ID, MODEL_ID, UA, _CTX
+import requests
 
-for _s in (sys.stdout, sys.stderr):
-    try:
-        _s.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
-
-OUT = os.path.join("data", "price_history.json")
-FUEL_MAP = {"95 benzinas": "petrol95", "Dyzelinas": "diesel", "SND": "lpg"}
+import append_history
+import fetch_prices
+import lea_archive
+from verify_sources import history_gaps, now_vilnius
 
 
-def _post(url, body, hdr):
-    req = urllib.request.Request(url, data=body, headers=hdr)
-    with urllib.request.urlopen(req, timeout=120, context=pbi._CTX) as r:
-        raw = r.read()
-    return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
+class Calendar(HTMLParser):
+    """Map dated buttons in the LEA archive to their own news releases."""
+
+    def __init__(self, content):
+        super().__init__()
+        self.link = None
+        self.urls = {}
+        self.feed(content.decode("utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href") or ""
+            self.link = ("https://www.ena.lt/" + href.lstrip("/")
+                         if re.fullmatch(r"/?Naujiena/[a-zA-Z0-9_-]+/?", href) else None)
+
+    def handle_data(self, text):
+        day = text.strip()
+        if self.link and re.fullmatch(r"20\d\d-\d\d-\d\d", day):
+            if self.urls.setdefault(day, self.link) != self.link:
+                raise ValueError("conflicting LEA release links")
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.link = None
 
 
-def fetch_history():
-    rk = pbi.resource_key()
-    hdr = {"User-Agent": pbi.UA, "Content-Type": "application/json;charset=UTF-8",
-           "X-PowerBI-ResourceKey": rk, "Origin": "https://app.powerbi.com",
-           "Referer": "https://app.powerbi.com/", "Accept-Encoding": "gzip"}
+def release_summary(content, day):
+    """Use only the current day's three explicit price ranges and averages."""
+    text = " ".join(unescape(re.sub(r"<[^>]+>", " ", content.decode("utf-8"))).split())
+    if re.findall(r"\b20\d\d \d\d \d\d\b", text) != [day.strftime("%Y %m %d")]:
+        raise ValueError("wrong or ambiguous LEA release date")
+    price = r"(\d,\d{1,3}) Eur/l"
+    summary = {}
+    for label, fuel in (("benzino", "petrol95"), ("dyzelino", "diesel"), ("SND", "lpg")):
+        matches = re.findall(
+            rf"\b{label} kainos [^.!?]{{1,70}}svyravo nuo {price} iki {price}, "
+            rf"o vidutinė {label} kaina (?:sudarė|siekė|buvo) {price}", text, re.I)
+        if len(matches) != 1:
+            raise ValueError(f"missing or ambiguous {fuel} range")
+        low, high, avg = (float(x.replace(",", ".")) for x in matches[0])
+        if not 0.3 < low <= avg <= high < 3.5:
+            raise ValueError(f"invalid {fuel} range")
+        summary[fuel] = {"min": low, "avg": avg, "max": high}
+    return summary
 
-    def col(prop, name):
-        return {"Column": {"Expression": {"SourceRef": {"Source": "d"}}, "Property": prop}, "Name": name}
 
-    def agg(prop, name, fn):
-        return {"Aggregation": {"Expression": {"Column": {"Expression": {"SourceRef": {"Source": "d"}},
-                "Property": prop}}, "Function": fn}, "Name": name}   # 3=Min 1=Avg 4=Max
+def recover(days, today):
+    """Keep only requested dates and validate each complete day independently."""
+    batches = {d: [] for d in days}
+    for day, row in lea_archive._rows(lea_archive.workbook(), today):
+        if day in batches:
+            if len(batches[day]) >= 10000:
+                raise ValueError("too many rows for one LEA archive day")
+            batches[day].append(row)
 
-    q = {"version": "1.0.0", "queries": [{"Query": {"Commands": [{"SemanticQueryDataShapeCommand": {
-        "Query": {"Version": 2, "From": [{"Name": "d", "Entity": "degalu_kainos_senos", "Type": 0}],
-            "Select": [col("Data", "data"), col("Degalų tipas", "tipas"),
-                       agg("Kaina", "mn", 3), agg("Kaina", "av", 1), agg("Kaina", "mx", 4)]},
-        "Binding": {"Primary": {"Groupings": [{"Projections": [0, 1, 2, 3, 4]}]},
-                    "DataReduction": {"DataVolume": 6, "Primary": {"Window": {"Count": 30000}}}, "Version": 1}}}]},
-        "CacheKey": "", "QueryId": "",
-        "ApplicationContext": {"DatasetId": pbi.DATASET_ID, "Sources": [{"ReportId": pbi.REPORT_ID}]}}],
-        "cancelQueries": [], "modelId": pbi.MODEL_ID}
-
-    resp = _post(pbi.PBI_HOST + "/public/reports/querydata?synchronous=true", json.dumps(q).encode(), hdr)
-    d = json.loads(resp)["results"][0]["result"]["data"]["dsr"]["DS"][0]
-    fuel_dict = d.get("ValueDicts", {}).get("D0", [])
-    dm0 = d["PH"][0]["DM0"]
-
-    # Decode: 5 group columns (date, fuelIdx, min, avg, max); R bitmask carries
-    # the previous value for an unchanged column (the date repeats per fuel).
-    prev = [None] * 5
-    by_date = {}
-    for row in dm0:
-        R = row.get("R", 0)
-        C = row.get("C", [])
-        ci = 0
-        cur = []
-        for i in range(5):
-            if R & (1 << i):
-                cur.append(prev[i])
-            else:
-                cur.append(C[ci]); ci += 1
-        prev = cur
-        date = (datetime.datetime(1970, 1, 1) + datetime.timedelta(milliseconds=cur[0])).date().isoformat()
-        fuel = FUEL_MAP.get(fuel_dict[cur[1]] if isinstance(cur[1], int) and cur[1] < len(fuel_dict) else "")
-        if not fuel:
-            continue
-        by_date.setdefault(date, {})[fuel] = {
-            "min": round(float(cur[2]), 3), "avg": round(float(cur[3]), 3), "max": round(float(cur[4]), 3)}
-    return by_date
+    with requests.Session() as session:
+        cache = os.getenv("LEA_JOB_WORKBOOK")
+        index = (Path(cache).with_suffix(".html").read_bytes() if cache
+                 else lea_archive._get(session, lea_archive.ARCHIVE_PAGE))
+        links = Calendar(index).urls
+        requests_left = 5
+        for day, rows in sorted(batches.items(), reverse=True):
+            try:
+                stations = lea_archive._stations(rows)
+                lea_archive._check_coverage(stations)
+                url = links.get(day.isoformat())
+                if not url:
+                    raise ValueError("dated release not listed")
+                if not requests_left:
+                    print("::warning::Further LEA history checks deferred to the next full run")
+                    break
+                requests_left -= 1
+                reported = release_summary(lea_archive._get(session, url), day)
+                computed = fetch_prices.summarize(stations)
+                if any(computed[f][k] != v for f, stats in reported.items() for k, v in stats.items()):
+                    raise ValueError("workbook and daily release disagree")
+            except ValueError as exc:
+                print(f"::warning::LEA history {day} left unchanged ({exc})")
+                continue
+            except RuntimeError as exc:
+                print(f"::warning::Stopping LEA history checks after {exc}")
+                break
+            yield {"date": day.isoformat(), **reported}
 
 
 def main():
-    by_date = fetch_history()
-    if not by_date:
-        print("[warn] no historical rows decoded — leaving price_history.json unchanged")
+    history = append_history.read_history()
+    today = now_vilnius().date()
+    if history and dt.date.fromisoformat(history[-1]["date"]) > today:
+        raise ValueError("Future price history date")
+    gaps = history_gaps(history)
+    if not gaps:
+        print("[history] No gaps between published dates. Skipping archive download.")
         return
-    try:
-        doc = json.load(open(OUT, encoding="utf-8"))
-        hist = doc.get("history", [])
-    except (FileNotFoundError, json.JSONDecodeError):
-        doc, hist = {}, []
-
-    have = {h["date"] for h in hist}
-    added = 0
-    for date in sorted(by_date):
-        if date in have:
-            continue
-        entry = {"date": date}
-        entry.update(by_date[date])
-        hist.append(entry)
-        added += 1
-
-    hist.sort(key=lambda h: h["date"])
-    doc["history"] = hist
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(doc, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    span = f"{hist[0]['date']} → {hist[-1]['date']}" if hist else "empty"
-    print(f"[ok] backfilled {added} historical day(s); price_history.json now {len(hist)} days ({span})")
+    added = list(recover(gaps, today))
+    if added:
+        append_history.write_history(history + added)
+        print("[history] Restored LEA morning summaries for", ", ".join(d["date"] for d in added))
 
 
 if __name__ == "__main__":

@@ -2,10 +2,13 @@
 
 import datetime as dt
 import gzip
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -14,6 +17,9 @@ from openpyxl import Workbook
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import lea_archive as archive
+import append_history
+import fetch_lea_history as history
+import verify_sources
 
 # Excerpts from the DK-2026 workbook on 2026-12-16. The Mažeikiai rows
 # occur twice in that day's snapshot, with exactly the same prices.
@@ -102,3 +108,92 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "redirect"):
             archive._get(session, archive.ARCHIVE_PAGE)
         session.get.assert_called_once()
+
+
+class HistoryTests(unittest.TestCase):
+    # Dated values from www.ena.lt/Naujiena/ndk-20260622/ and ndk-20260623/.
+    # The workbook disagrees on June 22 LPG. The following day agrees.
+    calendar = (b'<a href="Naujiena/ndk-20260622/"><button>2026-06-22</button></a>'
+                b'<a href="Naujiena/ndk-20260623"><button>2026-06-23</button></a>')
+    fuel_values = {
+        22: (("1,56", "1,839", "1,676"), ("1,659", "1,94", "1,757"), ("0,68", "0,959", "0,793")),
+        23: (("1,569", "1,829", "1,720"), ("1,679", "1,94", "1,808"), ("0,68", "0,959", "0,799")),
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        fixture = ROOT / "tests/fixtures/lea-morning-20260622-23.json.gz"
+        raw = gzip.decompress(fixture.read_bytes())
+        if hashlib.sha256(raw).hexdigest() != "5d5e64fce44fa6ddd6c18cd8a135951a0c60ca49683d53772db25817929919f4":
+            raise AssertionError("LEA archive fixture changed")
+        cls.content = workbook([(*r[:-1], dt.datetime.fromisoformat(r[-1])) for r in json.loads(raw)])
+
+    def setUp(self):
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.trend = tmp / "history.json"
+        self.enterContext(patch.object(append_history, "HIST", self.trend))
+        self.enterContext(patch.dict(os.environ, {"LEA_JOB_WORKBOOK": str(tmp / "lea.xlsx")}))
+        self.get = self.enterContext(patch.object(archive, "_get"))
+
+    def release(self, day):
+        parts = [f"2026&nbsp;06&nbsp;{day}"]
+        for label, (low, high, avg) in zip(("Benzino", "Dyzelino", "SND"), self.fuel_values[day]):
+            parts.append(f"{label} kainos degalinėse rytą svyravo nuo {low} Eur/l iki {high} Eur/l, "
+                         f"o vidutinė {label} kaina siekė {avg} Eur/l.")
+        return "<br/>".join(parts).encode()
+
+    def test_recover_only_missing_consistent_days_reusing_the_price_download(self):
+        self.get.side_effect = [
+            b'<a href="/dk-pr-pr-duomenys/">',
+            self.calendar + b'<a href="https://ltenergagen.sharepoint.com/:x:/book">',
+            self.content, self.release(23), self.release(22),
+        ]
+        existing = [{"date": "2026-06-19"}, {"date": "2026-06-25"}]
+        append_history.write_history(existing)
+        self.assertEqual(archive.latest()[1], "2026-06-23")
+        with patch("builtins.print") as log:
+            history.main()
+        self.assertTrue(any("workbook and daily release disagree" in str(c) for c in log.call_args_list))
+        self.assertEqual(self.get.call_count, 5)
+        restored = append_history.read_history()
+        self.assertEqual([restored[0], restored[-1]], existing)
+        self.assertEqual(len(restored), 3)
+        self.assertEqual(restored[1]["date"], "2026-06-23")
+        self.assertEqual(restored[1]["diesel"], {"avg": 1.808, "max": 1.94, "min": 1.679})
+        self.assertEqual(verify_sources.history_gaps(restored), [dt.date(2026, 6, 22)])
+
+    def test_no_download_on_complete_trend_including_weekends_and_lt_holidays(self):
+        for dates in [("2026-06-19", "2026-06-22", "2026-06-23", "2026-06-25"),
+                      ("2026-12-23", "2026-12-28")]:
+            append_history.write_history([{"date": d} for d in dates])
+            before = self.trend.read_bytes()
+            with patch.object(history, "now_vilnius", return_value=dt.datetime(2026, 12, 28, 13)):
+                history.main()
+            self.assertEqual(self.trend.read_bytes(), before)
+        self.get.assert_not_called()
+
+    def test_job_does_not_repeat_failed_workbook_request(self):
+        self.get.side_effect = RuntimeError("archive unavailable")
+        with self.assertRaises(RuntimeError):
+            archive.latest()
+        with self.assertRaisesRegex(RuntimeError, "already unavailable"):
+            archive.workbook()
+        self.get.assert_called_once()
+
+    def test_wrong_date_ambiguous_summary_and_external_urls_rejected(self):
+        day = dt.date(2026, 6, 23)
+        with self.assertRaisesRegex(ValueError, "date"):
+            history.release_summary(self.release(22), day)
+        with self.assertRaisesRegex(ValueError, "ambiguous"):
+            history.release_summary(self.release(23) + self.release(23).split(b"<br/>", 1)[1], day)
+        self.assertFalse(history.Calendar(self.calendar.replace(b"Naujiena/", b"https://example.org/")).urls)
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            history.Calendar(self.calendar.replace(b"2026-06-23", b"2026-06-22"))
+
+    def test_invalid_history_is_preserved_instead_of_truncated(self):
+        for original in (b'{', b'{"history":null}', b'{"history":[{"date":"2026-06-23"},{"date":"2026-06-22"}]}'):
+            self.trend.write_bytes(original)
+            with self.assertRaises(ValueError):
+                history.main()
+            self.assertEqual(self.trend.read_bytes(), original)
+        self.get.assert_not_called()
