@@ -223,7 +223,7 @@ def source_html(rows):
     return text
 
 
-def row_source_html(station):
+def row_source_html(station, fuel=None):
     source = station.get("price_src")
     if source == "saurida":
         label, url = "Saurida", SAURIDA
@@ -232,7 +232,7 @@ def row_source_html(station):
     else:
         label, url = "Šaltinis nenurodytas", None
     shown = f'<a href="{url}" target="_blank" rel="noopener">{label}</a>' if url else label
-    stamp = station.get("price_updated")
+    stamp = (station.get("fuel_updated") or {}).get(fuel, station.get("price_updated"))
     if stamp:
         try:
             recorded = dt.datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
@@ -268,7 +268,7 @@ def rankings_html(rows, muni=""):
             continue
         table_rows = "".join(
             f'<tr><td>{esc(r.get("network"))}</td><td>{station_address_html(r)}</td>'
-            f'<td class="n lo">{fmt(r[fuel])}</td><td>{row_source_html(r)}</td></tr>'
+            f'<td class="n lo">{fmt(r[fuel])}</td><td>{row_source_html(r, fuel)}</td></tr>'
             for r in cheapest)
         blocks.append(
             f'<section id="{fuel}"><h3>{label}: mažiausios pateiktos kainos</h3>'
@@ -547,7 +547,7 @@ def main():
     # entries we plot on the map. The municipality pages already got this right
     # via priced_rows(); the homepage meta did not, and it's the one line
     # search results and link previews actually quote.
-    refresh_index_html(d.get("summary") or {}, updated, len(priced_rows(stations)))
+    refresh_index_html(d.get("publication_summary") or d.get("summary") or {}, updated, len(priced_rows(stations)))
     # Sitemap LAST: page_lastmods() hashes the files on disk, so index.html must
     # already be rewritten or its hash would be one build stale every run.
     open("sitemap.xml", "w", encoding="utf-8", newline="\n").write(

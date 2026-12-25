@@ -46,6 +46,11 @@ def workbook(rows):
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_non_excel_response_is_rejected(self):
+        with patch.object(archive, "_download", return_value=b"<html>"):
+            with self.assertRaisesRegex(ValueError, "non-Excel"):
+                archive.latest()
+
     def test_only_final_day_with_exact_duplicates_and_unreported_fuels(self):
         rows = ROWS + ROWS[3:6]
         with patch.object(archive, "_check_coverage") as coverage:

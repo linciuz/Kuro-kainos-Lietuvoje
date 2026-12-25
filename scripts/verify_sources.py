@@ -627,7 +627,8 @@ def check_price_engine(now):
                          "older fetch_prices? (expected after a rollback)")
     srcs = d.get("sources") or []
     # A healthy public map is enough. An unneeded workbook is not polled.
-    dead = [x for x in srcs if not x.get("ok") and not x.get("retired")]
+    dead = [x for x in srcs if not x.get("ok") and not x.get("retired")
+            and not (x.get("source") == "portal" and "reports_applied" in d)]
     alive = [x for x in srcs if x.get("ok")]
     if len(alive) <= 1 and dead:
         warn(src, f"running on a single price channel — {', '.join(x['source'] for x in dead)} "
@@ -643,6 +644,18 @@ def check_price_engine(now):
 def check_portal(now):
     """Check the official coordinates and coverage from the accepted public map."""
     src = "lea_portal"
+    try:
+        since = load("data/_price_source_debug.json").get("map_unavailable_since_utc")
+        if since and now - parse_utc(since) > dt.timedelta(minutes=GRACE_MINUTES):
+            fail(src, "LEA map unavailable for over 45 minutes. Intraday updates may be missing.")
+    except (OSError, AttributeError, ValueError, TypeError):
+        pass  # The independent snapshot age and station deadline checks still apply.
+    if os.path.exists(LEA_OBSERVATION):
+        try:
+            if load(LEA_OBSERVATION)["processing_failed"]:
+                fail(src, "failed to publish usable LEA data. See the price refresh step.")
+        except (OSError, KeyError, TypeError, ValueError):
+            fail(src, "unreadable LEA observation for this run.")
     try:
         d = load("data/sources/lea_portal.json")
         gen = parse_utc(d["generated"])
@@ -673,19 +686,17 @@ def check_portal(now):
     # weekend false alarm already fixed in verify_freshness.py, and it follows
     # the cutoff convention used by check_oil/check_electricity above.
     if share < 50:
-        msg = (f"portal price coverage {share:.0f}% (<50%) — the engine is leaning on the "
-               f"spreadsheet alone; check the portal API. (94% is the healthy steady "
-               f"state since 2026-07-28.)")
+        msg = (f"portal price coverage {share:.0f}% (<50%). "
+               "Individual quotes alone cannot establish a full national publication.")
         # Judge by WHEN THE SNAPSHOT WAS TAKEN, not when this gate happens to run.
         lt = gen.astimezone(VILNIUS)
-        if is_business_day(gen.date()) and lt.hour >= 13:
+        if is_business_day(lt.date()) and lt.hour >= 13:
             # Sampled past 13:00 LT on a business day — three hours after LEA's
             # ~10:00 publication, so a low reading then is genuinely degraded.
             fail(src, msg + f" Snapshot taken {lt:%H:%M} LT on a business day, well "
                             f"after LEA publishes — not the pre-publication dip.")
         else:
-            warn(src, msg + f" Snapshot taken {lt:%H:%M} LT, before the day's "
-                            f"submissions land — this is the normal dip, not a fault.")
+            warn(src, msg + f" Snapshot taken {lt:%H:%M} LT, outside the business-day deadline.")
 
 
 def check_history(now):
@@ -789,6 +800,11 @@ def run_all_checks(now):
     recorded a failure fingerprint for a condition the gate considered healthy
     and could burn an episode's only alarm. Never duplicate this list."""
     check_stations(now)
+    check_portal(now)
+    check_price_engine(now)
+    check_history(now)
+    if os.environ.get("LEA_ONLY") == "true":
+        return
     check_viada(now)
     check_neste(now)
     # stated_lag_bd=1: Circle K bumps its page's own date only when prices
@@ -803,9 +819,6 @@ def run_all_checks(now):
     check_ev(now)
     check_chain(now)
     check_saurida(now)
-    check_portal(now)
-    check_price_engine(now)
-    check_history(now)
     check_scheduler(now)
 
 
@@ -841,12 +854,13 @@ def main():
 # stays outside data/ and belongs only to the current run.
 ALARM_STATE = os.path.join("data", "_alarm_state.json")
 GATE_VERDICT = "_gate_verdict.json"
+LEA_OBSERVATION = os.path.join(os.environ.get("RUNNER_TEMP", "."), "_lea_observation.json")
 GAP_MARKER = os.path.join("data", "_lea_gap.json")
 GRACE_MINUTES = 45
 
 
 def overdue_lea_date(now):
-    """The self-heal pass records a confirmed gap after retrying LEA."""
+    """The refresh records a confirmed gap against this run's observed publication."""
     try:
         g = load(GAP_MARKER)
         if now - parse_utc(g["first_seen_utc"]) > dt.timedelta(minutes=GRACE_MINUTES):

@@ -3,9 +3,9 @@
 """Use LEA's live station map, falling back to its official morning workbook.
 
 The map supplies per-fuel Vilnius timestamps. The annual workbook has one
-10:00 snapshot per business day and no intraday updates. Never fill gaps in
-one day's map with a different day's prices. Power BI adds registry entries
-only. A newer verified Saurida price can still supersede the LEA quote.
+10:00 snapshot per business day and no intraday updates. A full publication
+replaces the previous day. Until then, individual later LEA reports can
+update exact station/fuel matches without changing the publication date.
 """
 
 import datetime as dt
@@ -65,12 +65,12 @@ def _result(name, ok, stations=None, date=None, error=None):
 
 # ------------------------------------------------------------------ sources --
 
-def from_portal():
+def from_portal(*, allow_partial=False):
     """Fetch prices without writing files, including unpriced stations for the map."""
     import fetch_prices as fp
     rows = portal.fetch_rows()
     date = portal.publication_date(rows)
-    if not date:
+    if not date and not allow_partial:
         raise RuntimeError("no full dated LEA publication")
     st = {}
     for r in rows:
@@ -95,7 +95,9 @@ def from_portal():
             ts = _parse_ts(r.get("submitted_at"))
             if ts:
                 s["_ts"][fuel] = ts
-    result = _result("portal", True, list(st.values()), date)
+    result = _result("portal", bool(date), list(st.values()), date)
+    if not date:
+        result["partial"] = True
     result["rows"] = rows
     return result
 
@@ -161,6 +163,11 @@ def merge(results):
             local = ts.astimezone(VILNIUS)
             s["price_updated"] = local.replace(microsecond=0).isoformat()
             s["price_src"] = newest[1]
+            if len({stamp for stamp, _ in stamps}) > 1:
+                s["fuel_updated"] = {
+                    f: prov[k, f][0].astimezone(VILNIUS).isoformat(timespec="seconds")
+                    for f in FUELS if (k, f) in prov
+                }
             # INTRADAY = this RECORD carries a stamp later than the day's
             # official 10:00 snapshot. NOTE (measured 2026-08-02): submitted_at
             # is "record last touched", NOT "operator submitted a new price" —
@@ -284,6 +291,7 @@ def saurida_overlay(stations):
             touched = True
         if touched:
             s.pop("no_price", None)
+            s.pop("fuel_updated", None)
             s["price_updated"] = stamp
             s["price_src"] = "saurida"
             s.pop("price_intraday", None)   # not an LEA record stamp; wording differs
@@ -294,37 +302,120 @@ def saurida_overlay(stations):
     return applied
 
 
-def poll_lea():
-    """Do not download the entire annual workbook while the map is current."""
+def poll_lea(committed=None):
+    """The morning workbook cannot improve a current intraday publication."""
     results = []
     for name, fn in (("portal", from_portal), ("sharepoint", from_sharepoint)):
         try:
-            r = fn()
-            print(f"[engine] {name}: OK, date {r['date']}, {len(r['stations'])} stations")
+            r = fn(allow_partial=True) if name == "portal" else fn()
+            if r["ok"]:
+                print(f"[engine] {name}: OK, date {r['date']}, {len(r['stations'])} stations")
+            else:
+                print("[engine] LEA map has individual reports only")
         except Exception as e:
             r = _result(name, False, error=f"{type(e).__name__}: {e}")
             if name == "portal":
-                print("::warning::LEA public map failed. Checking the daily archive for a usable publication.")
+                print("::warning::LEA public map failed. Retaining last good prices unless a newer workbook is available.")
             print(f"[engine] {name}: FAILED — {r['error']}")
         results.append(r)
-        if name == "portal" and not needs_archive(r["date"]):
+        if name == "portal" and not needs_archive(max(r["date"] or "", committed or "")):
             break
 
     return results
 
 
-def resolve(results=None):
+def apply_reports(stations, reports, publication):
+    """Apply newer, individually dated quotes to exact station and fuel matches."""
+    incoming = {(s["network"], s["address"], s["municipality"]): s for s in reports}
+    accepted = 0
+    now = _now_utc()
+    for station in stations:
+        row = incoming.get((station["network"], station["address"], station["municipality"]))
+        if not row:
+            continue
+        stamps = {f: station.get("fuel_updated", {}).get(f, station.get("price_updated"))
+                  for f in FUELS if station.get(f) is not None}
+        updates = {}
+        for fuel in FUELS:
+            if row.get(fuel) is None:
+                continue
+            if "_ts" in row:
+                instant = row["_ts"].get(fuel)
+            else:
+                # Replaying previously published LEA prices over a delayed map.
+                # A fuel removed from LEA's catalogue must stay removed.
+                if row.get("price_src") != "portal" or fuel not in station["fuels"]:
+                    continue
+                instant = _parse_ts(row.get("fuel_updated", {}).get(fuel, row.get("price_updated")))
+            if not instant or instant > now:
+                continue
+            local = instant.astimezone(VILNIUS)
+            if local.date().isoformat() < publication:
+                continue
+            previous = _parse_ts(stamps.get(fuel))
+            if previous and instant <= previous:
+                continue
+            updates[fuel] = local.isoformat(timespec="seconds")
+        if station.get("price_src") == "saurida" and stamps.keys() - updates.keys():
+            continue  # never relabel a retained operator price as a map quote
+        for fuel, timestamp in updates.items():
+            station[fuel] = row[fuel]
+            if fuel not in station["fuels"]:
+                station["fuels"].append(fuel)
+            stamps[fuel] = timestamp
+            accepted += 1
+        if updates:
+            latest = max((t for t in stamps.values() if t), key=_parse_ts)
+            station.update(price_src="portal", price_updated=latest)
+            station.pop("no_price", None)
+            if len(set(stamps.values())) > 1:
+                station["fuel_updated"] = stamps
+            else:
+                station.pop("fuel_updated", None)
+            station.pop("price_time", None)
+            station.pop("price_intraday", None)
+            if latest[:10] > publication or latest[11:19] > "10:00:00":
+                station.update(price_intraday=True, price_time=latest[11:16])
+    return accepted
+
+
+def resolve(results=None, previous=None):
     """Use one complete LEA publication. Prefer the live map on equal dates."""
     if results is None:
         results = poll_lea()
     ok = [r for r in results if r["ok"]]
-    if not ok:
+    report = results[0]
+    partial = report["source"] == "portal" and not report["ok"] and bool(report.get("rows"))
+    best = max(ok, key=lambda r: r["date"], default=None)
+    if partial and previous and (not best or previous["updated"] >= best["date"]):
+        best = {"source": "retained", "date": previous["updated"]}
+        stations = previous["stations"]
+    elif best:
+        stations = merge([best])
+    else:
         raise RuntimeError("every price source failed")
-    best = max(ok, key=lambda r: r["date"])
-    stations = merge([best])
+    import fetch_prices as fp
+    publication_summary = None
+    if best["source"] != "retained" and previous and previous.get("stations"):
+        # A cached full list may arrive after a newer intraday update. Only
+        # timestamps on or after the publication date can survive the merge.
+        original_summary = fp.summarize(stations)
+        preserved = apply_reports(stations, previous["stations"], best["date"])
+        if preserved:
+            print(f"[engine] kept {preserved} newer LEA quotes over delayed data")
+            if any((s.get("price_updated") or "")[:10] > best["date"] for s in stations):
+                publication_summary = original_summary
+    if partial:
+        if best["source"] == "retained":
+            publication_summary = previous.get("publication_summary") or previous["summary"]
+        elif not publication_summary:
+            publication_summary = fp.summarize(stations)
+        accepted = apply_reports(stations, report["stations"], best["date"])
+        print(f"[engine] accepted {accepted} newer station/fuel reports over {best['date']}")
     # Applied AFTER the LEA merge and only where it is strictly newer, so LEA
     # stays the default and the operator's own page only wins when it is ahead.
-    saurida_served = saurida_overlay(stations)
+    if best["source"] != "retained":
+        saurida_overlay(stations)
     priced = [s for s in stations if any(s.get(f) is not None for f in FUELS)]
     if len(priced) < 400:
         raise RuntimeError(f"merged result has only {len(priced)} priced stations")
@@ -338,11 +429,15 @@ def resolve(results=None):
         "resolved_utc": _now_utc().replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "winner_counts": by_src,
         "selected": best["source"],
-        "saurida_served": saurida_served,
-        "sources": [{k: r.get(k) for k in ("source", "ok", "date", "error",
-                                                   "retired", "fetched_utc")}
+        "saurida_served": by_src.get("saurida", 0),
+        "sources": [{k: r[k] for k in ("source", "ok", "date", "error",
+                                      "retired", "fetched_utc", "partial") if k in r}
                     for r in results],
     }
+    if partial:
+        meta["reports_applied"] = accepted
+    if publication_summary:
+        meta["publication_summary"] = publication_summary
     print(f"[engine] merged {len(stations)} stations ({len(priced)} priced), "
           f"date {updated}, winners: {by_src}")
     return stations, updated, meta

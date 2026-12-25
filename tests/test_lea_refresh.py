@@ -1,0 +1,260 @@
+"""Replay LEA's national map and the partial 2026-12-25 12:00:51 UTC response."""
+import datetime as dt
+import gzip
+import hashlib
+import json
+from email.utils import format_datetime
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import append_history
+import build_opendata
+import build_pages
+import fetch_lea_portal as portal
+import fetch_prices as prices
+import lea_archive
+import price_engine as engine
+import verify_freshness as gate
+
+NOW = dt.datetime.fromisoformat("2026-12-25T12:00:51Z")
+DAY = "2026-12-16"
+
+
+def response(status, content=b"", retry=None):
+    r = requests.Response()
+    r.status_code = status
+    r._content = content
+    if retry is not None:
+        r.headers["Retry-After"] = retry
+    return r
+
+
+def read(path):
+    return json.loads(Path(path).read_bytes())
+
+
+def keyed(stations):
+    return {(s["network"], s["address"], s["municipality"]): s for s in stations}
+
+
+class RefreshTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        def capture(day):
+            path = ROOT / f"tests/fixtures/lea-public-202612{day}.json.gz"
+            return gzip.decompress(path.read_bytes())
+        cls.full = capture(16)
+        cls.holiday = capture(25)
+        if hashlib.sha256(cls.holiday).hexdigest() != "62a85e741c481545becf17a0dbfaddf8a0c74ba1bb49a51a8f3698603e13d86e":
+            raise AssertionError("LEA holiday fixture changed")
+        with patch.object(portal, "_download", return_value=json.loads(cls.full)):
+            cls.base = engine.from_portal()
+
+    def setUp(self):
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.stations = tmp / "stations.json"
+        for module, name, path in (
+            (prices, "OUT_PATH", self.stations), (gate, "STATIONS", self.stations),
+            (append_history, "STATIONS", self.stations), (append_history, "HIST", tmp / "history.json"),
+            (prices, "DEBUG_PATH", tmp / "debug.json"), (portal, "OUT", tmp / "map.json"),
+            (portal, "COOLDOWN", tmp / "retry.json"), (gate, "GAP_MARKER", tmp / "gap.json"),
+            (gate, "OBSERVATION", tmp / "observation.json"),
+            (gate.sources, "GATE_VERDICT", tmp / "verdict.json"),
+            (gate.sources, "LEA_OBSERVATION", tmp / "observation.json"),
+        ):
+            self.enterContext(patch.object(module, name, path))
+        self.get = self.enterContext(patch.object(portal.requests, "get"))
+        self.sleep = self.enterContext(patch.object(portal.time, "sleep"))
+        self.archive = self.enterContext(patch.object(lea_archive, "latest", side_effect=ValueError("offline")))
+        self.clock = self.enterContext(patch.object(engine, "_now_utc", return_value=NOW))
+        self.enterContext(patch.object(engine, "saurida_overlay", return_value=0))
+
+    def test_one_map_for_full_price_coordinates_and_post_commit_verification(self):
+        self.clock.return_value = dt.datetime.fromisoformat("2026-12-16T09:15:06Z")
+        self.get.return_value = response(200, self.full)
+        self.assertEqual(gate.refresh(), 0)
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.assertEqual(read(self.stations)["updated"], DAY)
+        self.assertEqual(read(portal.OUT)["count"], 759)
+        self.get.assert_called_once()
+        self.archive.assert_not_called()
+        self.sleep.assert_not_called()
+
+    def test_clustered_triggers_reuse_without_redating_or_skipping_a_due_day(self):
+        self.clock.return_value = dt.datetime.fromisoformat("2026-12-16T09:15:06Z")
+        self.get.return_value = response(200, self.full)
+        gate.refresh(reuse_recent=True)
+        snapshot = read(portal.OUT)
+        snapshot["generated"] = self.clock.return_value.isoformat()
+        portal.OUT.write_text(json.dumps(snapshot))
+        before = portal.OUT.read_bytes(), self.stations.read_bytes()
+        self.clock.return_value += dt.timedelta(minutes=4)
+        self.assertEqual(gate.refresh(reuse_recent=True), 0)
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.get.assert_called_once()
+        self.assertEqual(before, (portal.OUT.read_bytes(), self.stations.read_bytes()))
+        self.assertFalse(gate.recent_map("2026-12-15"))
+        gate._note_gap("2026-12-17", DAY)
+        self.assertFalse(gate.recent_map(DAY))
+        gate._clear_gap()
+        self.clock.return_value += dt.timedelta(minutes=1)
+        self.assertFalse(gate.recent_map(DAY))
+
+    def test_single_retry_then_recovery(self):
+        for first, delay in ((response(429, retry="12"), 12), (response(429), 60),
+                             (response(503, retry="5"), 5), (requests.Timeout(), 30)):
+            with self.subTest(delay=delay):
+                self.get.reset_mock()
+                self.sleep.reset_mock()
+                self.get.side_effect = [first, response(200, self.full)]
+                self.assertEqual(engine.from_portal()["date"], DAY)
+                self.assertEqual(self.get.call_count, 2)
+                self.sleep.assert_called_once_with(delay)
+                self.assertFalse(portal.COOLDOWN.exists())
+        date = format_datetime(NOW + dt.timedelta(seconds=47), usegmt=True)
+        self.assertEqual(portal._retry_seconds(date, NOW), 47)
+        self.assertEqual(portal._retry_seconds("bad value", NOW), 60)
+
+    def test_long_cooldown_skips_another_run_and_uses_workbook_if_due(self):
+        self.get.return_value = response(429, retry="900")
+        self.archive.side_effect = None
+        self.archive.return_value = self.base["stations"], DAY
+        self.assertEqual(gate.refresh(), 0)
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.assertEqual(read(self.stations)["price_engine"]["selected"], "sharepoint")
+        self.assertFalse(portal.OUT.exists())
+        self.archive.assert_called_once()
+        self.sleep.assert_not_called()
+        self.assertTrue(portal.COOLDOWN.exists())
+        with self.assertRaisesRegex(RuntimeError, "Retry-After"):
+            portal.fetch_rows()
+        self.get.assert_called_once()
+        portal.COOLDOWN.write_text(json.dumps({"until": "2026-01-01T00:00:00Z"}))
+        self.get.return_value = response(200, self.full)
+        self.assertEqual(engine.from_portal()["date"], DAY)
+        self.assertFalse(portal.COOLDOWN.exists())
+
+    def test_repeated_429_and_failed_archive_leave_prices_and_map_unchanged(self):
+        prices.main([self.base])
+        before = self.stations.read_bytes(), portal.OUT.read_bytes()
+        self.get.side_effect = [response(429, retry="7"), response(429, retry="300")]
+        with self.assertRaises(SystemExit):
+            gate.refresh()
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.assertEqual(self.get.call_count, 2)
+        self.sleep.assert_called_once_with(7)
+        self.archive.assert_called_once()
+        self.assertTrue(portal.COOLDOWN.exists())
+        self.assertEqual(before, (self.stations.read_bytes(), portal.OUT.read_bytes()))
+        self.assertIn("429", read(prices.DEBUG_PATH)["sources"][0]["error"])
+        since = read(prices.DEBUG_PATH)["map_unavailable_since_utc"]
+        with self.assertRaises(SystemExit):
+            gate.refresh()
+        self.assertEqual(self.get.call_count, 2)  # cooldown also covers the next job
+        self.assertEqual(read(prices.DEBUG_PATH)["map_unavailable_since_utc"], since)
+        def diagnostics(path):
+            return read(prices.DEBUG_PATH if "debug" in str(path) else portal.OUT)
+        with patch.object(gate.sources, "load", side_effect=diagnostics), \
+                patch.object(gate.sources, "FAILURES", []), patch.object(gate.sources, "WARNINGS", []), \
+                patch.object(gate.sources, "LEA_OBSERVATION", self.stations.with_name("none")):
+            first = gate.sources.parse_utc(since)
+            gate.sources.check_portal(first + dt.timedelta(minutes=45))
+            self.assertEqual(gate.sources.FAILURES, [])
+            gate.sources.check_portal(first + dt.timedelta(minutes=46))
+            self.assertEqual(len(gate.sources.FAILURES), 1)
+            self.assertIn("Intraday updates", gate.sources.FAILURES[0])
+        prices.main([self.base])
+        self.assertNotIn("map_unavailable_since_utc", read(prices.DEBUG_PATH))
+
+    def test_lea_only_refresh_keeps_the_daily_gate_without_polling_other_providers(self):
+        with patch.dict(gate.os.environ, {"LEA_ONLY": "true"}), \
+                patch.object(gate.sources, "check_portal") as check_map, \
+                patch.object(gate.sources, "check_stations") as check_prices, \
+                patch.object(gate.sources, "check_history") as check_history, \
+                patch.object(gate.sources, "check_price_engine"), \
+                patch.object(gate.sources, "check_viada") as other, \
+                patch.object(gate.sources, "check_scheduler") as network:
+            gate.sources.run_all_checks(NOW)
+            for check in (check_map, check_prices, check_history):
+                check.assert_called_once_with(NOW)
+            other.assert_not_called()
+            network.assert_not_called()
+
+    def test_partial_exact_matches_preserve_nulls_dates_and_national_history(self):
+        prices.main([self.base])
+        append_history.main()
+        history = read(append_history.HIST)
+        before = read(self.stations)
+        old = keyed(before["stations"])
+        self.get.return_value = response(200, self.holiday)
+        gate.refresh()
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.get.assert_called_once()
+        self.archive.assert_called_once()  # Dec 16 is older than the required Dec 23
+        after = read(self.stations)
+        current = keyed(after["stations"])
+        self.assertEqual(current.keys(), old.keys())
+        self.assertEqual(after["updated"], DAY)
+        self.assertEqual(after["publication_summary"], before["summary"])
+        self.assertEqual(read(portal.OUT)["priced"], 256)
+        self.assertFalse(gate.GAP_MARKER.exists())
+        matched = unmatched = 0
+        for row in json.loads(self.holiday)["data"]:
+            key = row["company"]["name"].strip(), row["address"].strip(), row["municipality"].strip()
+            for code, fuel in portal.FUELS.items():
+                quote = row["prices"].get(code) or {}
+                if key not in old:
+                    unmatched += int(quote.get("price") is not None)
+                    continue
+                s = current[key]
+                if quote.get("price") is None:
+                    self.assertEqual(s.get(fuel), old[key].get(fuel))
+                    continue
+                matched += 1
+                self.assertEqual(s[fuel], quote["price"])
+                stamp = s.get("fuel_updated", {}).get(fuel, s["price_updated"])
+                self.assertEqual(engine._parse_ts(stamp), engine._parse_ts(portal._timestamp(quote["submitted_at"])))
+        self.assertEqual((matched, unmatched), (731, 1))  # one different operator/address since Dec 16
+        self.assertEqual(after["price_engine"]["reports_applied"], matched)
+        append_history.main()
+        self.assertEqual(read(append_history.HIST), history)
+        mixed = next(s for s in current.values() if s.get("fuel_updated") and s["price_updated"].startswith("2026-12-25"))
+        self.assertEqual(build_opendata.public_rows([mixed])[0]["fuel_updated"], mixed["fuel_updated"])
+        for f, stamp in mixed["fuel_updated"].items():
+            self.assertIn(stamp, build_pages.row_source_html(mixed, f))
+        gate.refresh()
+        self.assertEqual(read(self.stations)["stations"], after["stations"])
+        prices.main([self.base])  # delayed full map cannot overwrite newer reports
+        delayed = keyed(read(self.stations)["stations"])
+        for key, station in current.items():
+            for fuel in engine.FUELS:
+                if fuel in old[key]["fuels"]:
+                    self.assertEqual(delayed[key][fuel], station[fuel])
+
+    def test_current_publication_skips_archive_and_cannot_mask_processing_error(self):
+        prices.main([self.base])
+        current = read(self.stations)
+        current["updated"] = "2026-12-23"
+        self.stations.write_text(json.dumps(current), encoding="utf-8")
+        self.get.return_value = response(200, self.holiday)
+        gate.refresh()
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.archive.assert_not_called()
+        self.get.assert_called_once()
+        with patch.object(prices, "main", side_effect=OSError("write failed")), self.assertRaises(OSError):
+            gate.refresh()
+        self.assertEqual(gate.check_only(recorded=True), 1)
+        with patch.object(gate.sources, "FAILURES", []), patch.object(gate.sources, "WARNINGS", []):
+            gate.sources.check_portal(gate.sources.now_vilnius())
+            self.assertTrue(any("failed to publish usable LEA data" in m for m in gate.sources.FAILURES))
+        gate.sources.GATE_VERDICT.write_text("{}")
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        gate.OBSERVATION.unlink()
+        self.assertEqual(gate.check_only(recorded=True), 1)

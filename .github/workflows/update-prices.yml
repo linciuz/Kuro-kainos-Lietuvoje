@@ -27,6 +27,10 @@ on:
     - cron: "11,41 6,7 * * 1-5"         # every 30 min, 09:11–10:41 LT summer (08:11–09:41 winter)
     - cron: "13,43 8,9,10,11 * * 1-5"   # every 30 min, 11:13–14:43 LT summer (10:13–13:43 winter)
     - cron: "47 12 * * 1-5"             # 15:47 LT afternoon safety net
+    # LEA publishes voluntary station reports after the national window, even
+    # on holidays. Extra hourly slots only poll LEA, not the other providers.
+    - cron: "23 13-19 * * 1-5"
+    - cron: "23 6-19 * * 0,6"
   workflow_dispatch: {}
   # Token-free manual trigger: committing any change to .github/poke starts a
   # price run via plain git push (workflow_dispatch needs an API token; this
@@ -46,21 +50,22 @@ concurrency:
 jobs:
   prices:
     runs-on: ubuntu-latest
+    env:
+      LEA_ONLY: ${{ github.event.schedule == '23 13-19 * * 1-5' || github.event.schedule == '23 6-19 * * 0,6' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A queued run must see the latest prices and any Retry-After left by its predecessor.
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
 
-      # Public LEA map and coordinates. Only use the annual workbook if needed.
-      - name: Fetch LEA prices
-        run: python scripts/fetch_prices.py || echo "LEA fetch failed (non-fatal) — keeping last prices"
-      # Ground-truth guard: re-check the LIVE ena.lt listing and, if we're behind
-      # the newest published file, re-fetch to self-heal a stale-page race.
-      # Non-fatal here — the post-commit gate is what alerts on a real miss.
-      - name: Freshness self-heal (re-fetch if behind LEA)
-        run: python scripts/verify_freshness.py || echo "freshness self-heal warning (non-fatal)"
+      # One observed publication for prices, coordinates and both date checks.
+      - name: Refresh LEA prices and check publication date
+        run: python scripts/verify_freshness.py --reuse-recent || echo "::warning::LEA refresh failed, keeping last good prices"
+
       - name: Snapshot daily national price for the history trend
         run: python scripts/append_history.py || echo "history snapshot failed (non-fatal)"
       - name: Re-add full station list (price-less registry stations, from committed cache)
@@ -70,24 +75,32 @@ jobs:
       - name: Snap onto exact chain coords (uses last daily directory)
         run: python scripts/merge_chain_coords.py || echo "merge failed (non-fatal)"
       - name: Circle K live prices
+        if: env.LEA_ONLY != 'true'
         run: python scripts/fetch_circlek.py || echo "Circle K failed (non-fatal)"
       - name: Circle K business fixed price (today-stamped reference)
+        if: env.LEA_ONLY != 'true'
         run: python scripts/fetch_circlek_business.py || echo "Circle K business failed (non-fatal)"
       - name: Orlen wholesale reference
+        if: env.LEA_ONLY != 'true'
         run: python scripts/fetch_orlen_wholesale.py || echo "Orlen failed (non-fatal)"
       - name: Viada Wednesday promo prices (Super trečiadieniai)
+        if: env.LEA_ONLY != 'true'
         env:
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: python scripts/fetch_viada_promos.py || echo "viada promos failed (non-fatal)"
       - name: Neste Nuolaidadienis (Wednesday discount)
+        if: env.LEA_ONLY != 'true'
         run: python scripts/fetch_neste_promo.py || echo "neste promo failed (non-fatal)"
       - name: Compare sources vs LEA -> discrepancies
         run: python scripts/compare.py || echo "compare failed (non-fatal)"
       - name: Brent oil price + weekly trend
+        if: env.LEA_ONLY != 'true'
         run: python scripts/fetch_oil.py || echo "oil failed (non-fatal)"
       - name: LT electricity market price
+        if: env.LEA_ONLY != 'true'
         run: python scripts/fetch_electricity.py || echo "electricity failed (non-fatal)"
       - name: Refresh EV prices when due (keep the full map check separate)
+        if: env.LEA_ONLY != 'true'
         run: timeout 90s python scripts/fetch_ev_chargers.py --prices-if-due || echo "::warning::EV price refresh failed, keeping previous data"
 
       # Public JSON/CSV endpoints + RSS + the documented open-data page. These
@@ -105,6 +118,7 @@ jobs:
       # because IndexNow queues crawls rather than fetching synchronously, and a
       # new price date re-announces every URL daily anyway.
       - name: Announce changed URLs via IndexNow
+        if: env.LEA_ONLY != 'true'
         run: python scripts/ping_indexnow.py || echo "indexnow ping failed (non-fatal)"
 
       # Decide red/green ONCE, pre-commit, so the alarm state and the decision
@@ -165,9 +179,9 @@ jobs:
             echo "::error::failed to publish updated data after 5 attempts"; exit 1
           fi
 
-      # Recheck LEA live. Replay alerts once per distinct source failure
+      # Recheck the observed LEA date. Replay alerts once per distinct source failure
       # each Lithuanian business day and logs repeats as warnings.
-      - name: Freshness gate (fail loudly if still behind LEA)
-        run: python scripts/verify_freshness.py --check-only
+      - name: Check published prices against this run's LEA observation
+        run: python scripts/verify_freshness.py --check-only --recorded
       - name: Source staleness gate (replays the pre-commit decision)
         run: python scripts/verify_sources.py --replay

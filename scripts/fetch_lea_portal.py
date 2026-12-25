@@ -3,9 +3,12 @@
 
 import datetime as dt
 import json
+import math
 import os
 import sys
+import time
 from collections import defaultdict
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -19,6 +22,56 @@ FUELS = {"benzinas_95": "petrol95", "dyzelinas": "diesel", "snd": "lpg"}
 LT_BBOX = (53.8, 56.5, 20.9, 26.9)
 VILNIUS = ZoneInfo("Europe/Vilnius")
 MIN_PUBLICATION_STATIONS = 400
+COOLDOWN = Path("data/_lea_retry.json")
+MAX_WAIT = 120
+
+
+def _retry_seconds(value, now):
+    """Retry-After may be delay seconds or an HTTP date."""
+    try:
+        if value and len(value.strip()) <= 10 and value.strip().isdigit():
+            return max(1, int(value))
+        return max(1, math.ceil((parsedate_to_datetime(value) - now).total_seconds()))
+    except (ValueError, TypeError, AttributeError, OverflowError):
+        return 60
+
+
+def _download():
+    """Respect LEA's cooldown even across scheduled runs. Retry at most once."""
+    try:
+        until = dt.datetime.fromisoformat(json.loads(COOLDOWN.read_bytes())["until"])
+        if until > dt.datetime.now(dt.timezone.utc):
+            raise RuntimeError(f"LEA Retry-After still active until {until.isoformat()}")
+        COOLDOWN.unlink(missing_ok=True)
+    except (FileNotFoundError, ValueError, TypeError, KeyError):
+        pass
+
+    for attempt in range(2):
+        try:
+            response = requests.get(API, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=45)
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt:
+                raise
+            print("::warning::LEA connection interrupted. Retrying once in 30s.")
+            time.sleep(30)
+            continue
+        print(f"[portal] request {attempt + 1}: HTTP {response.status_code}, "
+              f"remaining {response.headers.get('X-RateLimit-Remaining', '?')}/"
+              f"{response.headers.get('X-RateLimit-Limit', '?')}")
+        if response.status_code not in (429, 502, 503, 504):
+            response.raise_for_status()
+            return response.json()
+        now = dt.datetime.now(dt.timezone.utc)
+        delay = _retry_seconds(response.headers.get("Retry-After"), now)
+        print(f"::warning::LEA HTTP {response.status_code}. Waiting at least {delay}s "
+              "before another map request.")
+        if attempt or delay > MAX_WAIT:
+            until = now + dt.timedelta(seconds=delay)
+            COOLDOWN.parent.mkdir(parents=True, exist_ok=True)
+            COOLDOWN.write_text(json.dumps({"until": until.isoformat()}), encoding="utf-8")
+            response.raise_for_status()
+            raise RuntimeError(f"LEA HTTP {response.status_code}")
+        time.sleep(delay)
 
 
 def _timestamp(value):
@@ -35,9 +88,7 @@ def _timestamp(value):
 
 def fetch_rows():
     """Unpack declared fuels, retaining a location-only row for empty listings."""
-    response = requests.get(API, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=45)
-    response.raise_for_status()
-    payload = response.json()
+    payload = _download()
     stations = payload["data"]
     if (not isinstance(stations, list) or len(stations) < 500 or payload.get("next_page_url")
             or (payload.get("links") or {}).get("next")

@@ -2053,7 +2053,8 @@ function reportFor(s) {
     const r = REPORTS[stationKey(s)];
     const rep = r && r[fuelType];
     if (!rep) return null;
-    const officialTs = DATA.updated ? Date.parse(DATA.updated) : 0;
+    const recorded = s.fuel_updated?.[fuelType] || s.price_updated;
+    const officialTs = Math.max(Date.parse(DATA.updated) || 0, Date.parse(recorded) || 0);
     return rep.ts > officialTs ? rep : null;
 }
 
@@ -2555,6 +2556,17 @@ function showMoreCards() {
     else btn.remove();
 }
 
+function stationPriceTime(s, fuel) {
+    if (s[fuel] == null || s.price_src === "saurida") return "";
+    const stamp = s.fuel_updated?.[fuel] || s.price_updated;
+    if (!stamp) return s.price_intraday ? s.price_time : "";
+    // On partial map days show the actual record date for both new and retained prices.
+    if (DATA.publication_summary || (DATA.updated && stamp.slice(0, 10) !== DATA.updated)) {
+        return stamp.slice(0, 16).replace("T", " ");
+    }
+    return s.price_intraday && stamp.slice(11, 19) > "10:00:00" ? stamp.slice(11, 16) : "";
+}
+
 function stationCardHtml(s, best, worst) {
     return ((s) => {
             const isBest = s[fuelType] != null && effPrice(s) === best;
@@ -2573,10 +2585,11 @@ function stationCardHtml(s, best, worst) {
             // LEA had them frozen for six days. The footer still credits LEA,
             // which is true for ~96% of stations — but claiming it for these
             // would be wrong, so they say where the number actually came from.
+            const recordTime = stationPriceTime(s, fuelType);
             const intraday = s.price_src === "saurida"
                 ? `<div class="intraday-line" title="${escAttr(t("price_operator_hint"))}">🏷️ ${esc(t("price_operator"))}</div>`
-                : s.price_intraday && s.price_time
-                ? `<div class="intraday-line" title="${escAttr(t("price_intraday_hint"))}">🕒 ${esc(t("price_intraday", { time: s.price_time }))}</div>`
+                : recordTime
+                ? `<div class="intraday-line" title="${recordTime.length > 5 ? "LEA" : escAttr(t("price_intraday_hint"))}">🕒 ${esc(t("price_intraday", { time: recordTime }))}</div>`
                 : "";
             const rep = reportFor(s);
             const repLine = rep ? `<div class="report-line">${t("report_line", { price: rep.price.toFixed(3), ago: agoTs(rep.ts) })}${rep.d ? ` <b class="rep-disc">${esc(t("report_with_discount"))}</b>` : ""}</div>` : "";
@@ -2678,6 +2691,8 @@ function renderMap() {
         const priceLine = p != null
             ? `<div class="popup-price">${t("fuel_" + fuelType)}: €${p.toFixed(3)}/L</div>`
             : `<div class="no-price-badge">${t("no_price")}</div>`;
+        const recordTime = stationPriceTime(s, fuelType);
+        const priceTime = recordTime ? `<div class="intraday-line">🕒 ${esc(t("price_intraday", { time: recordTime }))}</div>` : "";
         const plc = p != null ? loyaltyCents(s) : 0;
         const pVal = plc > 0 ? loyaltyPrice(p, plc) : 0;
         const pDisc = plc > 0 ? pVal.toFixed(3) : null;
@@ -2686,7 +2701,7 @@ function renderMap() {
             : "";
         const popup = `<div class="popup-name">${esc(s.network || t("station_default"))}</div>
             <div>${stationAddressHtml(s)}</div>
-            ${priceLine}${loyaltyPop}${dist}${approxNote}
+            ${priceLine}${priceTime}${loyaltyPop}${dist}${approxNote}
             ${fuelChips(s)}
             <div class="popup-nav">${navButtons(s)}</div>`;
         L.marker([s.lat, s.lon], { icon }).bindPopup(popup, { minWidth: 220 }).addTo(markersLayer);

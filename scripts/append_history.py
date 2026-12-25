@@ -14,9 +14,11 @@ HIST = os.path.join("data", "price_history.json")
 
 
 def main():
-    data = json.load(open(STATIONS, encoding="utf-8"))
+    with open(STATIONS, encoding="utf-8") as source:
+        data = json.load(source)
     date = data.get("updated")
-    summ = data.get("summary") or {}
+    # Later individual reports must not rewrite a prior day's national history.
+    summ = data.get("publication_summary") or data.get("summary") or {}
     if not date or not summ:
         print("[warn] no summary/date in stations.json — skipping history")
         return
@@ -28,7 +30,8 @@ def main():
             entry[f] = {"min": s.get("min"), "avg": s.get("avg"), "max": s.get("max")}
 
     try:
-        prev = json.load(open(HIST, encoding="utf-8")).get("history", [])
+        with open(HIST, encoding="utf-8") as source:
+            prev = json.load(source).get("history", [])
         if not isinstance(prev, list):
             prev = []
     except (FileNotFoundError, json.JSONDecodeError):
@@ -38,7 +41,8 @@ def main():
     hist.append(entry)
     hist.sort(key=lambda h: h.get("date", ""))
     hist = hist[-400:]                                  # ~1 year
-    json.dump({"history": hist}, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    with open(HIST, "w", encoding="utf-8") as handle:
+        json.dump({"history": hist}, handle, ensure_ascii=False, indent=2)
     print(f"[ok] price history: {len(hist)} day(s), latest {date}")
 
 

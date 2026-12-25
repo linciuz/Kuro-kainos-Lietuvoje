@@ -49,27 +49,46 @@ def committed_date():
         return ""
 
 
-def main():
+def main(results=None):
     source = "Lietuvos energetikos agentūra (ena.lt)"
     source_url = PAGE_URL
     # Diagnostics are committed (data/_price_source_debug.json) because the fetch
     # step is non-fatal and the Actions log API needs auth we do not have — that
     # combination once hid a 2-day outage behind green runs.
     import price_engine
+    committed = committed_date()
     dbg = {"checked_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")}
     stations = file_date = None
     engine_meta = None
     try:
-        results = price_engine.poll_lea()
-        stations, file_date, engine_meta = price_engine.resolve(results)
+        if results is None:
+            results = price_engine.poll_lea(committed)
+        dbg["sources"] = [{k: r.get(k) for k in ("source", "ok", "date", "error", "fetched_utc")}
+                          for r in results]
+        # A current workbook can mask a prolonged intraday outage.
+        if not results[0].get("rows"):
+            since = dbg["checked_utc"]
+            try:
+                with open(DEBUG_PATH, encoding="utf-8") as prior:
+                    since = json.load(prior).get("map_unavailable_since_utc") or since
+            except (OSError, ValueError, AttributeError):
+                pass
+            dbg["map_unavailable_since_utc"] = since
+        previous = None
+        if committed and (results[0].get("rows") or any(r["ok"] for r in results)):
+            with open(OUT_PATH, encoding="utf-8") as source_file:
+                previous = json.load(source_file)
+        stations, file_date, engine_meta = price_engine.resolve(results, previous)
         dbg.update(engine="ok", file_date=file_date,
                    stations=len(stations), winners=engine_meta.get("winner_counts"),
                    sources=engine_meta.get("sources"))
+        if "reports_applied" in engine_meta:
+            dbg["reports_applied"] = engine_meta["reports_applied"]
     except Exception as e:
         import traceback
         dbg.update(engine="FAILED", error=f"{type(e).__name__}: {e}",
                    trace=traceback.format_exc()[-700:])
-        print(f"[error] every price source failed ({type(e).__name__}: {e}) — "
+        print(f"[error] could not resolve prices ({type(e).__name__}: {e}) — "
               f"keeping the last good data.")
     try:
         os.makedirs(os.path.dirname(DEBUG_PATH), exist_ok=True)
@@ -81,7 +100,6 @@ def main():
         sys.exit(1)
 
     # A same-day workbook is a 10:00 snapshot and could roll back intraday prices.
-    committed = committed_date()
     if file_date == committed and engine_meta["selected"] == "sharepoint":
         print("[info] keeping existing prices over same-day morning archive")
         return
@@ -118,12 +136,14 @@ def main():
         "summary": summary,
         "stations": sorted(stations, key=lambda s: (s.get("municipality") or "", s.get("network") or "")),
     }
+    if "publication_summary" in engine_meta:
+        payload["publication_summary"] = engine_meta.pop("publication_summary")
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     tmp = str(OUT_PATH) + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     os.replace(tmp, OUT_PATH)
-    if engine_meta["selected"] == "portal":
+    if engine_meta["selected"] == "portal" or "reports_applied" in engine_meta:
         try:
             portal.write_snapshot(results[0]["rows"])
         except (OSError, ValueError) as e:
