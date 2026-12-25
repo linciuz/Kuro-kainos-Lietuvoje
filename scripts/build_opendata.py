@@ -82,7 +82,10 @@ def public_rows(stations):
     for s in stations:
         if not any(s.get(f) for f in FUELS):
             continue                      # registry-only stations: no price, no row
-        out.append({k: s.get(k) for k in PUBLIC_FIELDS})
+        row = {k: s.get(k) for k in PUBLIC_FIELDS}
+        if s.get("fuel_updated"):
+            row["fuel_updated"] = s["fuel_updated"]
+        out.append(row)
     out.sort(key=lambda r: (r["municipality"] or "", r["network"] or "", r["address"] or ""))
     return out
 
@@ -370,7 +373,8 @@ print(df.groupby("municipality")["diesel_eur"].mean().sort_values().head())</cod
 <tr><td><code>municipality</code></td><td>string</td><td>Savivaldybė (pvz. <code>Kauno m. sav.</code>).</td></tr>
 <tr><td><code>lat</code>, <code>lon</code></td><td>number</td><td>WGS-84. Daugumai — oficialios operatoriaus koordinatės; likusios geokoduotos.</td></tr>
 <tr><td><code>petrol95</code>, <code>diesel</code>, <code>lpg</code></td><td>number | null</td><td>EUR už litrą. <code>null</code> = degalinė to kuro neteikia arba kainos nepateikė.</td></tr>
-<tr><td><code>price_updated</code></td><td>ISO 8601</td><td>Kainos šaltinio įrašo laikas; operatoriaus kainai tai gali būti jos surinkimo laikas. Tai nėra rinkinio sugeneravimo laikas.</td></tr>
+<tr><td><code>price_updated</code></td><td>ISO 8601</td><td>Naujausio degalinės kainos įrašo laikas. Operatoriaus kainai tai gali būti jos surinkimo laikas.</td></tr>
+<tr><td><code>fuel_updated</code></td><td>JSON</td><td>Kai įrašų laikai skiriasi, JSON faile nurodomas kiekvienos kuro rūšies laikas. Pavienės kainos gali būti naujesnės nei paskutinė visos šalies suvestinė (<code>price_date</code>).</td></tr>
 <tr><td><code>price_src</code></td><td>string | null</td><td>Kainos šaltinis: <code>portal</code>, <code>sharepoint</code> arba naujesnė patikrinta operatoriaus kaina (<code>saurida</code>).</td></tr>
 <tr><td><code>display_municipality</code>, <code>display_municipality_source</code></td><td>string | null</td><td>Patikslinta rodoma savivaldybė ir jos šaltinis, jei LEA klasifikacija skiriasi nuo patikrintos vietos. <code>municipality</code> išsaugo LEA klasifikaciją.</td></tr>
 <tr><td><code>display_address</code>, <code>display_address_source</code></td><td>string | null</td><td>Pasirenkamas patikslintas rodomas adresas ir jo šaltinis JSON rinkiniuose. Naudojamas tik kai abu laukai pateikti; <code>address</code> išsaugo originalų LEA adresą.</td></tr>

@@ -23,7 +23,7 @@ atskirų operatorių kainos jį papildo. Prie kainų nurodoma jų data ir šalti
 - 💰 **Rūšiavimas** pagal kainą arba atstumą
 - 📊 **Šalies statistika** — pigiausia / vidutinė / brangiausia kiekvienam kurui
 - 📱 **PWA** — įsidiekite į telefono ekraną, veikia kaip programėlė ir be interneto (rodo paskutinius duomenis)
-- 🔄 **Automatinė patikra** darbo dienomis per GitHub Actions; kainos data priklauso nuo šaltinio paskelbimo
+- 🔄 **Automatinė patikra** kasdien per GitHub Actions. Kainos data priklauso nuo šaltinio paskelbimo.
 
 ---
 
@@ -48,7 +48,21 @@ tools/gen_icons.py           → sugeneruoja PWA ikonas
 [`/api/v1/public/prices/latest`](https://api-degalukainos.ena.lt/api/v1/public/prices/latest)
 pateikia vieną įrašą kiekvienai degalinei. `fetch_prices.py` per `price_engine`
 surenka kiekvienos kuro rūšies kainą ir jos pateikimo laiką Lietuvos laiku.
-`verify_freshness.py` pakartotinai tikrina, už kurią dieną pateiktas kainų rinkinys.
+`verify_freshness.py` kainoms, koordinatėms ir galutinei patikrai naudoja tą patį
+žemėlapio atsakymą. Jei nuo sėkmingos patikros praėjo mažiau nei 5 minutės
+ir netrūksta naujesnės suvestinės, atsakymas naudojamas pakartotinai.
+Gavus HTTP 429 paisoma `Retry-After`. Jei antraštės nėra,
+laukiama minutę. Vieno vykdymo metu užklausa kartojama daugiausia vieną kartą.
+Jei reikia laukti ilgiau nei dvi minutes arba užklausa vėl ribojama, laukimo
+terminas išsaugomas kitam vykdymui.
+Jei žemėlapis ilgiau nei 45 minutes išlieka nepasiekiamas, apie tai pranešama
+pagal tą pačią vieno pranešimo per darbo dieną taisyklę.
+
+Kai šalies suvestinės dar nėra, taikomos tik naujesnės atskirų degalinių kainos.
+Turi sutapti įmonė, adresas ir savivaldybė. Tuščias įrašas ankstesnės kainos neištrina.
+Kiekvienos kuro rūšies laikas tikrinamas atskirai. Ankstesnės dienos šalies suvestinė
+ir kainų istorija lieka nepakeistos. Papildomos LEA patikros suplanuotos kas valandą
+13–19 val. UTC pirmadieniais–penktadieniais ir 6–19 val. UTC savaitgaliais.
 
 LEA portalas pateikia operatorių registruotas GPS koordinates. Jos ir tiesioginiai
 operatorių degalinių katalogai naudojami tikslesnėms vietoms; `geocode.py` yra atsarginis
@@ -58,7 +72,7 @@ registras pateikia ir degalines be kainos; jo SUM rezultatų programa nenaudoja 
 Saurida skelbiamos atskirų degalinių kainos papildo LEA tik ten, kur sutapatinta degalinė
 ir patikrintas duomenų šviežumas bei kainos pobūdis.
 
-Jei žemėlapis nepasiekiamas arba vėluoja, `lea_archive.py` iš
+Jei žemėlapis nepasiekiamas arba vėluoja ir trūksta laukiamos darbo dienos suvestinės, `lea_archive.py` iš
 [LEA pradinių duomenų puslapio](https://www.ena.lt/dk-pr-pr-duomenys/) atsisiunčia
 metų „Excel“ failą. Tikrinami tik naujausios dienos duomenys. Šiame 10 val. rinkinyje
 gali trūkti degalinių ir dienos metu pasikeitusių kainų. Jis nepakeičia jau paskelbtų

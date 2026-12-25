@@ -4,7 +4,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const input = JSON.parse(fs.readFileSync(0, 'utf8'));
 const app = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8');
-const functions = ['stationKey', 'loadDiscrepancies', 'flagFor', 'stationCardHtml'].map(name => {
+const functions = ['stationKey', 'loadDiscrepancies', 'flagFor', 'stationPriceTime', 'stationCardHtml'].map(name => {
     const found = app.match(new RegExp('^(?:async )?function ' + name + '\\([^]*?^}', 'm'));
     assert.ok(found, name);
     return found[0];

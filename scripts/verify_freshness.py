@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Independently re-read LEA, retry a missed publication and report persistent gaps."""
+"""Refresh LEA once and verify the resulting publication after the data commit."""
 
 import datetime as dt
 import json
 import os
 import sys
-import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fetch_prices as fp
@@ -21,6 +20,7 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 STATIONS = os.path.join("data", "stations.json")
+OBSERVATION = sources.LEA_OBSERVATION
 
 
 def portal_newest_price_date():
@@ -46,7 +46,7 @@ def lea_newest_price_date():
 
 def our_date():
     try:
-        return json.load(open(STATIONS, encoding="utf-8")).get("updated")
+        return sources.load(STATIONS).get("updated")
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -97,17 +97,36 @@ def _gap_age_minutes(g):
         return None
 
 
-def check_only():
-    """Recheck the live publication after commit. Replay owns the daily alert
-    unless the pre-commit evaluation failed to produce a verdict."""
-    lea, ours = lea_newest_price_date(), our_date()
+def check_only(recorded=False):
+    """Compare the run's source evidence with disk. Standalone checks still query LEA."""
+    ours = our_date()
+    if recorded:
+        try:
+            observation = sources.load(OBSERVATION)
+            lea = observation["latest"]
+            if observation.get("reused"):
+                print(f"[freshness gate] Cached LEA observation. Last complete publication: {ours or '?'}")
+                return 0 if ours else 1
+            if observation["processing_failed"]:
+                if os.path.exists(sources.GATE_VERDICT):
+                    print("::warning::LEA processing failure handled by the daily source gate.")
+                    return 0
+                print("::error::Failed to publish usable LEA data. See the price refresh step.")
+                return 1
+            if not lea and observation["map_received"] and ours:
+                print(f"[freshness gate] Partial map. Last complete publication: {ours or '?'}")
+                return 0
+        except (OSError, KeyError, TypeError, ValueError):
+            print("::error::Missing LEA observation for this run.")
+            return 1
+    else:
+        lea = lea_newest_price_date()
     print(f"[freshness gate] LEA newest PRICE file: {lea or '?'} | our data: {ours or '?'}")
     if lea is None:
         # Don't silently pass: unreachable-from-runner is exactly how the viada.lt
         # datacenter-IP block looked. The local-file gate (verify_sources.py)
         # still enforces business-day freshness, so this stays a warning.
-        print("::warning::LEA page unreachable from this runner — could not ground-truth "
-              "the published date (possible bot-block; verify_sources.py still enforces age).")
+        print("::warning::No full LEA publication retrieved. The local date check still applies.")
         return 0
     if not ours or ours < lea:
         g = _read_gap() or {}
@@ -126,44 +145,59 @@ def check_only():
               f"{GRACE_MINUTES}-min grace (age: {age if age is not None else 0:.0f} min). "
               f"The next scheduled run should heal it; persisting past grace turns this red.")
         return 0
-    print("[freshness gate] OK — we are current with LEA.")
+    print("[freshness gate] OK — the observed LEA publication is covered.")
     return 0
 
 
-def self_heal():
-    """Re-check against LEA and re-fetch if we're behind (fixes a stale-page
-    race where the fetch grabbed an old listing). Non-fatal — always returns 0
-    so the pipeline continues to commit whatever we have; the post-commit gate
-    is what turns a genuine, unrecoverable miss into a loud failure."""
-    for attempt in range(3):
-        lea, ours = lea_newest_price_date(), our_date()
-        print(f"[freshness] LEA newest PRICE file: {lea or '?'} | our data: {ours or '?'}")
-        if lea is None:
-            print("[freshness] LEA unreachable — cannot verify; leaving data as-is.")
-            return 0
-        if ours and ours >= lea:
-            print("[freshness] OK — we are current with LEA (nothing newer to fetch).")
-            _clear_gap()
-            return 0
-        print(f"[freshness] behind LEA — we have {ours}, LEA has {lea}. Re-fetching (attempt {attempt + 1}/3).")
-        try:
-            fp.main()   # re-run the fetch; picks the newest file on the page
-        except SystemExit:
-            pass
-        except Exception as e:
-            print(f"[freshness] re-fetch raised {type(e).__name__}: {e}")
-        time.sleep(3)
-    # Still behind: stamp (or keep) the gap marker so the gate can tell a fresh
-    # publish-moment race from a persistent failure. Committed with the data.
-    lea, ours = lea_newest_price_date(), our_date()
-    if lea and (not ours or ours < lea):
-        _note_gap(lea, ours)
-    elif lea:
-        _clear_gap()
+def recent_map(committed):
+    """Collapse clustered triggers within LEA's five-minute public cache lifetime."""
+    if price_engine.needs_archive(committed) or _read_gap():
+        return False
+    try:
+        snapshot = sources.load(portal.OUT)
+        age = price_engine._now_utc() - sources.parse_utc(snapshot["generated"])
+        return (snapshot.get("source_url") == portal.SITE and snapshot["count"] >= 500
+                and dt.timedelta(0) <= age < dt.timedelta(minutes=5))
+    except (OSError, KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
+def refresh(reuse_recent=False):
+    """Fetch once. Compare the source date to the actual output even if publishing fails."""
+    committed = our_date()
+    if reuse_recent and recent_map(committed):
+        print("[freshness] Using an accepted LEA map less than five minutes old.")
+        with open(OBSERVATION, "w", encoding="utf-8") as handle:
+            json.dump({"latest": None, "map_received": True, "processing_failed": False,
+                       "reused": True}, handle)
         return 0
-    print("[freshness] still behind after 3 attempts — the post-commit gate decides loudness.")
+    results = price_engine.poll_lea(committed)
+    latest = max((r["date"] for r in results if r["ok"]), default=None)
+    map_received = bool(results[0].get("rows"))
+    processed = False
+    try:
+        fp.main(results)
+        processed = True
+    finally:
+        ours = our_date()
+        print(f"[freshness] LEA full publication: {latest or '?'} | our data: {ours or '?'}")
+        if latest and (not ours or ours < latest):
+            _note_gap(latest, ours)
+        elif ours and (_read_gap() or {}).get("lea", "") <= ours:
+            _clear_gap()
+        # This file never leaves the job. The post-commit check can verify
+        # the published date without re-querying a cached or throttled map.
+        with open(OBSERVATION, "w", encoding="utf-8") as handle:
+            # A stale source, unlike a local processing error, is handled by
+            # the business-day gate and must not generate a second email.
+            failed = not processed and (map_received or latest is not None) and (
+                not latest or not ours or latest == ours)
+            json.dump({"latest": latest, "map_received": map_received,
+                       "processing_failed": failed}, handle)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(check_only() if "--check-only" in sys.argv else self_heal())
+    if "--check-only" in sys.argv:
+        sys.exit(check_only(recorded="--recorded" in sys.argv))
+    sys.exit(refresh(reuse_recent="--reuse-recent" in sys.argv))

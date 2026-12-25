@@ -135,4 +135,7 @@ def _snapshot(content, today):
 
 
 def latest():
-    return _snapshot(_download(), dt.datetime.now(ZoneInfo("Europe/Vilnius")).date())
+    content = _download()
+    if not content.startswith(b"PK\x03\x04"):
+        raise ValueError("LEA archive link returned a non-Excel response")
+    return _snapshot(content, dt.datetime.now(ZoneInfo("Europe/Vilnius")).date())

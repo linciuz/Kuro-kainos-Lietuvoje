@@ -34,6 +34,8 @@ class LeaPublicTests(unittest.TestCase):
 
     def setUp(self):
         self.payload = copy.deepcopy(self.payload)
+        tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(portal, "COOLDOWN", tmp / "retry.json"))
         self.get = self.enterContext(patch.object(portal.requests, "get"))
         self.get.return_value.json.return_value = self.payload
         self.enterContext(patch.object(engine, "_now_utc", return_value=NOW))

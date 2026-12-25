@@ -7,9 +7,9 @@ const vm = require("node:vm");
 const input = JSON.parse(fs.readFileSync(0, "utf8"));
 const app = fs.readFileSync(path.join(__dirname, "../app.js"), "utf8");
 const names = ["stationKey", "stationMunicipality", "stationMunicipalityHtml", "dedupePricelessStations",
-    "stationAddress", "stationAddressHtml", "navButtons", "shareStation", "stationCardHtml", "renderMap",
+    "stationAddress", "stationAddressHtml", "navButtons", "shareStation", "stationPriceTime", "stationCardHtml", "renderMap",
     "sharedStationTarget", "stationSearchText", "applyUrlState", "favKey", "isFav", "toggleFav",
-    "getRows", "currentCheapest", "nearestStationMuni", "haversine", "esc", "renderList", "showMoreCards"];
+    "getRows", "currentCheapest", "nearestStationMuni", "haversine", "esc", "renderList", "showMoreCards", "reportFor"];
 const functions = names.map(name => {
     const match = app.match(new RegExp("^function " + name + "\\([^\\n]*}\\r?$", "m"))
         || app.match(new RegExp("^function " + name + "\\([^]*?^}", "m"));
@@ -44,6 +44,7 @@ const chunk = app.match(/^const LIST_CHUNK = (\d+);/m);
 assert.ok(chunk);
 vm.runInContext(functions + "\nconst escAttr = esc;\n" + chunk[0] + "\nlet _listRest = [];\nlet _urlStateApplied = false;", context);
 const actualCardHtml = context.stationCardHtml;
+const actualReportFor = context.reportFor;
 const key = station => context.stationKey(station);
 const sourceKeys = new Set(input.source_keys);
 const fuels = ["petrol95", "diesel", "lpg"];
@@ -178,6 +179,32 @@ Object.assign(context, {
 });
 context.renderMap();
 assert.ok(popup.includes(addressHtml));
+// Exercise the real holiday quotes. The selected fuel decides which LEA
+// timestamp appears and whether a conflicting driver report is still newer.
+{
+    const raw = require("node:zlib").gunzipSync(fs.readFileSync(path.join(__dirname, "fixtures/lea-public-20261225.json.gz")));
+    const row = JSON.parse(raw).data.find(s => s.address.includes("Gariūnų g. 55") && s.company.name.includes("Neste"));
+    const petrol = row.prices.benzinas_95, diesel = row.prices.dyzelinas;
+    const stamp = q => q.submitted_at.replace(" ", "T") + "+02:00";
+    const station = { network: row.company.name, address: row.address, municipality: row.municipality,
+        lat: row.latitude, lon: row.longitude, petrol95: petrol.price, diesel: diesel.price,
+        price_src: "portal", price_updated: stamp(diesel), price_intraday: true,
+        fuel_updated: { petrol95: stamp(petrol), diesel: stamp(diesel) } };
+    const saved = context.DATA, translate = context.t;
+    context.DATA = { updated: "2026-12-23", stations: [station] };
+    context.t = (key, vars) => key === "price_intraday" ? vars.time : key;
+    assert.ok(actualCardHtml(station, null, null).includes("2026-12-25 13:49"));
+    context.renderMap();
+    assert.ok(popup.includes("2026-12-25 13:49"));
+    const driver = { ts: Date.parse(stamp(petrol)) + 500 };
+    context.REPORTS = { [key(station)]: { petrol95: driver, diesel: driver } };
+    assert.equal(actualReportFor(station), driver);
+    context.fuelType = "diesel";
+    assert.equal(actualReportFor(station), null);
+    context.fuelType = "petrol95";
+    context.DATA = saved;
+    context.t = translate;
+}
 // Saved URLs use the exact original LEA key/municipality. Exercise actual
 // corrected records and aliases already coalesced by the real dedupe rule.
 const sharedCases = input.after.stations.filter(s => s.network === "UAB Saurida" &&
