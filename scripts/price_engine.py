@@ -325,7 +325,7 @@ def poll_lea(committed=None):
 
 
 def apply_reports(stations, reports, publication):
-    """Apply newer, individually dated quotes to exact station and fuel matches."""
+    """Apply updates and explicit LEA corrections to exact station and fuel matches."""
     incoming = {(s["network"], s["address"], s["municipality"]): s for s in reports}
     accepted = 0
     now = _now_utc()
@@ -353,8 +353,14 @@ def apply_reports(stations, reports, publication):
             if local.date().isoformat() < publication:
                 continue
             previous = _parse_ts(stamps.get(fuel))
-            if previous and instant <= previous:
+            if previous and instant < previous:
                 continue
+            if previous == instant:
+                # LEA sometimes corrects a price without changing its 10:00 stamp.
+                # Only a current map quote can win a tie, never a stored replay.
+                if ("_ts" not in row or station.get("price_src") not in ("portal", "sharepoint")
+                        or station[fuel] == row[fuel]):
+                    continue
             updates[fuel] = local.isoformat(timespec="seconds")
         if station.get("price_src") == "saurida" and stamps.keys() - updates.keys():
             continue  # never relabel a retained operator price as a map quote
@@ -411,7 +417,7 @@ def resolve(results=None, previous=None):
         elif not publication_summary:
             publication_summary = fp.summarize(stations)
         accepted = apply_reports(stations, report["stations"], best["date"])
-        print(f"[engine] accepted {accepted} newer station/fuel reports over {best['date']}")
+        print(f"[engine] accepted {accepted} new or corrected station/fuel reports over {best['date']}")
     # Applied AFTER the LEA merge and only where it is strictly newer, so LEA
     # stays the default and the operator's own page only wins when it is ahead.
     if best["source"] != "retained":

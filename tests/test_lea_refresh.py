@@ -266,6 +266,32 @@ class RefreshTests(unittest.TestCase):
                 if fuel in old[key]["fuels"]:
                     self.assertEqual(delayed[key][fuel], station[fuel])
 
+    def test_partial_correction_with_unchanged_lea_time(self):
+        # Pasūduonės on 2026-12-23. Map captures 82ac2ea5 and 8702ccf3
+        # differ at 10:01 and 10:16 UTC but both retain the 08:00 UTC record.
+        identity = dict(network="UAB VIRŠI Lietuva", municipality="Marijampolės sav.",
+                        address="Pasūduonės k., L.Taunio g. 3, 69331")
+        stamp = "2026-12-23T10:00:00+02:00"
+        previous = dict(identity, price_updated=stamp, price_src="portal",
+                        petrol95=1.724, diesel=2.204, lpg=1.064, fuels=list(engine.FUELS))
+        station = previous.copy()
+        report = dict(identity, petrol95=1.704, diesel=2.084, lpg=1.064,
+                      _ts=dict.fromkeys(engine.FUELS, engine._parse_ts(stamp)))
+
+        def apply(row):
+            return engine.apply_reports([station], [row], "2026-12-23")
+
+        self.assertEqual(apply(report), 2)
+        corrected = dict(previous, petrol95=1.704, diesel=2.084)
+        self.assertEqual(station, corrected)
+        self.assertEqual(apply(report), 0)
+        self.assertEqual(apply(previous), 0)  # stored data cannot undo a live correction
+        self.assertEqual(station, corrected)
+        station = dict(previous, price_src="saurida")
+        self.assertEqual(apply(report), 0)  # no equal-time override of an operator quote
+        self.assertEqual(station["diesel"], previous["diesel"])
+        self.assertEqual(station["price_src"], "saurida")
+
     def test_current_publication_skips_archive_and_cannot_mask_processing_error(self):
         prices.main([self.base])
         current = read(self.stations)
