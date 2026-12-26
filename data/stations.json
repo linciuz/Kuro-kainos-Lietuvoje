@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-26T12:00:30Z",
+    "resolved_utc": "2026-12-26T13:00:29Z",
     "winner_counts": {
       "portal": 741,
       "unpriced": 72,
@@ -18,11 +18,11 @@
         "date": null,
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-26T12:00:30Z",
+        "fetched_utc": "2026-12-26T13:00:29Z",
         "partial": true
       }
     ],
-    "reports_applied": 41
+    "reports_applied": 8
   },
   "summary": {
     "petrol95": {
@@ -3604,25 +3604,25 @@
       "address": "Kaunas, Kuršių g. 1, 48106",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.559,
+      "petrol95": 1.579,
       "diesel": 1.979,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-26T12:19:20+02:00",
+      "price_updated": "2026-12-26T14:59:12+02:00",
       "price_src": "portal",
       "lat": 54.93617,
       "lon": 23.88529,
       "approx": false,
       "coord_source": "chain",
       "fuel_updated": {
-        "petrol95": "2026-12-26T12:19:20+02:00",
+        "petrol95": "2026-12-26T14:59:12+02:00",
         "diesel": "2026-12-26T11:49:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "12:19"
+      "price_time": "14:59"
     },
     {
       "network": "UAB Regusa",
@@ -8589,20 +8589,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:46:19+02:00",
       "price_src": "portal",
       "lat": 55.71442,
       "lon": 24.335199,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:46:19+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:46"
     },
     {
       "network": "UAB Viada LT",
@@ -8611,20 +8616,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:46:19+02:00",
       "price_src": "portal",
       "lat": 55.70396,
       "lon": 24.380958,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:46:19+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:46"
     },
     {
       "network": "UAB Viada LT",
@@ -8633,20 +8643,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:46:19+02:00",
       "price_src": "portal",
       "lat": 55.709147,
       "lon": 24.37348,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:46:19+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:46"
     },
     {
       "network": "UAB Viada LT",
@@ -8655,20 +8670,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:46:19+02:00",
       "price_src": "portal",
       "lat": 55.738756,
       "lon": 24.310305,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:46:19+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:46"
     },
     {
       "network": "UAB Viada LT",
@@ -8677,20 +8697,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:47:17+02:00",
       "price_src": "portal",
       "lat": 55.753237,
       "lon": 24.312254,
       "approx": false,
       "coord_source": "verified",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:47:17+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:47"
     },
     {
       "network": "UAB Viada LT",
@@ -8699,20 +8724,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:46:19+02:00",
       "price_src": "portal",
       "lat": 55.736825,
       "lon": 24.387146,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:46:19+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:46"
     },
     {
       "network": "UAB Viada LT",
@@ -8942,20 +8972,25 @@
       "locality": "",
       "petrol95": 1.659,
       "diesel": 2.049,
-      "lpg": 1.079,
+      "lpg": 1.059,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T14:47:17+02:00",
       "price_src": "portal",
       "lat": 55.778833,
       "lon": 24.364704,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T10:00:00+02:00",
+        "diesel": "2026-12-26T10:00:00+02:00",
+        "lpg": "2026-12-26T14:47:17+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "14:47"
     },
     {
       "network": "UAB Viada LT",
