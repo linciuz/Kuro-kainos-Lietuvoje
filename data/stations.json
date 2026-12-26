@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-26T13:00:29Z",
+    "resolved_utc": "2026-12-26T13:29:30Z",
     "winner_counts": {
       "portal": 741,
       "unpriced": 72,
@@ -18,16 +18,16 @@
         "date": null,
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-26T13:00:29Z",
+        "fetched_utc": "2026-12-26T13:29:30Z",
         "partial": true
       }
     ],
-    "reports_applied": 8
+    "reports_applied": 6
   },
   "summary": {
     "petrol95": {
       "min": 1.519,
-      "avg": 1.65,
+      "avg": 1.649,
       "max": 1.8,
       "count": 724
     },
@@ -16052,66 +16052,81 @@
       "address": "Šiauliai, Gegužių g. 26, 78348",
       "municipality": "Šiaulių m. sav.",
       "locality": "",
-      "petrol95": 1.699,
-      "diesel": 2.099,
+      "petrol95": 1.679,
+      "diesel": 2.079,
       "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T15:14:19+02:00",
       "price_src": "portal",
       "lat": 55.905374,
       "lon": 23.260143,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T15:14:19+02:00",
+        "diesel": "2026-12-26T15:14:19+02:00",
+        "lpg": "2026-12-26T10:00:00+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "15:14"
     },
     {
       "network": "UAB Viada LT",
       "address": "Šiauliai, Dubijos g. 1C,",
       "municipality": "Šiaulių m. sav.",
       "locality": "",
-      "petrol95": 1.699,
-      "diesel": 2.099,
+      "petrol95": 1.679,
+      "diesel": 2.079,
       "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T15:15:16+02:00",
       "price_src": "portal",
       "lat": 55.926382,
       "lon": 23.30745,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T15:15:16+02:00",
+        "diesel": "2026-12-26T15:15:16+02:00",
+        "lpg": "2026-12-26T10:00:00+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "15:15"
     },
     {
       "network": "UAB Viada LT",
       "address": "Šiauliai, Tilžės g. 274, 76201",
       "municipality": "Šiaulių m. sav.",
       "locality": "",
-      "petrol95": 1.699,
-      "diesel": 2.099,
+      "petrol95": 1.679,
+      "diesel": 2.079,
       "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T15:14:19+02:00",
       "price_src": "portal",
       "lat": 55.944079,
       "lon": 23.331112,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T15:14:19+02:00",
+        "diesel": "2026-12-26T15:14:19+02:00",
+        "lpg": "2026-12-26T10:00:00+02:00"
+      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "15:14"
     },
     {
       "network": "UAB Viada LT",
