@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-26T09:00:43Z",
+    "resolved_utc": "2026-12-26T10:00:44Z",
     "winner_counts": {
       "portal": 741,
       "unpriced": 72,
@@ -18,11 +18,11 @@
         "date": null,
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-26T09:00:43Z",
+        "fetched_utc": "2026-12-26T10:00:44Z",
         "partial": true
       }
     ],
-    "reports_applied": 574
+    "reports_applied": 67
   },
   "summary": {
     "petrol95": {
@@ -33,7 +33,7 @@
     },
     "diesel": {
       "min": 1.919,
-      "avg": 2.042,
+      "avg": 2.043,
       "max": 2.21,
       "count": 725
     },
@@ -3338,21 +3338,21 @@
       "address": "Kaunas, Žemaičių pl. 26, 48256",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.594,
+      "petrol95": 1.599,
       "diesel": 1.999,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T16:34:19+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "16:34",
       "lat": 54.92557,
       "lon": 23.89179,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -3381,20 +3381,24 @@
       "municipality": "Kauno m. sav.",
       "locality": "",
       "petrol95": 1.574,
-      "diesel": 1.959,
+      "diesel": 1.954,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:29:14+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:29",
       "lat": 54.92626,
       "lon": 24.06031,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-23T21:29:14+02:00",
+        "diesel": "2026-12-26T11:54:15+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -3422,6 +3426,26 @@
       "address": "Kaunas, Birželio 23-iosios g. 23A, 50220",
       "municipality": "Kauno m. sav.",
       "locality": "",
+      "petrol95": 1.609,
+      "diesel": 2.009,
+      "lpg": null,
+      "fuels": [
+        "petrol95",
+        "diesel"
+      ],
+      "price_updated": "2026-12-26T11:49:14+02:00",
+      "price_src": "portal",
+      "lat": 54.915978,
+      "lon": 23.953599,
+      "approx": false,
+      "price_intraday": true,
+      "price_time": "11:49"
+    },
+    {
+      "network": "UAB Neste Lietuva",
+      "address": "Kaunas, Pramonės pr. 6A, 51267",
+      "municipality": "Kauno m. sav.",
+      "locality": "",
       "petrol95": 1.589,
       "diesel": 1.989,
       "lpg": null,
@@ -3429,55 +3453,39 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:29:14+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:29",
-      "lat": 54.915978,
-      "lon": 23.953599,
-      "approx": false
-    },
-    {
-      "network": "UAB Neste Lietuva",
-      "address": "Kaunas, Pramonės pr. 6A, 51267",
-      "municipality": "Kauno m. sav.",
-      "locality": "",
-      "petrol95": 1.564,
-      "diesel": 1.959,
-      "lpg": null,
-      "fuels": [
-        "petrol95",
-        "diesel"
-      ],
-      "price_updated": "2026-12-23T17:39:11+02:00",
-      "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:39",
       "lat": 54.90991,
       "lon": 23.98374,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T11:49:13+02:00",
+        "diesel": "2026-12-26T11:49:14+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Kaunas, Taikos pr. 80A, 50441",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.569,
-      "diesel": 1.969,
+      "petrol95": 1.599,
+      "diesel": 1.999,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T17:39:11+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:39",
       "lat": 54.91209,
       "lon": 23.97267,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -3485,41 +3493,45 @@
       "municipality": "Kauno m. sav.",
       "locality": "",
       "petrol95": 1.609,
-      "diesel": 1.989,
+      "diesel": 1.999,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:34:18+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:34",
       "lat": 54.93142,
       "lon": 23.95076,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-23T21:34:18+02:00",
+        "diesel": "2026-12-26T11:49:14+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Kaunas, Tunelio g. 26, 44391",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.629,
-      "diesel": 2.019,
+      "petrol95": 1.644,
+      "diesel": 2.029,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:44:16+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:44",
       "lat": 54.89484,
       "lon": 23.94421,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -3533,14 +3545,14 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:34:18+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:34",
       "lat": 54.91333,
       "lon": 23.91162,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -3568,21 +3580,21 @@
       "address": "Kaunas, Kuršių g. 1, 48106",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.569,
-      "diesel": 1.959,
+      "petrol95": 1.579,
+      "diesel": 1.979,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T19:49:08+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "19:49",
       "lat": 54.93617,
       "lon": 23.88529,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Regusa",
@@ -4369,14 +4381,14 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:29:20+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:29",
       "lat": 54.948345,
       "lon": 24.017823,
       "approx": false,
-      "coord_source": "lea_portal"
+      "coord_source": "lea_portal",
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -5364,42 +5376,42 @@
       "address": "Klaipėda, Plieno g. 1, 95112",
       "municipality": "Klaipėdos m. sav.",
       "locality": "",
-      "petrol95": 1.589,
-      "diesel": 1.979,
+      "petrol95": 1.599,
+      "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:44:16+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:44",
       "lat": 55.67298,
       "lon": 21.201,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Klaipėda, Smiltelės g. 17, 95188",
       "municipality": "Klaipėdos m. sav.",
       "locality": "",
-      "petrol95": 1.589,
-      "diesel": 1.979,
+      "petrol95": 1.599,
+      "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:44:16+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:44",
       "lat": 55.67012,
       "lon": 21.19296,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -8423,42 +8435,42 @@
       "address": "Panevėžys, Klaipėdos g. 66,  35193",
       "municipality": "Panevėžio m. sav.",
       "locality": "",
-      "petrol95": 1.619,
-      "diesel": 2.019,
+      "petrol95": 1.629,
+      "diesel": 2.029,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T17:39:11+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:39",
       "lat": 55.72768,
       "lon": 24.34879,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Panevėžys, Klaipėdos g. 81, 37106",
       "municipality": "Panevėžio m. sav.",
       "locality": "",
-      "petrol95": 1.619,
-      "diesel": 2.019,
+      "petrol95": 1.629,
+      "diesel": 2.029,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T17:39:11+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:39",
       "lat": 55.72831,
       "lon": 24.33242,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -8466,20 +8478,24 @@
       "municipality": "Panevėžio m. sav.",
       "locality": "",
       "petrol95": 1.619,
-      "diesel": 1.999,
+      "diesel": 2.014,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-25T13:49:15+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
       "lat": 55.73065,
       "lon": 24.31611,
       "approx": false,
       "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-25T13:49:15+02:00",
+        "diesel": "2026-12-26T11:49:14+02:00"
+      },
       "price_intraday": true,
-      "price_time": "13:49"
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13441,21 +13457,25 @@
       "address": "Vilnius, S. Stanevičiaus g. 3, 07131",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.579,
+      "petrol95": 1.589,
       "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T18:09:17+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "18:09",
       "lat": 54.72145,
       "lon": 25.25608,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T11:44:15+02:00",
+        "diesel": "2026-12-23T18:09:17+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13484,20 +13504,24 @@
       "municipality": "Vilniaus m. sav.",
       "locality": "",
       "petrol95": 1.629,
-      "diesel": 2.019,
+      "diesel": 2.029,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:24:14+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:24",
       "lat": 54.68087,
       "lon": 25.20763,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-23T21:24:14+02:00",
+        "diesel": "2026-12-26T11:39:14+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:39"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13526,41 +13550,41 @@
       "municipality": "Vilniaus m. sav.",
       "locality": "",
       "petrol95": 1.659,
-      "diesel": 2.059,
+      "diesel": 2.049,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:49:19+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:49",
       "lat": 54.62428,
       "lon": 25.11174,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, P. Lukšio g. 22, 09108",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.569,
-      "diesel": 1.969,
+      "petrol95": 1.579,
+      "diesel": 1.979,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T17:44:13+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:44",
       "lat": 54.71196,
       "lon": 25.29313,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13588,21 +13612,21 @@
       "address": "Vilnius, Žirmūnų g. 54C, 08233",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.579,
-      "diesel": 1.979,
+      "petrol95": 1.589,
+      "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T17:44:13+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:44",
       "lat": 54.70675,
       "lon": 25.30412,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13610,87 +13634,83 @@
       "municipality": "Vilniaus m. sav.",
       "locality": "",
       "petrol95": 1.569,
-      "diesel": 1.959,
+      "diesel": 1.969,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T17:44:13+02:00",
+      "price_updated": "2026-12-26T11:54:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "17:44",
       "lat": 54.75489,
       "lon": 25.27126,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:54"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Parodų g. 1A, 04133",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.634,
-      "diesel": 2.024,
+      "petrol95": 1.644,
+      "diesel": 2.034,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-25T14:24:17+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
       "lat": 54.67344,
       "lon": 25.22406,
       "approx": false,
       "coord_source": "chain",
       "price_intraday": true,
-      "price_time": "14:24"
+      "price_time": "11:39"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Žirmūnų g. 68B, 09113",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.589,
-      "diesel": 1.994,
+      "petrol95": 1.609,
+      "diesel": 2.019,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T14:59:19+02:00",
+      "price_updated": "2026-12-26T11:49:13+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "14:59",
       "lat": 54.71753,
       "lon": 25.30448,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Žirnių g. 17, 02118",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.604,
-      "diesel": 1.999,
+      "petrol95": 1.614,
+      "diesel": 2.014,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-26T10:00:00+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
       "lat": 54.65665,
       "lon": 25.29206,
       "approx": false,
       "coord_source": "chain",
-      "fuel_updated": {
-        "petrol95": "2026-12-26T10:00:00+02:00",
-        "diesel": "2026-12-23T11:03:53+02:00"
-      },
       "price_intraday": true,
-      "price_time": "10:00"
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13718,21 +13738,21 @@
       "address": "Vilnius, Geležinio Vilko g. 41, 09300",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.619,
-      "diesel": 1.999,
+      "petrol95": 1.634,
+      "diesel": 2.024,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:19:27+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:19",
       "lat": 54.70413,
       "lon": 25.2669,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13740,41 +13760,41 @@
       "municipality": "Vilniaus m. sav.",
       "locality": "",
       "petrol95": 1.619,
-      "diesel": 1.999,
+      "diesel": 2.019,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T12:44:10+02:00",
+      "price_updated": "2026-12-26T11:59:06+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "12:44",
       "lat": 54.67687,
       "lon": 25.30948,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:59"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Geležinio Vilko g. 37A, 08104",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.619,
-      "diesel": 1.999,
+      "petrol95": 1.634,
+      "diesel": 2.024,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:19:27+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:19",
       "lat": 54.70161,
       "lon": 25.26372,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13788,14 +13808,18 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:54:18+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:54",
       "lat": 54.7139,
       "lon": 25.20905,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-26T11:44:15+02:00",
+        "diesel": "2026-12-23T15:54:18+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13803,83 +13827,83 @@
       "municipality": "Vilniaus m. sav.",
       "locality": "",
       "petrol95": 1.679,
-      "diesel": 2.029,
+      "diesel": 2.034,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:19:27+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:19",
       "lat": 54.62137,
       "lon": 25.24287,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:39"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Kauno g. 26, 03212",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.634,
-      "diesel": 2.029,
+      "petrol95": 1.644,
+      "diesel": 2.044,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:24:27+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:24",
       "lat": 54.67164,
       "lon": 25.27008,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:39"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Kedrų g. 2, 03159",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.674,
-      "diesel": 2.069,
+      "petrol95": 1.684,
+      "diesel": 2.084,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:24:27+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:24",
       "lat": 54.67723,
       "lon": 25.25566,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Vilnius, Panerių g. 42, 03202",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.634,
-      "diesel": 2.029,
+      "petrol95": 1.644,
+      "diesel": 2.044,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:24:27+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:24",
       "lat": 54.66822,
       "lon": 25.26512,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:39"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13949,21 +13973,21 @@
       "address": "Vilnius, Ukmergės g. 296, 12105",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.584,
-      "diesel": 1.974,
+      "petrol95": 1.599,
+      "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:49:18+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:49",
       "lat": 54.73613,
       "lon": 25.23115,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:39"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13992,20 +14016,24 @@
       "municipality": "Vilniaus m. sav.",
       "locality": "",
       "petrol95": 1.599,
-      "diesel": 1.989,
+      "diesel": 1.999,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:34:18+02:00",
+      "price_updated": "2026-12-26T11:39:14+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:34",
       "lat": 54.71557,
       "lon": 25.22888,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "fuel_updated": {
+        "petrol95": "2026-12-23T21:34:18+02:00",
+        "diesel": "2026-12-26T11:39:14+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:39"
     },
     {
       "network": "UAB Saurida",
@@ -15762,46 +15790,46 @@
       "address": "Šiauliai, Tilžės g. 72, 78140",
       "municipality": "Šiaulių m. sav.",
       "locality": "",
-      "petrol95": 1.594,
-      "diesel": 1.984,
+      "petrol95": 1.599,
+      "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T15:11:29+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "15:11",
       "lat": 55.92028,
       "lon": 23.29298,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Neste Lietuva",
       "address": "Šiauliai, Dubijos g. 18A, 77172",
       "municipality": "Šiaulių m. sav.",
       "locality": "",
-      "petrol95": 1.614,
-      "diesel": 2.009,
+      "petrol95": 1.619,
+      "diesel": 2.019,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-25T14:04:18+02:00",
+      "price_updated": "2026-12-26T11:49:14+02:00",
       "price_src": "portal",
       "lat": 55.92926,
       "lon": 23.29436,
       "approx": false,
       "coord_source": "chain",
       "fuel_updated": {
-        "petrol95": "2026-12-25T13:44:16+02:00",
-        "diesel": "2026-12-25T14:04:18+02:00"
+        "petrol95": "2026-12-26T11:44:15+02:00",
+        "diesel": "2026-12-26T11:49:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "14:04"
+      "price_time": "11:49"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -15809,20 +15837,20 @@
       "municipality": "Šiaulių m. sav.",
       "locality": "",
       "petrol95": 1.589,
-      "diesel": 1.979,
+      "diesel": 1.989,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-23T21:34:18+02:00",
+      "price_updated": "2026-12-26T11:44:15+02:00",
       "price_src": "portal",
-      "price_intraday": true,
-      "price_time": "21:34",
       "lat": 55.90607,
       "lon": 23.25953,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "chain",
+      "price_intraday": true,
+      "price_time": "11:44"
     },
     {
       "network": "UAB Saurida",
