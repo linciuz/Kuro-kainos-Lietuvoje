@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-27T09:00:46Z",
+ "generated": "2026-12-27T10:00:44Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-27T08:00:00Z",
+ "api_last_updated": "2026-12-27T09:45:28Z",
  "count": 759,
  "with_coords": 759,
- "priced": 200,
+ "priced": 201,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -952,7 +952,7 @@
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T09:34:17Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5201,10 +5201,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.67,
+    "diesel": 2.02,
+    "lpg": 1.07
+   },
    "gas_station_id": null,
    "logo_url": null,
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T09:45:28Z"
   },
   {
    "company": "S.Savicko įmonė",
