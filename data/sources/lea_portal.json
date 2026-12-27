@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-27T12:00:46Z",
+ "generated": "2026-12-27T13:00:48Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-27T12:00:17Z",
+ "api_last_updated": "2026-12-27T12:59:21Z",
  "count": 759,
  "with_coords": 759,
- "priced": 202,
+ "priced": 230,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -205,10 +205,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "diesel": 1.969
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -221,10 +223,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.589,
+    "diesel": 1.979
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Saurida",
@@ -1125,10 +1130,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.619
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Viada LT",
@@ -1569,7 +1576,7 @@
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:11:14Z"
   },
   {
    "company": "UAB Alauša",
@@ -2693,11 +2700,11 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.559
+    "petrol95": 1.579
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T10:19:23Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -2758,10 +2765,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "diesel": 2.019
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4294,10 +4303,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.589,
+    "diesel": 1.979
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:49:17Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4310,10 +4322,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.589,
+    "diesel": 1.979
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:49:17Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -5443,10 +5458,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.599
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Viada LT",
@@ -6755,10 +6772,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.599,
+    "diesel": 1.999
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:49:17Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -6803,10 +6823,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.589,
+    "diesel": 1.989
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:49:17Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -7853,10 +7876,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "diesel": 2.014
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Saurida",
@@ -8023,10 +8048,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.659,
+    "diesel": 2.059,
+    "lpg": 1.039
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/FBAcgNcPwcNlXdEc1ATQLzO9tm371XMbz6jWAkXz.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:41:02Z"
   },
   {
    "company": "UAB Eniris",
@@ -8671,10 +8700,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "diesel": 1.989
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Viada LT",
@@ -8992,10 +9023,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 2.02,
+    "lpg": 1.02
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/FBAcgNcPwcNlXdEc1ATQLzO9tm371XMbz6jWAkXz.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:39:41Z"
   },
   {
    "company": "UAB Kriketas",
@@ -9118,10 +9153,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.589,
+    "diesel": 1.969
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Saurida",
@@ -10751,10 +10789,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.664,
+    "diesel": 2.019
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10783,10 +10824,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.629,
+    "diesel": 2.029
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10831,10 +10875,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.599
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10863,10 +10909,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.599
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10911,10 +10959,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.564,
+    "diesel": 1.959
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10927,10 +10978,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.574,
+    "diesel": 1.964
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:49:17Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10975,10 +11029,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "diesel": 1.959
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -11039,10 +11095,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.579,
+    "diesel": 1.979
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -11071,10 +11130,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.599,
+    "diesel": 1.999
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:59:21Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -11103,10 +11165,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.584,
+    "diesel": 1.984
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -11119,10 +11184,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.584,
+    "diesel": 1.974
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:49:17Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -11152,11 +11220,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599
+    "petrol95": 1.599,
+    "diesel": 1.999
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Saurida",
@@ -12580,10 +12649,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.579,
+    "diesel": 1.979
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12596,10 +12668,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.594,
+    "diesel": 1.984
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:54:23Z"
   },
   {
    "company": "UAB Saurida",
@@ -13381,10 +13456,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.684,
+    "diesel": 2.034
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T12:44:15Z"
   },
   {
    "company": "UAB Propano ir butano dujų centras",
