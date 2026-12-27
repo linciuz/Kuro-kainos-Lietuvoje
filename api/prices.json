@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-27T13:00:50Z",
+ "generated_utc": "2026-12-27T13:42:14Z",
  "price_date": "2026-12-23",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -3833,10 +3833,10 @@
    "municipality": "Klaipėdos m. sav.",
    "lat": 55.71766,
    "lon": 21.15177,
-   "petrol95": 1.579,
-   "diesel": 1.969,
+   "petrol95": 1.559,
+   "diesel": 1.949,
    "lpg": null,
-   "price_updated": "2026-12-23T21:29:14+02:00",
+   "price_updated": "2026-12-27T15:04:16+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -3849,15 +3849,19 @@
    "municipality": "Klaipėdos m. sav.",
    "lat": 55.68441,
    "lon": 21.14966,
-   "petrol95": 1.594,
+   "petrol95": 1.589,
    "diesel": 1.979,
    "lpg": null,
-   "price_updated": "2026-12-23T13:44:13+02:00",
+   "price_updated": "2026-12-27T15:04:16+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-27T15:04:16+02:00",
+    "diesel": "2026-12-23T13:44:13+02:00"
+   }
   },
   {
    "network": "UAB Neste Lietuva",
@@ -3897,15 +3901,19 @@
    "municipality": "Klaipėdos m. sav.",
    "lat": 55.68886,
    "lon": 21.1552,
-   "petrol95": 1.589,
+   "petrol95": 1.584,
    "diesel": 1.979,
    "lpg": null,
-   "price_updated": "2026-12-23T13:44:13+02:00",
+   "price_updated": "2026-12-27T15:04:16+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-27T15:04:16+02:00",
+    "diesel": "2026-12-23T13:44:13+02:00"
+   }
   },
   {
    "network": "UAB Neste Lietuva",
@@ -6087,10 +6095,10 @@
    "municipality": "Panevėžio m. sav.",
    "lat": 55.70945,
    "lon": 24.37481,
-   "petrol95": 1.629,
-   "diesel": 2.019,
+   "petrol95": 1.599,
+   "diesel": 1.989,
    "lpg": null,
-   "price_updated": "2026-12-23T13:39:12+02:00",
+   "price_updated": "2026-12-27T15:04:16+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10180,14 +10188,19 @@
    "lat": 54.652882,
    "lon": 25.272116,
    "petrol95": 1.699,
-   "diesel": 2.099,
+   "diesel": 2.079,
    "lpg": 1.099,
-   "price_updated": "2026-12-27T10:00:00+02:00",
+   "price_updated": "2026-12-27T15:28:18+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-27T10:00:00+02:00",
+    "diesel": "2026-12-27T15:28:18+02:00",
+    "lpg": "2026-12-27T10:00:00+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -10214,7 +10227,7 @@
    "petrol95": 1.699,
    "diesel": 2.099,
    "lpg": 1.099,
-   "price_updated": "2026-12-27T10:00:00+02:00",
+   "price_updated": "2026-12-27T15:23:18+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,

@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-27T13:00:48Z",
+ "generated": "2026-12-27T13:42:11Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-27T12:59:21Z",
+ "api_last_updated": "2026-12-27T13:28:18Z",
  "count": 759,
  "with_coords": 759,
- "priced": 230,
+ "priced": 234,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -4271,10 +4271,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.559,
+    "diesel": 1.949
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T13:04:16Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4287,10 +4290,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.589
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T13:04:16Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4341,10 +4346,12 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.584
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T13:04:16Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -6842,10 +6849,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.599,
+    "diesel": 1.989
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T13:04:16Z"
   },
   {
    "company": "UAB Viada LT",
@@ -11347,12 +11357,12 @@
    ],
    "prices": {
     "petrol95": 1.699,
-    "diesel": 2.099,
+    "diesel": 2.079,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T13:28:18Z"
   },
   {
    "company": "UAB Viada LT",
@@ -11394,7 +11404,7 @@
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-27T08:00:00Z"
+   "submitted_at": "2026-12-27T13:23:18Z"
   },
   {
    "company": "UAB Viada LT",
