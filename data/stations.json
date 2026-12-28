@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-28T10:30:43Z",
+    "resolved_utc": "2026-12-28T10:45:45Z",
     "winner_counts": {
       "portal": 738,
       "unpriced": 21
@@ -17,7 +17,7 @@
         "date": "2026-12-28",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-28T10:30:43Z"
+        "fetched_utc": "2026-12-28T10:45:45Z"
       }
     ]
   },
@@ -2315,16 +2315,21 @@
       "locality": "",
       "petrol95": 1.719,
       "diesel": 2.099,
-      "lpg": 1.09,
+      "lpg": 1.08,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-28T11:23:16+02:00",
+      "price_updated": "2026-12-28T12:33:04+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-28T11:23:16+02:00",
+        "diesel": "2026-12-28T11:23:16+02:00",
+        "lpg": "2026-12-28T12:33:04+02:00"
+      },
       "price_intraday": true,
-      "price_time": "11:23",
+      "price_time": "12:33",
       "lat": 54.903837,
       "lon": 23.835313,
       "approx": false
@@ -4394,7 +4399,7 @@
       "address": "Kuršukų k., Plento g. 1, 86120",
       "municipality": "Kelmės r. sav.",
       "locality": "",
-      "petrol95": 1.749,
+      "petrol95": 1.719,
       "diesel": 2.129,
       "lpg": 1.079,
       "fuels": [
@@ -4402,10 +4407,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-28T11:23:16+02:00",
+      "price_updated": "2026-12-28T12:41:06+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-28T12:41:06+02:00",
+        "diesel": "2026-12-28T11:23:16+02:00",
+        "lpg": "2026-12-28T11:23:16+02:00"
+      },
       "price_intraday": true,
-      "price_time": "11:23",
+      "price_time": "12:41",
       "lat": 55.618303,
       "lon": 22.901401,
       "approx": false,
@@ -14556,16 +14566,21 @@
       "locality": "",
       "petrol95": 1.719,
       "diesel": 2.099,
-      "lpg": 1.089,
+      "lpg": 1.079,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-28T11:23:16+02:00",
+      "price_updated": "2026-12-28T12:37:06+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-28T11:23:16+02:00",
+        "diesel": "2026-12-28T11:23:16+02:00",
+        "lpg": "2026-12-28T12:37:06+02:00"
+      },
       "price_intraday": true,
-      "price_time": "11:23",
+      "price_time": "12:37",
       "lat": 55.956317,
       "lon": 23.342812,
       "approx": false,

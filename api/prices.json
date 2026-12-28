@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-28T10:30:55Z",
+ "generated_utc": "2026-12-28T10:46:18Z",
  "price_date": "2026-12-28",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -1874,13 +1874,18 @@
    "lon": 23.835313,
    "petrol95": 1.719,
    "diesel": 2.099,
-   "lpg": 1.09,
-   "price_updated": "2026-12-28T11:23:16+02:00",
+   "lpg": 1.08,
+   "price_updated": "2026-12-28T12:33:04+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T11:23:16+02:00",
+    "diesel": "2026-12-28T11:23:16+02:00",
+    "lpg": "2026-12-28T12:33:04+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -3440,15 +3445,20 @@
    "municipality": "Kelmės r. sav.",
    "lat": 55.618303,
    "lon": 22.901401,
-   "petrol95": 1.749,
+   "petrol95": 1.719,
    "diesel": 2.129,
    "lpg": 1.079,
-   "price_updated": "2026-12-28T11:23:16+02:00",
+   "price_updated": "2026-12-28T12:41:06+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T12:41:06+02:00",
+    "diesel": "2026-12-28T11:23:16+02:00",
+    "lpg": "2026-12-28T11:23:16+02:00"
+   }
   },
   {
    "network": "UAB Boost Petrol",
@@ -11309,13 +11319,18 @@
    "lon": 23.342812,
    "petrol95": 1.719,
    "diesel": 2.099,
-   "lpg": 1.089,
-   "price_updated": "2026-12-28T11:23:16+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T12:37:06+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T11:23:16+02:00",
+    "diesel": "2026-12-28T11:23:16+02:00",
+    "lpg": "2026-12-28T12:37:06+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
