@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-28T11:46:12Z",
+ "generated_utc": "2026-12-28T12:00:40Z",
  "price_date": "2026-12-28",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -704,15 +704,20 @@
    "municipality": "Biržų r. sav.",
    "lat": 56.201297,
    "lon": 24.748846,
-   "petrol95": 1.729,
-   "diesel": 2.129,
+   "petrol95": 1.749,
+   "diesel": 2.139,
    "lpg": 1.089,
-   "price_updated": "2026-12-28T13:34:49+02:00",
+   "price_updated": "2026-12-28T13:47:45+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:47:45+02:00",
+    "diesel": "2026-12-28T13:47:45+02:00",
+    "lpg": "2026-12-28T13:34:49+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -720,15 +725,20 @@
    "municipality": "Biržų r. sav.",
    "lat": 56.202034,
    "lon": 24.737765,
-   "petrol95": 1.729,
-   "diesel": 2.129,
+   "petrol95": 1.749,
+   "diesel": 2.139,
    "lpg": 1.089,
-   "price_updated": "2026-12-28T13:34:49+02:00",
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:47+02:00",
+    "diesel": "2026-12-28T13:46:47+02:00",
+    "lpg": "2026-12-28T13:34:49+02:00"
+   }
   },
   {
    "network": "UAB Baltic Petroleum",
@@ -912,15 +922,20 @@
    "municipality": "Elektrėnų sav.",
    "lat": 54.771212,
    "lon": 24.820776,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.119,
-   "price_updated": "2026-12-28T13:34:53+02:00",
+   "price_updated": "2026-12-28T13:46:48+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:48+02:00",
+    "diesel": "2026-12-28T13:34:53+02:00",
+    "lpg": "2026-12-28T13:34:53+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -1264,10 +1279,10 @@
    "municipality": "Jurbarko r. sav.",
    "lat": 55.085493,
    "lon": 22.745538,
-   "petrol95": 1.649,
-   "diesel": 2.039,
-   "lpg": 1.02,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "petrol95": 1.639,
+   "diesel": 2.019,
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -1280,10 +1295,10 @@
    "municipality": "Jurbarko r. sav.",
    "lat": 55.077197,
    "lon": 22.751,
-   "petrol95": 1.649,
-   "diesel": 2.039,
-   "lpg": 1.02,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "petrol95": 1.639,
+   "diesel": 2.019,
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -1296,10 +1311,10 @@
    "municipality": "Jurbarko r. sav.",
    "lat": 55.082536,
    "lon": 22.788996,
-   "petrol95": 1.649,
-   "diesel": 2.039,
-   "lpg": 1.02,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "petrol95": 1.639,
+   "diesel": 2.019,
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -1312,10 +1327,10 @@
    "municipality": "Jurbarko r. sav.",
    "lat": 55.078909,
    "lon": 23.396923,
-   "petrol95": 1.649,
+   "petrol95": 1.639,
    "diesel": 2.019,
    "lpg": null,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -2768,15 +2783,20 @@
    "municipality": "Kauno m. sav.",
    "lat": 54.917942,
    "lon": 23.873741,
-   "petrol95": 1.749,
-   "diesel": 2.159,
+   "petrol95": 1.739,
+   "diesel": 2.139,
    "lpg": 1.019,
-   "price_updated": "2026-12-28T13:34:49+02:00",
+   "price_updated": "2026-12-28T13:55:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:55:47+02:00",
+    "diesel": "2026-12-28T13:55:47+02:00",
+    "lpg": "2026-12-28T13:34:49+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -2880,15 +2900,20 @@
    "municipality": "Kauno m. sav.",
    "lat": 54.917625,
    "lon": 23.863202,
-   "petrol95": 1.759,
-   "diesel": 2.159,
+   "petrol95": 1.739,
+   "diesel": 2.139,
    "lpg": 1.019,
-   "price_updated": "2026-12-28T13:34:49+02:00",
+   "price_updated": "2026-12-28T13:55:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:55:47+02:00",
+    "diesel": "2026-12-28T13:55:47+02:00",
+    "lpg": "2026-12-28T13:34:49+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -2928,15 +2953,20 @@
    "municipality": "Kauno m. sav.",
    "lat": 54.921287,
    "lon": 23.810526,
-   "petrol95": 1.759,
-   "diesel": 2.159,
+   "petrol95": 1.739,
+   "diesel": 2.129,
    "lpg": 1.039,
-   "price_updated": "2026-12-28T13:34:49+02:00",
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:47+02:00",
+    "diesel": "2026-12-28T13:46:47+02:00",
+    "lpg": "2026-12-28T13:34:49+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -3328,15 +3358,20 @@
    "municipality": "Kauno r. sav.",
    "lat": 54.842387,
    "lon": 23.849624,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.099,
-   "price_updated": "2026-12-28T13:34:50+02:00",
+   "price_updated": "2026-12-28T13:47:45+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:47:45+02:00",
+    "diesel": "2026-12-28T13:34:50+02:00",
+    "lpg": "2026-12-28T13:34:50+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -4265,14 +4300,19 @@
    "lat": 55.732192,
    "lon": 21.375968,
    "petrol95": 1.759,
-   "diesel": 2.159,
+   "diesel": 2.179,
    "lpg": 1.099,
-   "price_updated": "2026-12-28T13:34:50+02:00",
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:50+02:00",
+    "diesel": "2026-12-28T13:46:47+02:00",
+    "lpg": "2026-12-28T13:34:50+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -4297,14 +4337,19 @@
    "lat": 55.70433,
    "lon": 21.221737,
    "petrol95": 1.759,
-   "diesel": 2.159,
+   "diesel": 2.179,
    "lpg": 1.099,
-   "price_updated": "2026-12-28T13:34:50+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:50+02:00",
+    "diesel": "2026-12-28T13:45:50+02:00",
+    "lpg": "2026-12-28T13:34:50+02:00"
+   }
   },
   {
    "network": "UAB Vlantana",
@@ -4504,15 +4549,20 @@
    "municipality": "Kupiškio r. sav.",
    "lat": 55.856593,
    "lon": 25.173694,
-   "petrol95": 1.729,
-   "diesel": 2.099,
+   "petrol95": 1.749,
+   "diesel": 2.139,
    "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:50+02:00",
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:47+02:00",
+    "diesel": "2026-12-28T13:46:47+02:00",
+    "lpg": "2026-12-28T13:34:50+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -4520,15 +4570,20 @@
    "municipality": "Kupiškio r. sav.",
    "lat": 55.844576,
    "lon": 24.979033,
-   "petrol95": 1.729,
-   "diesel": 2.099,
+   "petrol95": 1.749,
+   "diesel": 2.139,
    "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:50+02:00",
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:47+02:00",
+    "diesel": "2026-12-28T13:46:47+02:00",
+    "lpg": "2026-12-28T13:34:50+02:00"
+   }
   },
   {
    "network": "IĮ M.Augustinaičio",
@@ -4712,10 +4767,10 @@
    "municipality": "Kėdainių r. sav.",
    "lat": 55.297137,
    "lon": 24.07692,
-   "petrol95": 1.649,
+   "petrol95": 1.639,
    "diesel": 2.019,
-   "lpg": 1.03,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -4904,18 +4959,18 @@
    "municipality": "Lazdijų r. sav.",
    "lat": 54.228722,
    "lon": 23.528346,
-   "petrol95": 1.729,
-   "diesel": 2.129,
+   "petrol95": 1.749,
+   "diesel": 2.139,
    "lpg": 1.029,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2026-12-28T13:34:50+02:00",
-    "diesel": "2026-12-28T13:34:50+02:00",
+    "petrol95": "2026-12-28T13:45:50+02:00",
+    "diesel": "2026-12-28T13:45:50+02:00",
     "lpg": "2026-12-28T13:34:51+02:00"
    }
   },
@@ -5215,13 +5270,18 @@
    "lon": 23.362244,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.049,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.059,
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:45:50+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -5231,13 +5291,18 @@
    "lon": 23.339448,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.049,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.059,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "AB Orlen Baltics Retail",
@@ -5455,13 +5520,18 @@
    "lon": 22.302419,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.029,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.049,
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:45:50+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -5471,13 +5541,18 @@
    "lon": 22.360747,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.029,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.049,
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:45:50+02:00"
+   }
   },
   {
    "network": "UAB Visvilas",
@@ -5999,13 +6074,18 @@
    "lon": 24.310305,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -6015,13 +6095,18 @@
    "lon": 24.335199,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:45:50+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -6031,13 +6116,18 @@
    "lon": 24.312254,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -6047,13 +6137,18 @@
    "lon": 24.380958,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -6063,13 +6158,18 @@
    "lon": 24.37348,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -6095,13 +6195,18 @@
    "lon": 24.387146,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "AB Orlen Baltics Retail",
@@ -6271,13 +6376,18 @@
    "lon": 24.364704,
    "petrol95": 1.759,
    "diesel": 2.159,
-   "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "lpg": 1.079,
+   "price_updated": "2026-12-28T13:46:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:34:51+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:46:47+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -6749,15 +6859,20 @@
    "municipality": "Prienų r. sav.",
    "lat": 54.714008,
    "lon": 23.649542,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.11,
-   "price_updated": "2026-12-28T13:34:51+02:00",
+   "price_updated": "2026-12-28T13:48:48+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:48:48+02:00",
+    "diesel": "2026-12-28T13:34:51+02:00",
+    "lpg": "2026-12-28T13:34:51+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -7181,17 +7296,17 @@
    "municipality": "Raseinių r. sav.",
    "lat": 55.386564,
    "lon": 22.901335,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.119,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:47:45+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2026-12-28T13:34:51+02:00",
+    "petrol95": "2026-12-28T13:47:45+02:00",
     "diesel": "2026-12-28T13:34:52+02:00",
     "lpg": "2026-12-28T13:34:51+02:00"
    }
@@ -7330,15 +7445,20 @@
    "municipality": "Rokiškio r. sav.",
    "lat": 55.946682,
    "lon": 25.591055,
-   "petrol95": 1.569,
-   "diesel": 1.959,
+   "petrol95": 1.599,
+   "diesel": 1.989,
    "lpg": 0.999,
-   "price_updated": "2026-12-28T13:35:03+02:00",
+   "price_updated": "2026-12-28T13:47:55+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:57+02:00",
+    "diesel": "2026-12-28T13:47:55+02:00",
+    "lpg": "2026-12-28T13:35:03+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -7426,15 +7546,20 @@
    "municipality": "Skuodo r. sav.",
    "lat": 56.269993,
    "lon": 21.547185,
-   "petrol95": 1.759,
-   "diesel": 2.159,
+   "petrol95": 1.749,
+   "diesel": 2.139,
    "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:46:48+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:48+02:00",
+    "diesel": "2026-12-28T13:46:48+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "AB Orlen Baltics Retail",
@@ -7938,15 +8063,20 @@
    "municipality": "Trakų r. sav.",
    "lat": 54.701603,
    "lon": 25.009661,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.119,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:48:48+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:48:48+02:00",
+    "diesel": "2026-12-28T13:34:52+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -8082,15 +8212,20 @@
    "municipality": "Ukmergės r. sav.",
    "lat": 55.269172,
    "lon": 24.810264,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.119,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:45:50+02:00",
+    "diesel": "2026-12-28T13:34:52+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -8098,15 +8233,20 @@
    "municipality": "Ukmergės r. sav.",
    "lat": 55.245955,
    "lon": 24.743035,
-   "petrol95": 1.699,
-   "diesel": 2.099,
+   "petrol95": 1.759,
+   "diesel": 2.159,
    "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:45:50+02:00",
+    "diesel": "2026-12-28T13:45:50+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -8114,15 +8254,20 @@
    "municipality": "Ukmergės r. sav.",
    "lat": 55.320213,
    "lon": 24.874846,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.119,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:49:45+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:49:45+02:00",
+    "diesel": "2026-12-28T13:34:52+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -8423,15 +8568,20 @@
    "municipality": "Varėnos r. sav.",
    "lat": 54.364895,
    "lon": 24.837377,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.119,
-   "price_updated": "2026-12-28T13:34:53+02:00",
+   "price_updated": "2026-12-28T13:47:45+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:47:45+02:00",
+    "diesel": "2026-12-28T13:34:53+02:00",
+    "lpg": "2026-12-28T13:34:53+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -8471,10 +8621,10 @@
    "municipality": "Vilkaviškio r. sav.",
    "lat": 54.601906,
    "lon": 23.194935,
-   "petrol95": 1.649,
-   "diesel": 2.019,
+   "petrol95": 1.589,
+   "diesel": 1.989,
    "lpg": 1.01,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10497,15 +10647,20 @@
    "municipality": "Vilniaus r. sav.",
    "lat": 54.763986,
    "lon": 25.196503,
-   "petrol95": 1.759,
-   "diesel": 2.159,
+   "petrol95": 1.729,
+   "diesel": 2.139,
    "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:53+02:00",
+   "price_updated": "2026-12-28T13:55:47+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:55:47+02:00",
+    "diesel": "2026-12-28T13:55:47+02:00",
+    "lpg": "2026-12-28T13:34:53+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -10705,10 +10860,10 @@
    "municipality": "Šakių r. sav.",
    "lat": 54.952753,
    "lon": 23.080294,
-   "petrol95": 1.649,
-   "diesel": 2.029,
-   "lpg": 1.02,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "petrol95": 1.639,
+   "diesel": 2.019,
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10721,10 +10876,10 @@
    "municipality": "Šakių r. sav.",
    "lat": 55.063839,
    "lon": 22.780717,
-   "petrol95": 1.649,
+   "petrol95": 1.639,
    "diesel": 2.019,
-   "lpg": 1.02,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10737,10 +10892,10 @@
    "municipality": "Šakių r. sav.",
    "lat": 55.021603,
    "lon": 22.969559,
-   "petrol95": 1.64,
+   "petrol95": 1.63,
    "diesel": 2.01,
    "lpg": null,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10753,10 +10908,10 @@
    "municipality": "Šakių r. sav.",
    "lat": 54.954139,
    "lon": 23.024637,
-   "petrol95": 1.649,
-   "diesel": 2.029,
-   "lpg": 1.02,
-   "price_updated": "2026-12-28T10:00:00+02:00",
+   "petrol95": 1.639,
+   "diesel": 2.019,
+   "lpg": 1.0,
+   "price_updated": "2026-12-28T13:48:19+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -11403,15 +11558,20 @@
    "municipality": "Šiaulių r. sav.",
    "lat": 55.999972,
    "lon": 22.947613,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.099,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:45:50+02:00",
+    "diesel": "2026-12-28T13:34:52+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -11419,15 +11579,20 @@
    "municipality": "Šiaulių r. sav.",
    "lat": 55.979151,
    "lon": 23.136246,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.099,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:45:50+02:00",
+    "diesel": "2026-12-28T13:34:52+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "Agroserviso kooperatyvas Pynauja",
@@ -11595,15 +11760,20 @@
    "municipality": "Šilalės r. sav.",
    "lat": 55.5687,
    "lon": 22.177633,
-   "petrol95": 1.779,
+   "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.099,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:46:48+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:46:48+02:00",
+    "diesel": "2026-12-28T13:34:52+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "IĮ V.Marcinkevičiaus",
@@ -11792,15 +11962,20 @@
    "municipality": "Širvintų r. sav.",
    "lat": 55.045712,
    "lon": 24.942578,
-   "petrol95": 1.699,
-   "diesel": 2.099,
+   "petrol95": 1.759,
+   "diesel": 2.159,
    "lpg": 1.059,
-   "price_updated": "2026-12-28T13:34:52+02:00",
+   "price_updated": "2026-12-28T13:45:50+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-28T13:45:50+02:00",
+    "diesel": "2026-12-28T13:45:50+02:00",
+    "lpg": "2026-12-28T13:34:52+02:00"
+   }
   },
   {
    "network": "UAB Naftos dujos",
