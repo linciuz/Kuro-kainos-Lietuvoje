@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-28T17:00:47Z",
+    "resolved_utc": "2026-12-28T18:00:33Z",
     "winner_counts": {
       "portal": 738,
       "unpriced": 21
@@ -17,7 +17,7 @@
         "date": "2026-12-28",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-28T17:00:47Z"
+        "fetched_utc": "2026-12-28T18:00:33Z"
       }
     ]
   },
@@ -3075,16 +3075,20 @@
       "municipality": "Kauno m. sav.",
       "locality": "",
       "petrol95": 1.724,
-      "diesel": 2.124,
+      "diesel": 2.134,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-28T16:09:22+02:00",
+      "price_updated": "2026-12-28T19:09:41+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-28T16:09:22+02:00",
+        "diesel": "2026-12-28T19:09:41+02:00"
+      },
       "price_intraday": true,
-      "price_time": "16:09",
+      "price_time": "19:09",
       "lat": 54.87534,
       "lon": 23.91146,
       "approx": false,
@@ -4573,10 +4577,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-28T13:35:50+02:00",
+      "price_updated": "2026-12-28T19:59:51+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "13:35",
+      "price_time": "19:59",
       "lat": 55.594151,
       "lon": 23.179514,
       "approx": false
