@@ -1,31 +1,20 @@
 {
- "checked_utc": "2026-12-28T08:16:00Z",
+ "checked_utc": "2026-12-28T08:30:47Z",
  "sources": [
   {
    "source": "portal",
-   "ok": false,
-   "date": null,
-   "error": null,
-   "retired": false,
-   "fetched_utc": "2026-12-28T08:15:45Z",
-   "partial": true
-  },
-  {
-   "source": "sharepoint",
    "ok": true,
-   "date": "2026-12-23",
+   "date": "2026-12-28",
    "error": null,
    "retired": false,
-   "fetched_utc": "2026-12-28T08:16:00Z"
+   "fetched_utc": "2026-12-28T08:30:47Z"
   }
  ],
  "engine": "ok",
- "file_date": "2026-12-23",
- "stations": 814,
+ "file_date": "2026-12-28",
+ "stations": 759,
  "winners": {
-  "portal": 741,
-  "unpriced": 72,
-  "saurida": 1
- },
- "reports_applied": 0
+  "portal": 703,
+  "unpriced": 56
+ }
 }
