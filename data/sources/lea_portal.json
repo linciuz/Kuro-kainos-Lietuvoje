@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-28T09:00:59Z",
+ "generated": "2026-12-28T09:15:42Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-28T08:00:00Z",
+ "api_last_updated": "2026-12-28T09:05:19Z",
  "count": 759,
  "with_coords": 759,
- "priced": 703,
+ "priced": 737,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -82,10 +82,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.61,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Saurida",
@@ -99,10 +103,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.61,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Saurida",
@@ -116,10 +124,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.61,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -238,12 +250,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.579,
-    "diesel": 1.969
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -257,12 +269,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Saurida",
@@ -275,10 +287,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Saurida",
@@ -292,10 +307,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:33Z"
   },
   {
    "company": "UAB Stateta",
@@ -329,13 +348,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.029,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.039
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -350,13 +369,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.029,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.019
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Alauša",
@@ -518,13 +537,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Alauša",
@@ -686,13 +705,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999,
+    "petrol95": 1.699,
+    "diesel": 2.099,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -707,13 +726,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999,
+    "petrol95": 1.699,
+    "diesel": 2.099,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Borusta",
@@ -833,13 +852,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.729,
+    "diesel": 2.129,
     "lpg": 1.089
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -854,13 +873,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.729,
+    "diesel": 2.129,
     "lpg": 1.089
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -1063,12 +1082,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Viada LT",
@@ -1083,13 +1102,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.079,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.049
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -1290,12 +1309,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Viada LT",
@@ -1310,13 +1329,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.119
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Vimijula",
@@ -1457,13 +1476,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.639,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 0.999
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -1641,10 +1660,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.63,
+    "diesel": 2.01,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -1763,10 +1786,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.64,
+    "diesel": 2.03,
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Viada LT",
@@ -1781,13 +1808,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Alauša",
@@ -1901,11 +1928,11 @@
     "diesel"
    ],
    "prices": {
-    "diesel": 2.099
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:48Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -1919,12 +1946,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.744,
-    "diesel": 2.099
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Nostrada",
@@ -1955,10 +1982,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Saurida",
@@ -1972,10 +2001,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Stateta",
@@ -2012,12 +2045,12 @@
    ],
    "prices": {
     "petrol95": 1.759,
-    "diesel": 2.099,
+    "diesel": 2.159,
     "lpg": 1.119
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -2032,11 +2065,11 @@
    ],
    "prices": {
     "petrol95": 1.759,
-    "diesel": 2.099
+    "diesel": 2.159
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -3012,12 +3045,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.564,
-    "diesel": 1.954
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3031,12 +3064,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.609,
-    "diesel": 2.009
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:48Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3050,12 +3083,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3069,12 +3102,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3088,12 +3121,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.579,
-    "diesel": 1.969
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3107,12 +3140,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.579,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3126,12 +3159,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.989
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3145,12 +3178,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.584,
-    "diesel": 1.969
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3164,12 +3197,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.549,
-    "diesel": 1.949
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3183,12 +3216,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3202,12 +3235,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3221,12 +3254,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3240,12 +3273,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3259,12 +3292,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.634,
-    "diesel": 2.034
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -3278,12 +3311,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Regusa",
@@ -3318,10 +3351,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.58,
+    "diesel": 1.98,
+    "lpg": 0.92
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:33Z"
   },
   {
    "company": "UAB Saurida",
@@ -3335,10 +3372,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 2.0,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Skulas",
@@ -3395,13 +3436,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.689,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3437,13 +3478,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.029
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3458,13 +3499,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.049,
+    "petrol95": 1.749,
+    "diesel": 2.159,
     "lpg": 1.019
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3478,12 +3519,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099
+    "petrol95": 1.759,
+    "diesel": 2.159
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3498,13 +3539,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3540,13 +3581,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3561,13 +3602,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.689,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3582,13 +3623,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3603,13 +3644,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.049,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.019
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3624,13 +3665,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.049,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.069
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3645,13 +3686,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.069,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.079
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3666,13 +3707,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.039
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3687,13 +3728,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.669,
-    "diesel": 2.069,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.069
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3708,13 +3749,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.069
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3729,13 +3770,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -3750,13 +3791,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -4022,12 +4063,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.034
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4041,12 +4082,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.614,
-    "diesel": 2.014
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Saurida",
@@ -4060,10 +4101,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 2.03,
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Saurida",
@@ -4077,10 +4122,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.63,
+    "diesel": 2.03,
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Skulas",
@@ -4158,13 +4207,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.079
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -4221,13 +4270,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -4242,13 +4291,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.079,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.119
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -4853,12 +4902,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.559,
-    "diesel": 1.949
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4872,12 +4921,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4891,12 +4940,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4910,12 +4959,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4929,12 +4978,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.584,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4948,12 +4997,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.989
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -4967,12 +5016,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Stateta",
@@ -5042,13 +5091,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5063,13 +5112,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5084,13 +5133,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5105,13 +5154,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5126,13 +5175,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -5356,12 +5405,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.639,
-    "diesel": 2.049
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -5375,12 +5424,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.024
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Saurida",
@@ -5394,10 +5443,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.59,
+    "diesel": 1.99,
+    "lpg": 0.97
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Trevena",
@@ -5480,13 +5533,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.739,
-    "diesel": 2.129,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5501,13 +5554,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.729,
-    "diesel": 2.119,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5522,13 +5575,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Vlantana",
@@ -5696,13 +5749,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.729,
-    "diesel": 2.119,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5717,13 +5770,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.729,
-    "diesel": 2.119,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -5843,13 +5896,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
+    "petrol95": 1.729,
     "diesel": 2.099,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5864,13 +5917,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
+    "petrol95": 1.729,
     "diesel": 2.099,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "IĮ M.Augustinaičio",
@@ -6163,12 +6216,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Viada LT",
@@ -6348,10 +6401,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.59,
+    "diesel": 1.97,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -6366,13 +6423,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 1.999,
+    "petrol95": 1.729,
+    "diesel": 2.129,
     "lpg": 1.029
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -6653,12 +6710,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.989
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -6672,12 +6729,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.594,
-    "diesel": 1.994
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Osijos dujos",
@@ -6705,10 +6762,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Stateta",
@@ -6765,13 +6825,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.019,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.049
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "UAB Viada LT",
@@ -6786,13 +6846,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.019,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.049
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:29Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -7006,12 +7066,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Tripletas",
@@ -7068,13 +7128,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.009,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.029
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7089,13 +7149,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.009,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.029
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Visvilas",
@@ -7172,12 +7232,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7192,13 +7252,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7213,13 +7273,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -7337,13 +7397,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -7672,12 +7732,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -7691,12 +7751,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -7710,12 +7770,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -7729,12 +7789,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.989
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -7748,12 +7808,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.989
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7768,13 +7828,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7789,13 +7849,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7810,13 +7870,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7831,13 +7891,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7852,13 +7912,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7873,13 +7933,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.049
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -7894,13 +7954,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -8019,12 +8079,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.044
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -8038,12 +8098,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.044
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Stateta",
@@ -8121,13 +8181,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -8141,12 +8201,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.079
+    "petrol95": 1.759,
+    "diesel": 2.159
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -8221,12 +8281,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.674,
-    "diesel": 2.074
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Pakelės namai",
@@ -8325,13 +8385,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -8529,13 +8589,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.729,
+    "diesel": 2.129,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Viada LT",
@@ -8550,13 +8610,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.729,
+    "diesel": 2.129,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -8675,10 +8735,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.65,
+    "diesel": 2.0,
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Saurida",
@@ -8691,10 +8755,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 2.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Stateta",
@@ -8751,13 +8818,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.079
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Apsaga",
@@ -8918,12 +8985,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.614,
-    "diesel": 2.014
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Saurida",
@@ -8937,10 +9004,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Saurida",
@@ -8954,10 +9025,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -9261,12 +9336,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.674,
-    "diesel": 2.074
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Viada LT",
@@ -9600,10 +9675,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Viada LT",
@@ -9618,13 +9697,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -9859,12 +9938,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.989
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Viada LT",
@@ -9879,13 +9958,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.639,
-    "diesel": 2.039,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.039
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -9900,13 +9979,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.009,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.009
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "AB Orlen Baltics Retail",
@@ -10109,12 +10188,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Viada LT",
@@ -10129,13 +10208,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.049,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.019
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -10380,12 +10459,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.969
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Saurida",
@@ -10399,10 +10478,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.62,
+    "diesel": 2.0,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Saurida",
@@ -10416,10 +10499,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.98,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Saurida",
@@ -10433,10 +10520,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.98,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Viada LT",
@@ -10472,13 +10563,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999,
+    "petrol95": 1.699,
+    "diesel": 2.099,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -10675,12 +10766,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -10694,12 +10785,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Stateta",
@@ -10752,13 +10843,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -10773,13 +10864,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.639,
-    "diesel": 2.019,
+    "petrol95": 1.749,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -10794,13 +10885,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.639,
-    "diesel": 2.019,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:05:19Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -11038,13 +11129,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Vildega",
@@ -12254,12 +12345,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12273,12 +12364,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.669,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:48Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12292,12 +12383,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.664,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12311,12 +12402,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12330,12 +12421,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.029
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12349,12 +12440,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.634,
-    "diesel": 2.024
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12368,12 +12459,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.634,
-    "diesel": 2.024
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12387,12 +12478,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12406,12 +12497,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.049
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12425,12 +12516,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12444,12 +12535,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.044
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12463,12 +12554,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.684,
-    "diesel": 2.084
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12482,12 +12573,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.564,
-    "diesel": 1.959
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12501,12 +12592,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.574,
-    "diesel": 1.964
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12520,12 +12611,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.044
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12539,12 +12630,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.644,
-    "diesel": 2.034
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12558,12 +12649,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.569,
-    "diesel": 1.959
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12577,12 +12668,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12596,12 +12687,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.589,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12615,12 +12706,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.579,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12634,12 +12725,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.579,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12653,12 +12744,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.049
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12672,12 +12763,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12691,12 +12782,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12710,12 +12801,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.584,
-    "diesel": 1.984
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12729,12 +12820,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.584,
-    "diesel": 1.974
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12748,12 +12839,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:46Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -12767,12 +12858,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Saurida",
@@ -12786,10 +12877,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.68,
+    "diesel": 1.99,
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Saurida",
@@ -12801,10 +12896,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Saurida",
@@ -12816,10 +12913,12 @@
    "fuels": [
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Skulas",
@@ -12876,13 +12975,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.669,
-    "diesel": 2.049,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.009
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Viada LT",
@@ -12897,13 +12996,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.079,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -12918,13 +13017,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -12939,13 +13038,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -12959,12 +13058,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.049
+    "petrol95": 1.759,
+    "diesel": 2.159
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -12979,13 +13078,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13000,13 +13099,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13021,13 +13120,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13042,13 +13141,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13063,13 +13162,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13084,13 +13183,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13105,13 +13204,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13126,13 +13225,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13147,13 +13246,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13168,13 +13267,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.049,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13189,13 +13288,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.679,
-    "diesel": 2.079,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13209,12 +13308,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.629,
-    "diesel": 2.029
+    "petrol95": 1.759,
+    "diesel": 2.159
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13228,12 +13327,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.639,
-    "diesel": 2.039
+    "petrol95": 1.759,
+    "diesel": 2.159
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:19Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -13491,10 +13590,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.98,
+    "lpg": 1.0
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Saurida",
@@ -13507,10 +13610,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.98
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13525,13 +13631,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Alauša",
@@ -13585,10 +13691,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 2.0,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13603,13 +13713,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:19Z"
   },
   {
    "company": "UAB Viada LT",
@@ -13624,13 +13734,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.699,
-    "diesel": 2.099,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Baltic Petroleum",
@@ -13869,10 +13979,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.69,
+    "diesel": 2.08,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Alauša",
@@ -14321,12 +14435,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.619,
-    "diesel": 2.019
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:48Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -14340,12 +14454,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.579,
-    "diesel": 1.979
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Neste Lietuva",
@@ -14359,12 +14473,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.594,
-    "diesel": 1.984
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Saurida",
@@ -14378,10 +14492,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:32Z"
   },
   {
    "company": "UAB Saurida",
@@ -14395,10 +14513,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.6,
+    "diesel": 1.99,
+    "lpg": 0.99
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -14413,13 +14535,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -14434,13 +14556,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -14455,13 +14577,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.069,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -14476,13 +14598,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.649,
-    "diesel": 2.059,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -14497,13 +14619,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.659,
-    "diesel": 2.069,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Alauša",
@@ -14644,13 +14766,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.749,
-    "diesel": 2.139,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.099
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
@@ -14870,12 +14992,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.664,
-    "diesel": 2.079
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:47Z"
   },
   {
    "company": "UAB Saurida",
@@ -14889,10 +15011,14 @@
     "diesel",
     "lpg"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.59,
+    "diesel": 1.96,
+    "lpg": 0.97
+   },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/tkTig8LdoLCx1rJBDKqZ258OWJlIcdAu5MxTkWJe.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:31Z"
   },
   {
    "company": "UAB Viada LT",
@@ -15126,13 +15252,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.689,
-    "diesel": 2.089,
+    "petrol95": 1.759,
+    "diesel": 2.159,
     "lpg": 1.069
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Alauša",
@@ -15189,13 +15315,13 @@
     "lpg"
    ],
    "prices": {
-    "petrol95": 1.599,
-    "diesel": 1.999,
+    "petrol95": 1.699,
+    "diesel": 2.099,
     "lpg": 1.059
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:03:20Z"
   },
   {
    "company": "UAB Naftos dujos",
@@ -15226,12 +15352,12 @@
     "diesel"
    ],
    "prices": {
-    "petrol95": 1.684,
-    "diesel": 2.034
+    "petrol95": 1.749,
+    "diesel": 2.139
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/IjggNIvuQ9mfmjxxzfU8CvmxjwjS1Aup3N2WUEz8.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:01:49Z"
   },
   {
    "company": "UAB Propano ir butano dujų centras",
@@ -15287,12 +15413,12 @@
    ],
    "prices": {
     "petrol95": 1.779,
-    "diesel": 2.139,
+    "diesel": 2.159,
     "lpg": 1.119
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/NqdMHAZsHLPqUeDXNk18yCkVCJVCiK6dbVc7TzAd.png",
-   "submitted_at": "2026-12-28T08:00:00Z"
+   "submitted_at": "2026-12-28T09:02:30Z"
   },
   {
    "company": "UAB Viada LT",
