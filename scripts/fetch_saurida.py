@@ -30,12 +30,9 @@ uniform +0.04 / +0.05 across min, median AND max with identical distribution
 shape, and LPG matched LEA exactly — the signature of a real price change LEA
 had not picked up, not of a parsing error.
 
-So this file is a STALENESS DETECTOR first and a price source second.
-
-  ⚠ DOES NOT PUBLISH PRICES TO THE APP. It writes data/sources/saurida.json
-  for verify_sources to compare against LEA. Letting a scraper overwrite LEA
-  prices would trade a known-stale risk for an unknown-wrong one, and "never
-  publish a wrong price" outranks "never publish a stale one".
+The snapshot supports comparison with LEA and the price_engine overlay.
+Only the latter can publish a quote, after matching the station and checking
+the timestamp and price basis. The timestamp records when we read the table.
 
 THE TRAP THAT WOULD HAVE WRECKED THIS
 -------------------------------------
@@ -147,7 +144,7 @@ def main():
         "source": "Saurida",
         "source_url": URL,
         "scope": "per_station",
-        "role": "independent cross-check against LEA — NOT published to the app",
+        "role": "LEA cross-check and newer prices for verified station matches",
         "fetched": dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
                      .isoformat().replace("+00:00", "Z"),
         "stations": len(stations),

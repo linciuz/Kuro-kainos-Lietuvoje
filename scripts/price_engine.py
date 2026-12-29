@@ -188,78 +188,89 @@ SAURIDA_PATH = os.path.join("data", "sources", "saurida.json")
 SAURIDA_NETWORK = "UAB Saurida"
 SAURIDA_MAX_AGE_H = 48        # fetched daily; older than this and we do not trust it
 SAURIDA_MAX_GAP = 0.25        # a bigger median gap means a different price BASIS, not a move
-SAURIDA_STOP = {"sav", "k", "g", "pr", "al", "r", "m", "kel", "plentas"}
 
-
-def _deacc(x):
-    import unicodedata
-    x = unicodedata.normalize("NFKD", (x or "").lower())
-    return "".join(c for c in x if not unicodedata.combining(c))
-
-
-def _stems(x, n=5):
-    """Lithuanian place names decline hard — the operator writes "Pasakarniai"
-    where LEA writes "Pasakarniu k.". Comparing 5-char stems bridges that; whole
-    words do not (measured: naive matching found 2/34, stems find 29/34)."""
-    ws = re.sub(r"[^a-z0-9]+", " ", _deacc(x)).split()
-    return {w[:n] for w in ws if len(w) > 3 and w not in SAURIDA_STOP}
-
-
-def _nums(x):
-    return set(re.findall(r"\b\d{1,3}[a-z]?\b", _deacc(x)))
+# Official operator labels paired with raw LEA identities on 2026-12-29.
+# https://www.saurida.lt/kuro-kainos-degalinese/ and https://www.saurida.lt/degalines/
+# Use LEA spellings here even where the display address differs. New and moved
+# sites need a reviewed pair before their operator prices can be applied.
+SAURIDA_SITES = {
+    "Akmenė": ("Akmenės I k., Plento g. 1, 85380", "Akmenės r. sav."),
+    "Alytus, Miškininkų g.": ("Alytus, Miškininkų g. 7, 62201", "Alytaus m. sav."),
+    "Alytus, Pramonės g.": ("Alytus, Pramonės g. 5, 62323", "Alytaus m. sav."),
+    "Babtai": ("Babtai, Vandžiogalos g. 3, 54328", "Kauno r. sav."),
+    "Domeikava": ("Domeikava, Muitinės g. 2, 54359", "Kauno r. sav."),
+    "Kalvarija": ("Kreivukės k., 69232", "Kalvarijos sav."),
+    "Kaunas": ("Kaunas, Garažų g. 20, 50314", "Kauno m. sav."),
+    "Klaipėda": ("Klaipėda, Jūrininkų pr. 29, 95225", "Klaipėdos r. sav."),
+    "Kušliškiai": ("Kušliškių k. Suvalkijos g. 15, 69200", "Kalvarijos sav."),
+    "Lazdijai": ("Panarvės k., 67168", "Lazdijų r. sav."),
+    "Lekėčiai": ("Lėkėčių k., Šakių g. 3, 71229", "Šakių r. sav."),
+    "Marijampolė": ("Marijampolė, Statybininkų g. 8, 68108", "Marijampolės sav."),
+    "Mauručiai": ("Mauručiai, Liepų g. 20, 59290", "Prienų r. sav."),
+    "N.Akmenė": ("Naujoji Akmenė, V. Kudirkos g. 18A, 85171", "Akmenės r. sav."),
+    "Neveronys, Martinavos g.": ("Neveronių k., Martinavos g. 1, 54475", "Kauno m. sav."),
+    "Pageležiai": ("Pageležių k, 20278", "Ukmergės r. sav."),
+    "Pašakarniai": ("Pašakarnių k. Pašakarnių g. 1, 85271", "Akmenės r. sav."),
+    "Pašvenčiai": ("Pašvenčio k., 74218", "Jurbarko r. sav."),
+    "Prienai": ("Ignacavos k., Kauno pl. 18, 59149", "Prienų r. sav."),
+    "Radviliškis": ("Radviliškis, Gedimino g. 50C, 82482", "Radviliškio r. sav."),
+    "Rumšiškės": ("Rumšiškės, Lekavičiaus g. 71, 56337", "Kaišiadorių r. sav."),
+    "Skuodas": ("Skuodas, Vytauto g. 20, 98123", "Skuodo r. sav."),
+    "Ukmergė, Kareivinių g.": ("Ukmergė, Kareivinių g. 64, 20184", "Ukmergės r. sav."),
+    "Ukmergė, Vilniaus g.": ("Ukmergė, Vilniaus g. 122, 20168", "Ukmergės r. sav."),
+    "Velžiai": ("Velžių k., Radviliškio plentas 2, 82218", "Radviliškio r. sav."),
+    "Vilnius, Jankiškių g.": ("Vilnius, Jankiškių g. 43a, 02300", "Vilniaus m. sav."),
+    "Vilnius, Rygos g. 2B": ("Vilnius, Rygos g. 2, 05264", "Vilniaus m. sav."),
+    "Vilnius, Stanevičiaus g. 3A": ("Vilnius, Stanevičiaus g. 3A, 07131", "Vilniaus m. sav."),
+    "Visaginas": ("Visaginas, Kosmoso g. 1, 31142", "Visagino sav."),
+    "Zujūnai": ("Zujūnai, Buivydiškių g. 1A, 14160", "Vilniaus r. sav."),
+    "Čekoniškės": ("Čekoniškių k., 14207", "Vilniaus r. sav."),
+    "Šiauliai, Pramonės g.": ("Šiauliai, Pramonės g. 7C, 78140", "Šiaulių m. sav."),
+    "Šiauliai, Vilniaus g.": ("Šiauliai, Vilniaus g. 373A, 76326", "Šiaulių m. sav."),
+    "Šilalė": ("Šilalė, Rytinio kelio g. 19, 75133", "Šilalės r. sav."),
+}
 
 
 def match_saurida_rows(rows, stations):
-    """Join operator rows to individual stations; ties remain unmatched."""
-    ours = [s for s in stations if s.get("network") == SAURIDA_NETWORK]
-    pairs, used = [], set()
-    for p in rows:
-        ps, pn = _stems(p.get("name")), _nums(p.get("name"))
-        cands = []
-        for i, s in enumerate(ours):
-            if i in used:
-                continue
-            overlap = ps & _stems(f"{s.get('address')} {s.get('municipality')}")
-            if not overlap:
-                continue
-            score = len(overlap) + (2 if pn and pn & _nums(s.get("address")) else 0)
-            cands.append((score, i))
-        cands.sort(key=lambda t: -t[0])
-        if cands and (len(cands) == 1 or cands[0][0] > cands[1][0]):
-            used.add(cands[0][1])
-            pairs.append((p, ours[cands[0][1]]))
-    return pairs
+    """Match only one operator row to one complete, unambiguous LEA identity."""
+    def clean(value):
+        return " ".join((value or "").split())
+
+    sites = {}
+    for station in stations:
+        if station.get("network") == SAURIDA_NETWORK:
+            key = clean(station.get("address")), clean(station.get("municipality"))
+            sites.setdefault(key, []).append(station)
+
+    prices = {}
+    for row in rows:
+        key = SAURIDA_SITES.get(clean(row.get("name")))
+        if key:
+            prices.setdefault(key, []).append(row)
+    return [(group[0], sites[key][0]) for key, group in prices.items()
+            if len(group) == 1 and len(sites.get(key, ())) == 1]
 
 
 def saurida_overlay(stations):
-    """Serve Saurida's OWN published prices where they are newer than LEA's.
-
-    Saurida is the only Lithuanian chain besides Circle K that publishes real
-    per-station prices (surveyed 2026-08-11: Viada, Baltic Petroleum, Neste,
-    Emsi and Orlen retail all decline to). It is therefore the only place we can
-    beat LEA when LEA lags — and LEA does lag: measured 2026-08-11, LEA had this
-    chain frozen at 1.650/1.850 since 08-06 while the operator showed 1.690/1.900.
-
-    A MIS-JOIN WOULD BE THE WORST BUG THIS APP CAN HAVE — one station's price
-    shown at another station's address — so a row is used ONLY when it has a
-    single unambiguous winner. Validation that the joins are right, run against
-    live data: every one of the 27 matched petrol95 pairs showed the identical
-    +0.040 offset, and diesel 24/27 at +0.050. Random mis-joins cannot produce
-    a constant offset; a scattered distribution here would mean the matcher is
-    wrong, which is exactly what the basis guard below re-checks every run.
-    """
+    """Serve the operator's own prices only for verified matches newer than LEA."""
     try:
         with open(SAURIDA_PATH, encoding="utf-8") as handle:
             d = json.load(handle)
         fetched = _parse_ts(d["fetched"])
     except (OSError, json.JSONDecodeError, KeyError, TypeError):
         return 0
-    if not fetched or (_now_utc() - fetched).total_seconds() / 3600 > SAURIDA_MAX_AGE_H:
-        print("[engine] saurida: cross-check too old to serve — leaving LEA prices")
+    age = _now_utc() - fetched if fetched else None
+    if (d.get("source") != "Saurida" or d.get("scope") != "per_station"
+            or d.get("stale_kept") or d.get("generated_stale_kept")
+            or age is None or not dt.timedelta(0) <= age <= dt.timedelta(hours=SAURIDA_MAX_AGE_H)):
+        print("[engine] saurida: no fresh per-station snapshot, keeping LEA prices")
         return 0
 
     rows = d.get("prices") or []
     pairs = match_saurida_rows(rows, stations)
+    if len(pairs) != len(rows):
+        print(f"::warning::[engine] saurida: skipped {len(rows) - len(pairs)} operator rows "
+              "without a unique address match. Check SAURIDA_SITES against the directory.")
 
     # BASIS GUARD. The chain being a few cents off LEA is a price move; being far
     # off means we are reading a different KIND of number (ex-VAT, a promo, or a
@@ -421,7 +432,13 @@ def resolve(results=None, previous=None):
     # Applied AFTER the LEA merge and only where it is strictly newer, so LEA
     # stays the default and the operator's own page only wins when it is ahead.
     if best["source"] != "retained":
-        saurida_overlay(stations)
+        # A newer operator check can arrive before today's national release.
+        # Keep its quotes live without changing the prior day's history.
+        before_operator = publication_summary or fp.summarize(stations)
+        if saurida_overlay(stations) and any(
+                s.get("price_src") == "saurida" and s["price_updated"][:10] > best["date"]
+                for s in stations):
+            publication_summary = before_operator
     priced = [s for s in stations if any(s.get(f) is not None for f in FUELS)]
     if len(priced) < 400:
         raise RuntimeError(f"merged result has only {len(priced)} priced stations")
