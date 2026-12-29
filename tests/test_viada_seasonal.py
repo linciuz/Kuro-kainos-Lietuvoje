@@ -18,6 +18,41 @@ class ViadaSeasonalTests(unittest.TestCase):
     def setUpClass(cls):
         cls.html = (Path(__file__).parent / 'fixtures/viada_listing_20261006.html').read_text(encoding='utf-8')
 
+    def test_wednesday_prices_above_two_euros_are_not_dropped(self):
+        # ViadaPLUS offers for 18 and 25 November, in the website's dated format.
+        # https://www.autoyas.com/LT/Unknown/385539654932956/VIADA-Lietuva
+        url = promo.BASE + promo.WED_SLUG + '/'
+        for day, diesel, petrol, lpg in (
+            ('2026-11-18', '2,069', '1,599', '0,979'),
+            ('2026-11-25', '2,049', '1,579', '0,959'),
+        ):
+            with self.subTest(day=day):
+                text = (f'Pasiūlymas galioja: {day}<br>'
+                        f'Dyzelinas – {diesel}&nbsp;Eur/l; '
+                        f'Visas benzinas – {petrol} Eur/l; '
+                        'Žymėtas dyzelinas (Dž) – 1,499 Eur/l; '
+                        f'Dujos (LPG) – {lpg} Eur/l')
+                offer = promo.parse_wednesday(text, url)
+                self.assertEqual(offer['valid_date'], day)
+                self.assertEqual(offer['prices'], {
+                    'diesel': float(diesel.replace(',', '.')),
+                    'petrol95': float(petrol.replace(',', '.')),
+                    'lpg': float(lpg.replace(',', '.')),
+                })
+                active = self.refresh(day + 'T10:00:00Z', (offer, False), prior=False)
+                self.assertEqual(active['wednesday'], offer)
+                expired = self.refresh(day + 'T22:00:00Z', (offer, False), prior=False)
+                self.assertNotIn('wednesday', expired)
+                self.assertIsNone(promo.parse_wednesday(text.split('<br>')[1], url))
+
+    def test_marked_diesel_or_out_of_range_prices_cannot_complete_an_offer(self):
+        url = promo.BASE + promo.WED_SLUG + '/'
+        text = ('Pasiūlymas galioja: 2026-11-25<br>Dyzelinas – 2,049 Eur/l; '
+                'Žymėtas dyzelinas (Dž) – 1,499 Eur/l; ')
+        for extra in ('', 'Benzinas – 3,500 Eur/l', 'Dujos (LPG) – 0,300 Eur/l'):
+            with self.subTest(extra=extra):
+                self.assertIsNone(promo.parse_wednesday(text + extra, url))
+
     def test_actual_listing_is_recognized_and_has_no_wednesday_offer(self):
         with patch.object(promo, '_http_get', return_value=(200, self.html)):
             slugs, verified = promo.discover_listing_slugs()

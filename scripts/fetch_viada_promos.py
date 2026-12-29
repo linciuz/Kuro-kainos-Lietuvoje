@@ -305,7 +305,7 @@ def parse_wednesday(html, url):
         return None
 
     prices = {}
-    for m in re.finditer(r"([A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž0-9()\s]{3,60}?)\s*[–—−-]\s*([01],\d{3})\s*Eur\s*/?\s*l", txt):
+    for m in re.finditer(r"([A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž0-9()\s]{3,60}?)\s*[–—−-]\s*([0-9],\d{3})\s*Eur\s*/?\s*l", txt):
         label = deaccent(m.group(1))
         val = round(float(m.group(2).replace(",", ".")), 3)
         if not (0.3 < val < 3.5):
