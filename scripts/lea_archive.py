@@ -6,7 +6,7 @@ import os
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -14,7 +14,8 @@ from openpyxl import load_workbook
 
 import fetch_prices as fp
 
-ARCHIVE_PAGE = urljoin(fp.PAGE_URL, "/dk-pr-pr-duomenys/")
+SITE_ROOT = urljoin(fp.PAGE_URL, "/")
+ARCHIVE_PAGE = urljoin(SITE_ROOT, "dk-pr-pr-duomenys/")
 HEADERS = ("Įmonė", "Savivaldybė", "Adresas", "Degalų tipas", "Kaina (EUR/l)", "Pateikimo data")
 FUELS = {"95 benzinas": "petrol95", "Dyzelinas": "diesel", "SND": "lpg"}
 
@@ -29,7 +30,41 @@ class _Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         href = dict(attrs).get("href")
         if tag == "a" and href:
-            self.urls.add(urljoin(fp.PAGE_URL, href))
+            # Both LEA pages set their base href to the site root.
+            self.urls.add(urljoin(SITE_ROOT, href))
+
+
+def _workbook_url(links, today):
+    """Read the LEA file address from the page, without contacting Office."""
+    dated = {}
+    legacy = set()
+    for link in links:
+        if link.startswith("https://ltenergagen.sharepoint.com/:x:/"):
+            legacy.add(link.split("#", 1)[0])
+            continue
+        if link.startswith("https://view.officeapps.live.com/op/view.aspx?"):
+            sources = parse_qs(urlsplit(link).query, keep_blank_values=True).get("src", [])
+            if len(sources) != 1:
+                continue
+            link = sources[0]
+        match = re.fullmatch(r"https://www\.ena\.lt/uploads/(?:[A-Za-z0-9_-]+/)*"
+                             r"DK-(20[0-9]{2}-[0-9]{2}-[0-9]{2})\.xlsx", link)
+        if not match:
+            continue
+        try:
+            day = dt.date.fromisoformat(match[1])
+        except ValueError:
+            continue
+        if day <= today:
+            dated.setdefault(day, set()).add(link)
+
+    candidates = dated[max(dated)] if dated else legacy
+    if len(candidates) != 1:
+        raise ValueError(f"expected one LEA workbook, found {len(candidates)}")
+    link = next(iter(candidates))
+    if dated:
+        return link
+    return link + ("&" if "?" in link else "?") + "download=1"
 
 
 def _get(session, url):
@@ -64,12 +99,8 @@ def _download():
         index = _get(session, ARCHIVE_PAGE)
         if os.getenv("LEA_JOB_WORKBOOK"):
             Path(os.environ["LEA_JOB_WORKBOOK"]).with_suffix(".html").write_bytes(index)
-        links = [url for url in _Links(index).urls
-                 if url.startswith("https://ltenergagen.sharepoint.com/:x:/")]
-        if len(links) != 1:
-            raise ValueError(f"expected one LEA workbook, found {len(links)}")
-        link = links[0].split("#", 1)[0]
-        return _get(session, link + ("&" if "?" in link else "?") + "download=1")
+        today = dt.datetime.now(ZoneInfo("Europe/Vilnius")).date()
+        return _get(session, _workbook_url(_Links(index).urls, today))
 
 
 def _stations(rows):
