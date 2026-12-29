@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-29T09:45:48Z",
+    "resolved_utc": "2026-12-29T10:00:47Z",
     "winner_counts": {
       "portal": 724,
       "unpriced": 35
@@ -17,20 +17,20 @@
         "date": "2026-12-29",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-29T09:45:48Z"
+        "fetched_utc": "2026-12-29T10:00:46Z"
       }
     ]
   },
   "summary": {
     "petrol95": {
       "min": 1.549,
-      "avg": 1.685,
+      "avg": 1.684,
       "max": 1.8,
       "count": 706
     },
     "diesel": {
       "min": 1.929,
-      "avg": 2.08,
+      "avg": 2.079,
       "max": 2.21,
       "count": 707
     },
@@ -3071,15 +3071,17 @@
       "address": "Kaunas, Ateities pl. 50B, 52106",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.669,
-      "diesel": 2.069,
+      "petrol95": 1.659,
+      "diesel": 2.059,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T11:59:25+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:59",
       "lat": 54.92626,
       "lon": 24.06031,
       "approx": false,
@@ -3090,15 +3092,17 @@
       "address": "Kaunas, Raudondvario pl. 103, 47185",
       "municipality": "Kauno m. sav.",
       "locality": "",
-      "petrol95": 1.669,
-      "diesel": 2.069,
+      "petrol95": 1.659,
+      "diesel": 2.059,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T11:59:25+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:59",
       "lat": 54.90683,
       "lon": 23.87285,
       "approx": false,
@@ -10255,15 +10259,17 @@
       "address": "Ukmergė, Kauno g. 45B, 20119",
       "municipality": "Ukmergės r. sav.",
       "locality": "",
-      "petrol95": 1.719,
-      "diesel": 2.109,
+      "petrol95": 1.699,
+      "diesel": 2.089,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T11:59:25+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:59",
       "lat": 55.24206,
       "lon": 24.74291,
       "approx": false,
@@ -12405,15 +12411,17 @@
       "address": "Vilnius, Eišiškių pl. 82, 02200",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.739,
-      "diesel": 2.139,
+      "petrol95": 1.729,
+      "diesel": 2.129,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T11:54:22+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:54",
       "lat": 54.62137,
       "lon": 25.24287,
       "approx": false,
@@ -12557,15 +12565,17 @@
       "address": "Vilnius, Dariaus ir Girėno g. 17, 02169",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.744,
-      "diesel": 2.139,
+      "petrol95": 1.734,
+      "diesel": 2.134,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T11:54:22+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:54",
       "lat": 54.65507,
       "lon": 25.27073,
       "approx": false,
@@ -12576,15 +12586,17 @@
       "address": "Vilnius, Rygos g. 2, 05259",
       "municipality": "Vilniaus m. sav.",
       "locality": "",
-      "petrol95": 1.709,
-      "diesel": 2.099,
+      "petrol95": 1.689,
+      "diesel": 2.089,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T11:59:25+02:00",
       "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:59",
       "lat": 54.71557,
       "lon": 25.22888,
       "approx": false,
