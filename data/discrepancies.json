@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T08:16:34Z",
-  "lea_date": "2026-12-28",
+  "generated": "2026-12-29T08:30:57Z",
+  "lea_date": "2026-12-29",
   "threshold": 0.015,
   "sources": [
     "Circle K",
@@ -13,9 +13,9 @@
         "UAB Circle K Lietuva"
       ],
       "fuel": "petrol95",
-      "lea_min": 1.584,
+      "lea_min": 1.684,
       "live": 1.749,
-      "delta": 0.165,
+      "delta": 0.065,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
@@ -28,14 +28,31 @@
         "UAB Circle K Lietuva"
       ],
       "fuel": "diesel",
-      "lea_min": 1.979,
+      "lea_min": 2.079,
       "live": 2.139,
-      "delta": 0.16,
+      "delta": 0.06,
       "direction": "up",
       "scope": "network_lowest",
       "source": "Circle K",
       "source_url": "https://www.circlek.lt/privatiems/degalu-kainos",
       "stated_date": "gruodžio 28"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "diesel",
+      "lea_min": 1.99,
+      "live": 2.01,
+      "delta": 0.02,
+      "direction": "up",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Pašvenčio k., 74218|Jurbarko r. sav.",
+      "address": "Pašvenčio k., 74218"
     }
   ]
 }
