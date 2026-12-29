@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-29T17:00:54Z",
+    "resolved_utc": "2026-12-29T18:00:31Z",
     "winner_counts": {
       "portal": 725,
       "unpriced": 34
@@ -17,7 +17,7 @@
         "date": "2026-12-29",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-29T17:00:54Z"
+        "fetched_utc": "2026-12-29T18:00:31Z"
       }
     ]
   },
@@ -324,9 +324,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.423527,
-      "lon": 24.020394,
-      "approx": false
+      "lat": 54.423117,
+      "lon": 24.018046,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Saurida",
@@ -1366,10 +1367,10 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "18:02",
-      "lat": 55.071207,
-      "lon": 24.257898,
+      "lat": 55.070886,
+      "lon": 24.258832,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -1451,9 +1452,12 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "12:12",
-      "lat": 55.067137,
-      "lon": 24.287969,
-      "approx": false
+      "lat": 55.072115,
+      "lon": 24.294946,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Jonava, Taurostos g. 60, 55195",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "Sigito Rimkevičiaus komercinė įmonė",
@@ -1731,9 +1735,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.083916,
-      "lon": 22.606942,
-      "approx": false
+      "lat": 55.082318,
+      "lon": 22.610923,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Pašvenčio k., Pašvenčio g. 1A, 74218",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "AB Orlen Baltics Retail",
@@ -1964,10 +1971,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.322289,
-      "lon": 23.141419,
+      "lat": 54.32286,
+      "lon": 23.141192,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Circle K Lietuva",
@@ -2669,10 +2676,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.93601,
-      "lon": 23.96597,
+      "lat": 54.934968,
+      "lon": 23.966167,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Circle K Lietuva",
@@ -2688,10 +2695,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.93307,
-      "lon": 23.96542,
+      "lat": 54.93361,
+      "lon": 23.965471,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Circle K Lietuva",
@@ -2823,9 +2830,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.920991,
-      "lon": 23.824686,
-      "approx": false
+      "lat": 54.921132,
+      "lon": 23.825926,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Dujovita",
@@ -2901,10 +2909,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.931664,
-      "lon": 23.918043,
+      "lat": 54.932386,
+      "lon": 23.917943,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Emsi",
@@ -2928,10 +2936,12 @@
       },
       "price_intraday": true,
       "price_time": "18:04",
-      "lat": 54.884588,
-      "lon": 24.006121,
+      "lat": 54.885081,
+      "lon": 24.006075,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified",
+      "display_address": "Kaunas, T. Masiulio g. 16C, 52375",
+      "display_address_source": "https://emsi.lt/wp-content/uploads/2026/12/EMSI-Degaliniu_sarasas-2026-12-23.pdf"
     },
     {
       "network": "UAB Emsi",
@@ -2948,9 +2958,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.862114,
-      "lon": 23.845935,
-      "approx": false
+      "lat": 54.859289,
+      "lon": 23.83691,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Kaunas, Liuksemburgo aklg. 27, 46401",
+      "display_address_source": "https://emsi.lt/wp-content/uploads/2026/12/EMSI-Degaliniu_sarasas-2026-12-23.pdf"
     },
     {
       "network": "UAB Emsi",
@@ -3287,9 +3300,10 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "16:44",
-      "lat": 54.915978,
-      "lon": 23.953599,
-      "approx": false
+      "lat": 54.916241,
+      "lon": 23.954033,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -5038,9 +5052,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.720315,
-      "lon": 21.136634,
-      "approx": false
+      "lat": 55.719312,
+      "lon": 21.14015,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -5209,9 +5224,12 @@
       },
       "price_intraday": true,
       "price_time": "15:28",
-      "lat": 55.686493,
-      "lon": 21.145677,
-      "approx": false
+      "lat": 55.685288,
+      "lon": 21.147101,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Klaipėda, Minijos g. 94, 93239",
+      "display_address_source": "https://stateta.lt/"
     },
     {
       "network": "UAB Trevena",
@@ -5683,9 +5701,12 @@
         "lpg"
       ],
       "no_price": true,
-      "lat": 55.721342,
-      "lon": 21.385487,
-      "approx": false
+      "lat": 55.713836,
+      "lon": 21.386626,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Gargždai, Kretingos Plento g. 1, 96122",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "UAB Trevena",
@@ -5943,9 +5964,12 @@
         "lpg"
       ],
       "no_price": true,
-      "lat": 56.026775,
-      "lon": 21.262624,
-      "approx": false
+      "lat": 56.024814,
+      "lon": 21.264982,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Darbėnai, Maloniškių g. 13, 97264",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "UAB Viada LT",
@@ -6087,9 +6111,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.827171,
-      "lon": 24.985997,
-      "approx": false
+      "lat": 55.82749,
+      "lon": 24.985695,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Viada LT",
@@ -6400,9 +6425,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.290358,
-      "lon": 24.252998,
-      "approx": false
+      "lat": 55.290432,
+      "lon": 24.252548,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -6604,9 +6630,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.250702,
-      "lon": 23.546831,
-      "approx": false
+      "lat": 54.233269,
+      "lon": 23.539946,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Panarvės k., Panarvės g. 1, 67168",
+      "display_address_source": "https://www.saurida.lt/stovejimo-aiksteles/"
     },
     {
       "network": "UAB Viada LT",
@@ -6621,10 +6650,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-29T16:13:11+02:00",
+      "price_updated": "2026-12-29T19:37:10+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "16:13",
+      "price_time": "19:37",
       "lat": 54.228722,
       "lon": 23.528346,
       "approx": false,
@@ -6672,9 +6701,10 @@
       },
       "price_intraday": true,
       "price_time": "15:01",
-      "lat": 54.562859,
-      "lon": 23.366533,
-      "approx": false
+      "lat": 54.562137,
+      "lon": 23.366404,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Alauša",
@@ -6977,9 +7007,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.577893,
-      "lon": 23.376915,
-      "approx": false
+      "lat": 54.578058,
+      "lon": 23.377816,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Marijampolė, Statybininkų g. 8B, 68108",
+      "display_address_source": "https://www.saurida.lt/stovejimo-aiksteles/"
     },
     {
       "network": "UAB Stateta",
@@ -7324,9 +7357,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 56.31764,
-      "lon": 22.013597,
-      "approx": false
+      "lat": 56.317994,
+      "lon": 22.018626,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Židikai, Mažeikių g. 9, 89442",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "UAB Viada LT",
@@ -7865,9 +7901,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.746586,
-      "lon": 24.329157,
-      "approx": false
+      "lat": 55.746497,
+      "lon": 24.329929,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Deliuvis",
@@ -7903,10 +7940,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.731076,
-      "lon": 24.341052,
+      "lat": 55.731935,
+      "lon": 24.340749,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Jozita",
@@ -8240,10 +8277,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.67337,
-      "lon": 24.33583,
+      "lat": 55.672734,
+      "lon": 24.336643,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Emsi",
@@ -9419,9 +9456,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.260897,
-      "lon": 23.488992,
-      "approx": false
+      "lat": 55.258791,
+      "lon": 23.495941,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Ariogala, Žemaičių g. 34, 60255",
+      "display_address_source": "https://emsi.lt/wp-content/uploads/2026/12/EMSI-Degaliniu_sarasas-2026-12-23.pdf"
     },
     {
       "network": "UAB Emsi",
@@ -9497,15 +9537,18 @@
       "locality": "",
       "petrol95": null,
       "diesel": null,
-      "lpg": 0.87,
+      "lpg": 0.92,
       "fuels": [
         "lpg"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T19:06:15+02:00",
       "price_src": "portal",
-      "lat": 55.391232,
-      "lon": 23.127085,
-      "approx": false
+      "price_intraday": true,
+      "price_time": "19:06",
+      "lat": 55.391563,
+      "lon": 23.127486,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Naftrus",
@@ -9931,9 +9974,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 56.261388,
-      "lon": 21.529906,
-      "approx": false
+      "lat": 56.260786,
+      "lon": 21.530076,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Skuodas, Vytauto g. 20F, 98123",
+      "display_address_source": "https://www.saurida.lt/stovejimo-aiksteles/"
     },
     {
       "network": "UAB Viada LT",
@@ -10070,10 +10116,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-29T18:27:29+02:00",
+      "price_updated": "2026-12-29T19:52:56+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "18:27",
+      "price_time": "19:52",
       "lat": 55.401573,
       "lon": 22.597744,
       "approx": false
@@ -10156,9 +10202,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.258347,
-      "lon": 22.294142,
-      "approx": false
+      "lat": 55.258275,
+      "lon": 22.294626,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Madalva",
@@ -10612,9 +10659,10 @@
       },
       "price_intraday": true,
       "price_time": "15:28",
-      "lat": 54.630862,
-      "lon": 24.922588,
-      "approx": false
+      "lat": 54.630735,
+      "lon": 24.922138,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Viada LT",
@@ -10660,9 +10708,10 @@
       },
       "price_intraday": true,
       "price_time": "15:01",
-      "lat": 55.244496,
-      "lon": 24.75002,
-      "approx": false
+      "lat": 55.244221,
+      "lon": 24.749789,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Baltic Petroleum",
@@ -11012,10 +11061,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.50521,
-      "lon": 25.62127,
+      "lat": 55.505033,
+      "lon": 25.620928,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Dujotena",
@@ -11049,9 +11098,10 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "14:54",
-      "lat": 55.481163,
-      "lon": 25.579652,
-      "approx": false
+      "lat": 55.481535,
+      "lon": 25.57886,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -11254,9 +11304,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.210246,
-      "lon": 24.576812,
-      "approx": false
+      "lat": 54.210626,
+      "lon": 24.57792,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Varėna, Savanorių g. 5B, 65186",
+      "display_address_source": "https://www.circlek.lt/station/circle-k-varena"
     },
     {
       "network": "UAB Viada LT",
@@ -11528,8 +11581,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T19:06:41+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-29T19:06:39+02:00",
+        "diesel": "2026-12-29T19:06:40+02:00",
+        "lpg": "2026-12-29T19:06:41+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "19:06",
       "lat": 54.720866,
       "lon": 25.284772,
       "approx": false
@@ -11602,9 +11662,10 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "15:01",
-      "lat": 54.727634,
-      "lon": 25.236304,
-      "approx": false
+      "lat": 54.727637,
+      "lon": 25.235197,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Alauša",
@@ -11665,9 +11726,10 @@
       },
       "price_intraday": true,
       "price_time": "15:01",
-      "lat": 54.665258,
-      "lon": 25.274097,
-      "approx": false
+      "lat": 54.665833,
+      "lon": 25.274061,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Alauša",
@@ -12405,10 +12467,10 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "18:00",
-      "lat": 54.627394,
-      "lon": 25.149295,
+      "lat": 54.627208,
+      "lon": 25.148971,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Emsi",
@@ -13091,10 +13153,10 @@
       "price_src": "portal",
       "price_intraday": true,
       "price_time": "14:34",
-      "lat": 54.66822,
-      "lon": 25.26512,
+      "lat": 54.668004,
+      "lon": 25.264745,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -13252,9 +13314,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.721616,
-      "lon": 25.255387,
-      "approx": false
+      "lat": 54.721693,
+      "lon": 25.255867,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Vilnius, S. Stanevičiaus g. 3A, 07131",
+      "display_address_source": "https://www.saurida.lt/degalines/"
     },
     {
       "network": "UAB Saurida",
@@ -13269,9 +13334,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.71563,
-      "lon": 25.228706,
-      "approx": false
+      "lat": 54.715684,
+      "lon": 25.22833,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Vilnius, Rygos g. 2B, 05259",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "UAB Skulas",
@@ -13314,9 +13382,10 @@
       },
       "price_intraday": true,
       "price_time": "15:28",
-      "lat": 54.723146,
-      "lon": 25.241059,
-      "approx": false
+      "lat": 54.723249,
+      "lon": 25.241756,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Viada LT",
@@ -13999,9 +14068,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 54.724842,
-      "lon": 25.185979,
-      "approx": false
+      "lat": 54.72375,
+      "lon": 25.191284,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Saurida",
@@ -14449,8 +14519,14 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-29T10:00:00+02:00",
+      "price_updated": "2026-12-29T19:04:07+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-29T19:04:06+02:00",
+        "diesel": "2026-12-29T19:04:07+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "19:04",
       "lat": 54.295226,
       "lon": 25.360219,
       "approx": false,
@@ -14587,9 +14663,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.91673,
-      "lon": 23.246901,
-      "approx": false
+      "lat": 55.916276,
+      "lon": 23.246973,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Apsaga",
@@ -14625,9 +14702,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.941271,
-      "lon": 23.326273,
-      "approx": false
+      "lat": 55.940557,
+      "lon": 23.326147,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Baltic Petroleum",
@@ -14686,9 +14764,12 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.909031,
-      "lon": 23.320663,
-      "approx": false
+      "lat": 55.909253,
+      "lon": 23.319491,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Šiauliai, Pramonės g. 17A, 78136",
+      "display_address_source": "https://www.circlek.lt/station/circle-k-pabaliai"
     },
     {
       "network": "UAB Circle K Lietuva",
@@ -15370,10 +15451,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.541885,
-      "lon": 22.491621,
+      "lat": 55.541175,
+      "lon": 22.490946,
       "approx": false,
-      "coord_source": "lea_portal"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -15530,10 +15611,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.349229,
-      "lon": 21.468518,
+      "lat": 55.34875,
+      "lon": 21.469228,
       "approx": false,
-      "coord_source": "chain"
+      "coord_source": "verified"
     },
     {
       "network": "UAB Eniris",
@@ -15730,9 +15811,10 @@
       ],
       "price_updated": "2026-12-29T10:00:00+02:00",
       "price_src": "portal",
-      "lat": 55.137806,
-      "lon": 26.155728,
-      "approx": false
+      "lat": 55.138414,
+      "lon": 26.156545,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Neste Lietuva",
@@ -16328,9 +16410,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 54.423527,
-      "lon": 24.020394,
-      "approx": false
+      "lat": 54.423117,
+      "lon": 24.018046,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Saurida",
@@ -16458,9 +16541,12 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 54.577893,
-      "lon": 23.376915,
-      "approx": false
+      "lat": 54.578058,
+      "lon": 23.377816,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Marijampolė, Statybininkų g. 8B, 68108",
+      "display_address_source": "https://www.saurida.lt/stovejimo-aiksteles/"
     },
     {
       "network": "UAB Saurida",
@@ -16660,9 +16746,10 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 54.724842,
-      "lon": 25.185979,
-      "approx": false
+      "lat": 54.72375,
+      "lon": 25.191284,
+      "approx": false,
+      "coord_source": "verified"
     },
     {
       "network": "UAB Saurida",
@@ -16818,9 +16905,12 @@
         "petrol95"
       ],
       "no_price": true,
-      "lat": 56.31764,
-      "lon": 22.013597,
-      "approx": false
+      "lat": 56.317994,
+      "lon": 22.018626,
+      "approx": false,
+      "coord_source": "verified",
+      "display_address": "Židikai, Mažeikių g. 9, 89442",
+      "display_address_source": "https://fuelis.lt/atviri-duomenys.html#adresai"
     },
     {
       "network": "UAB Valdegra",
