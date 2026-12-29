@@ -3,12 +3,12 @@
  "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
  "scope": "per_station",
  "role": "independent cross-check against LEA — NOT published to the app",
- "fetched": "2026-12-28T23:31:52Z",
+ "fetched": "2026-12-29T13:59:29Z",
  "stations": 34,
  "summary": {
   "diesel": {
    "min": 1.96,
-   "max": 2.08,
+   "max": 2.01,
    "count": 31,
    "median": 1.99
   },
@@ -20,7 +20,7 @@
   },
   "lpg": {
    "min": 0.92,
-   "max": 1.0,
+   "max": 0.99,
    "count": 30,
    "median": 0.99
   }
@@ -52,9 +52,9 @@
   },
   {
    "name": "Domeikava",
-   "diesel": 2.03,
+   "diesel": 1.99,
    "petrol95": 1.63,
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Marijampolė",
@@ -68,11 +68,11 @@
   },
   {
    "name": "Vilnius, Stanevičiaus g. 3A",
-   "lpg": 0.99
+   "lpg": 0.98
   },
   {
    "name": "Vilnius, Rygos g. 2B",
-   "lpg": 0.99
+   "lpg": 0.98
   },
   {
    "name": "Velžiai",
@@ -96,7 +96,7 @@
    "name": "Vilnius, Jankiškių g.",
    "diesel": 1.99,
    "petrol95": 1.68,
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Ukmergė, Vilniaus g.",
@@ -130,9 +130,9 @@
   },
   {
    "name": "Rumšiškės",
-   "diesel": 2.03,
+   "diesel": 1.99,
    "petrol95": 1.64,
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Radviliškis",
@@ -142,13 +142,13 @@
   },
   {
    "name": "Prienai",
-   "diesel": 2.0,
-   "petrol95": 1.65,
-   "lpg": 1.0
+   "diesel": 1.99,
+   "petrol95": 1.63,
+   "lpg": 0.99
   },
   {
    "name": "Pašvenčiai",
-   "diesel": 2.01,
+   "diesel": 1.99,
    "petrol95": 1.63,
    "lpg": 0.99
   },
@@ -172,7 +172,7 @@
   },
   {
    "name": "Lekėčiai",
-   "diesel": 2.08,
+   "diesel": 2.01,
    "petrol95": 1.69,
    "lpg": 0.99
   },
@@ -184,7 +184,7 @@
   },
   {
    "name": "Kalvarija",
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Čekoniškės",
@@ -193,9 +193,9 @@
   },
   {
    "name": "Babtai",
-   "diesel": 2.03,
+   "diesel": 1.99,
    "petrol95": 1.62,
-   "lpg": 1.0
+   "lpg": 0.99
   },
   {
    "name": "Alytus, Pramonės g.",
@@ -218,7 +218,7 @@
    "name": "Zujūnai",
    "diesel": 1.98,
    "petrol95": 1.6,
-   "lpg": 1.0
+   "lpg": 0.99
   }
  ]
 }
