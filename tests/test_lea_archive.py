@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import MagicMock, patch
+from urllib.parse import quote
 
 from openpyxl import Workbook
 
@@ -26,6 +27,9 @@ import verify_sources
 ORLEN = ("AB Orlen Baltics Retail", "Mažeikių r. sav.", "Mažeikiai, Žemaitijos g. 42, 89239")
 KARTENA = ("I.Stonkuvienės prekybos įmonė", "Kretingos r. sav.", "Kartena, Kretingos g. 51, 97351")
 DAY = dt.datetime(2026, 12, 16)
+# Source and viewer link on LEA's raw-data page on 2026-12-29.
+ENA_FILE = "https://www.ena.lt/uploads/2026-EDAC/dk-degalinese-2026/DK-2026-12-29.xlsx"
+VIEWER = "https://view.officeapps.live.com/op/view.aspx?src="
 ROWS = [
     ("UAB Eniris", "Akmenės r. sav.", "Skabeikių k. 4, 85233", "SND", 0.889, dt.datetime(2026, 4, 8)),
     (*ORLEN, "SND", 0.989, DAY - dt.timedelta(days=1)),
@@ -99,6 +103,43 @@ class ArchiveTests(unittest.TestCase):
         for links in (wrong, share + share.replace(b"/book", b"/other")):
             with patch.object(archive, "_get", side_effect=[page, links]), self.assertRaises(ValueError):
                 archive._download()
+
+    @patch.object(archive.dt, "datetime", wraps=dt.datetime)
+    def test_ena_workbook_from_office_viewer_or_direct_link(self, clock):
+        clock.now.return_value = dt.datetime(2026, 12, 29, 18)
+        wrapper = VIEWER + quote(ENA_FILE, safe="")
+        direct = ENA_FILE.removeprefix("https://www.ena.lt/")
+        for href in (wrapper, ENA_FILE, direct, "/" + direct):
+            with self.subTest(href=href):
+                page = b'<a href="dk-pr-pr-duomenys/">'
+                index = f'<a href="{href}">2026 m.</a>'.encode()
+                with patch.object(archive, "_get", side_effect=[page, index, b"book"]) as get:
+                    self.assertEqual(archive._download(), b"book")
+                self.assertEqual([c.args[1] for c in get.call_args_list],
+                                 [archive.fp.PAGE_URL, archive.ARCHIVE_PAGE, ENA_FILE])
+
+    def test_select_latest_distinct_ena_file_across_years(self):
+        today = dt.date(2026, 12, 29)
+        older = ENA_FILE.replace("2026", "2025")
+        future = ENA_FILE.replace("2026", "2027")
+        legacy = "https://ltenergagen.sharepoint.com/:x:/book"
+        links = [older, ENA_FILE, VIEWER + quote(ENA_FILE, safe=""), legacy, future]
+        self.assertEqual(archive._workbook_url(links, today), ENA_FILE)
+        self.assertEqual(archive._workbook_url(links, today.replace(year=2027)), future)
+        with self.assertRaises(ValueError):
+            archive._workbook_url([ENA_FILE, ENA_FILE.replace("EDAC", "duplicate")], today)
+
+    def test_unsafe_ambiguous_or_unrelated_excel_links_fail_closed(self):
+        src = quote(ENA_FILE, safe="")
+        for link in (VIEWER + src.replace("www.ena.lt", "www.ena.lt.invalid"),
+                     VIEWER + src + "&src=" + src, VIEWER.replace(".com/", ".invalid/") + src,
+                     VIEWER + src.replace("https", "http"), VIEWER + quote(src, safe=""),
+                     ENA_FILE.replace("/uploads/", "/other/"), ENA_FILE.replace("EDAC", "EDAC/.."),
+                     ENA_FILE.replace("www.", "guest@www."), ENA_FILE.replace(".lt/", ".lt:8000/"),
+                     ENA_FILE.replace("DK-", "other-"), ENA_FILE.replace("12-29", "02-30"),
+                     ENA_FILE.replace("12-29", "12-30")):
+            with self.subTest(link=link), self.assertRaises(ValueError):
+                archive._workbook_url([link], dt.date(2026, 12, 29))
 
     def test_reject_cross_site_redirect_without_following_it(self):
         session = MagicMock()

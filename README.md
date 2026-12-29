@@ -77,7 +77,10 @@ ir patikrintas duomenų šviežumas bei kainos pobūdis.
 
 Jei žemėlapis nepasiekiamas arba vėluoja ir trūksta laukiamos darbo dienos suvestinės, `lea_archive.py` iš
 [LEA pradinių duomenų puslapio](https://www.ena.lt/dk-pr-pr-duomenys/) atsisiunčia
-metų „Excel“ failą. Tikrinami tik naujausios dienos duomenys. Šiame 10 val. rinkinyje
+metų „Excel“ failą. Pasirenkama naujausia iki šios dienos imtinai paskelbta
+`ena.lt` failo nuoroda, net jei ji pateikta per „Microsoft Office“ peržiūros priemonę.
+Jei tokios nuorodos nėra, tinka ir viena LEA „SharePoint“ nuoroda.
+Tikrinami tik naujausios dienos duomenys. Šiame 10 val. rinkinyje
 gali trūkti degalinių ir dienos metu pasikeitusių kainų. Jis nepakeičia jau paskelbtų
 tos pačios dienos kainų. 2026 m. gruodžio 3–15 d. trūkstami devyni šalies kainų
 suvestinių įrašai atkurti iš LEA rytinių pranešimų.
