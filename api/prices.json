@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-30T13:00:31Z",
+ "generated_utc": "2026-12-30T13:11:46Z",
  "price_date": "2026-12-30",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -1912,15 +1912,20 @@
    "municipality": "Kauno m. sav.",
    "lat": 54.861298,
    "lon": 23.958563,
-   "petrol95": 1.699,
-   "diesel": 2.099,
+   "petrol95": 1.579,
+   "diesel": 1.999,
    "lpg": 1.059,
-   "price_updated": "2026-12-30T11:20:16+02:00",
+   "price_updated": "2026-12-30T15:02:08+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T15:02:08+02:00",
+    "diesel": "2026-12-30T15:02:08+02:00",
+    "lpg": "2026-12-30T11:20:16+02:00"
+   }
   },
   {
    "network": "UAB Boost Petrol",
@@ -2969,7 +2974,7 @@
    "petrol95": 1.759,
    "diesel": 2.159,
    "lpg": 1.099,
-   "price_updated": "2026-12-30T11:19:37+02:00",
+   "price_updated": "2026-12-30T15:02:46+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -3178,15 +3183,20 @@
    "municipality": "Kauno r. sav.",
    "lat": 54.814628,
    "lon": 23.87254,
-   "petrol95": 1.579,
-   "diesel": 1.969,
+   "petrol95": 1.569,
+   "diesel": 1.959,
    "lpg": 0.969,
-   "price_updated": "2026-12-30T11:20:16+02:00",
+   "price_updated": "2026-12-30T15:00:55+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T15:00:55+02:00",
+    "diesel": "2026-12-30T15:00:55+02:00",
+    "lpg": "2026-12-30T11:20:16+02:00"
+   }
   },
   {
    "network": "UAB Baltic Petroleum",
@@ -9172,15 +9182,20 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.722219,
    "lon": 25.317234,
-   "petrol95": 1.599,
-   "diesel": 1.999,
+   "petrol95": 1.549,
+   "diesel": 1.939,
    "lpg": 0.959,
-   "price_updated": "2026-12-30T11:20:15+02:00",
+   "price_updated": "2026-12-30T15:02:08+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T15:02:08+02:00",
+    "diesel": "2026-12-30T15:02:08+02:00",
+    "lpg": "2026-12-30T11:20:15+02:00"
+   }
   },
   {
    "network": "UAB Baltic Petroleum",
