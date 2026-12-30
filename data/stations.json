@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-30T07:30:42Z",
+    "resolved_utc": "2026-12-30T07:45:59Z",
     "winner_counts": {
       "portal": 725,
-      "unpriced": 34
+      "unpriced": 33
     },
     "selected": "portal",
     "saurida_served": 0,
@@ -17,7 +17,7 @@
         "date": "2026-12-29",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-30T07:30:42Z"
+        "fetched_utc": "2026-12-30T07:45:59Z"
       }
     ]
   },
@@ -4511,24 +4511,6 @@
       "lon": 22.853391,
       "approx": false,
       "coord_source": "lea_portal"
-    },
-    {
-      "network": "UAB Antivis",
-      "address": "Tytuvėnai, Žemaitės g. 14, 86490",
-      "municipality": "Kelmės r. sav.",
-      "locality": "",
-      "petrol95": null,
-      "diesel": null,
-      "lpg": null,
-      "fuels": [
-        "petrol95",
-        "diesel",
-        "lpg"
-      ],
-      "no_price": true,
-      "lat": 55.594151,
-      "lon": 23.179514,
-      "approx": false
     },
     {
       "network": "UAB Boost Petrol",
@@ -16034,6 +16016,24 @@
       "lon": 21.50334,
       "approx": false,
       "coord_source": "verified"
+    },
+    {
+      "network": "UAB Antivis",
+      "address": "Tytuvėnai, Žemaitės g. 14, 86490",
+      "municipality": "Kelmės r. sav.",
+      "locality": "",
+      "petrol95": null,
+      "diesel": null,
+      "lpg": null,
+      "fuels": [
+        "diesel",
+        "lpg",
+        "petrol95"
+      ],
+      "no_price": true,
+      "lat": 55.594151,
+      "lon": 23.179514,
+      "approx": false
     },
     {
       "network": "UAB Bonsa",
