@@ -51,10 +51,17 @@ function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 // "no-cache" (not "no-store"): identical freshness (always revalidates with the
 // server) but an unchanged file answers as a ~200-byte 304 instead of a full
 // re-download (~100 KB/visit saved across our data files).
-let _bootStations = null;
-try { _bootStations = fetch("data/stations.json", { cache: "no-cache" }); } catch (e) {}
+const STATIONS_URL = "data/stations.json";
+const PRICE_CACHE = "fuelis-stations-v1";
+function fetchStations() {
+    // A previous worker may still control the first upgrade visit. Use one
+    // stable new URL so it cannot silently serve its old (unmarked) copy.
+    return fetch(STATIONS_URL + "?v=2", { cache: "no-cache", signal: fetchTimeout() });
+}
+// The request can fail before window.load installs its consumer.
+let _bootStations = fetchStations().catch(() => null);
 
-// 8s guard so one hung endpoint can't stall the secondary-data phase forever
+// 8s guard so one hung endpoint can't stall the app forever
 // (older Safari lacks AbortSignal.timeout — then we simply go without).
 function fetchTimeout(ms) {
     try { return AbortSignal.timeout(ms || 8000); } catch (e) { return undefined; }
@@ -248,7 +255,8 @@ function loyaltyRefPrice(legal) {
 // Tidy a legal company name for display ("UAB Viada LT" -> "Viada LT").
 function loyaltyLabel(net) { return String(net || "").replace(/^(UAB|AB|VšĮ|VŠĮ|MB|IĮ|Iį)\s+/i, ""); }
 
-let DATA = { updated: null, source: "", source_url: "", summary: {}, stations: [] };
+let DATA = { updated: null, source: "Lietuvos energetikos agentūra (ena.lt)",
+    source_url: "https://www.ena.lt/degalu-kainos-degalinese/", summary: {}, stations: [] };
 let DISCREP = { items: [], byStation: {} };   // comparison-engine flags
 let REPORTS = {};                             // user-reported prices {stationKey:{fuel:{price,ts}}}
 let ORLEN_WS = null;                           // Orlen refinery wholesale reference
@@ -426,29 +434,45 @@ function dedupePricelessStations() {
 // data — drives the offline banner in updateChrome().
 let OFFLINE_DATA = false;
 
+// The first visit often completes before a worker controls it. Save the raw
+// document before deduplication (favourites affect which aliases are visible).
+async function saveStations(raw) {
+    try {
+        const cache = await caches.open(PRICE_CACHE);
+        await cache.put(STATIONS_URL, new Response(raw, { headers: { "Content-Type": "application/json" } }));
+    } catch (e) {} // Quota/private mode must not block live prices.
+}
+
+async function readStations(response, save = false) {
+    if (!response?.ok) throw new Error("Stations unavailable");
+    const raw = await response.text();
+    const data = JSON.parse(raw);
+    if (!Number.isFinite(Date.parse(data?.updated)) || !data.summary || !Array.isArray(data.stations) ||
+        !data.stations.length || !data.stations.every(s => s && typeof s.network === "string" && typeof s.address === "string")) {
+        throw new Error("Invalid station data");
+    }
+    if (save) saveStations(raw);
+    return data;
+}
+
 async function load() {
     // ---- Critical path: ONE fetch, then paint. Everything the first render
     // needs is in stations.json; the other sources only decorate it. ----------
     try {
         const boot = _bootStations;
         _bootStations = null;             // a Response body is one-shot — never reuse
-        const res = boot ? await boot
-                         : await fetch("data/stations.json", { cache: "no-cache", signal: fetchTimeout() });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        DATA = await res.json();
+        DATA = await readStations(await (boot || fetchStations()), true);
         OFFLINE_DATA = false;
     } catch (e) {
         OFFLINE_DATA = true;
-        // A failed FOREGROUND refetch must never wipe live data we already have
-        // A cold boot without cached data shows no prices.
-        if (!(DATA && DATA.stations && DATA.stations.length)) {
-            DATA = {
-                updated: null,
-                source: "Lietuvos energetikos agentūra (ena.lt)",
-                source_url: "https://www.ena.lt/degalu-kainos-degalinese/",
-                summary: {},
-                stations: []
-            };
+        // Prefer live in-memory data. With no valid saved copy the initial
+        // empty dataset stays empty, including the national summary.
+        if (!DATA.stations.length) {
+            try {
+                const saved = await caches.match(STATIONS_URL, { cacheName: PRICE_CACHE });
+                // During worker activation the copy can still be in the old shell.
+                DATA = await readStations(saved || await caches.match(STATIONS_URL));
+            } catch (e) {}
         }
     }
     dedupePricelessStations();
@@ -522,7 +546,7 @@ async function load() {
     updateChrome();
     render();
     updateFeatureButtons();
-    checkPriceAlerts();     // notify if the cheapest in the user's area dropped since last visit
+    if (!OFFLINE_DATA) checkPriceAlerts(); // Saved prices must never trigger or reset alerts.
     // Idle prefetch so the EV tab is instant when the user eventually taps it.
     if (fuelType !== "ev") (window.requestIdleCallback || ((f) => setTimeout(f, 3000)))(() => ensureEvLoaded());
 }
@@ -616,7 +640,7 @@ async function toggleAlerts() {
             && await Notification.requestPermission() !== "granted") { toast(t("alerts_denied")); return; }
         ALERTS.enabled = true;
         ALERTS.muni = currentMuni();                 // freeze the scope so the baseline and every
-        ALERTS.seen = currentCheapest(ALERTS.muni);  // future check compare like-for-like
+        ALERTS.seen = OFFLINE_DATA ? {} : currentCheapest(ALERTS.muni);
         toast(t("alerts_on_msg"));
     } else {
         ALERTS.enabled = false;
