@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-30T20:27:14Z",
+ "generated_utc": "2026-12-30T21:00:32Z",
  "price_date": "2026-12-30",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -1662,18 +1662,18 @@
    "municipality": "Kalvarijos sav.",
    "lat": 54.410916,
    "lon": 23.206718,
-   "petrol95": 1.59,
-   "diesel": 2.08,
+   "petrol95": 1.61,
+   "diesel": 2.1,
    "lpg": 1.03,
-   "price_updated": "2026-12-30T11:01:36+02:00",
+   "price_updated": "2026-12-30T22:48:17+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2026-12-30T11:01:35+02:00",
-    "diesel": "2026-12-30T11:01:36+02:00",
+    "petrol95": "2026-12-30T22:48:16+02:00",
+    "diesel": "2026-12-30T22:48:17+02:00",
     "lpg": "2026-12-30T11:00:41+02:00"
    }
   },
@@ -1819,7 +1819,7 @@
    "petrol95": 1.519,
    "diesel": 1.899,
    "lpg": null,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "price_updated": "2026-12-30T22:52:04+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -8660,12 +8660,17 @@
    "petrol95": 1.519,
    "diesel": 1.899,
    "lpg": 0.939,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "price_updated": "2026-12-30T22:52:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T22:52:01+02:00",
+    "diesel": "2026-12-30T22:52:02+02:00",
+    "lpg": "2026-12-30T22:52:03+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -9290,12 +9295,16 @@
    "petrol95": 1.499,
    "diesel": 1.879,
    "lpg": null,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "price_updated": "2026-12-30T22:52:58+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T22:52:57+02:00",
+    "diesel": "2026-12-30T22:52:58+02:00"
+   }
   },
   {
    "network": "UAB Baltic Petroleum",
