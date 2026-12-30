@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-30T21:00:32Z",
+ "generated_utc": "2026-12-30T22:01:50Z",
  "price_date": "2026-12-30",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -19,19 +19,19 @@
  "summary": {
   "petrol95": {
    "min": 1.499,
-   "avg": 1.648,
+   "avg": 1.649,
    "max": 1.8,
    "count": 720
   },
   "diesel": {
    "min": 1.879,
-   "avg": 2.041,
+   "avg": 2.042,
    "max": 2.21,
    "count": 721
   },
   "lpg": {
    "min": 0.87,
-   "avg": 1.016,
+   "avg": 1.017,
    "max": 1.14,
    "count": 582
   }
@@ -493,15 +493,20 @@
    "municipality": "Anykščių r. sav.",
    "lat": 55.522439,
    "lon": 25.089963,
-   "petrol95": 1.519,
+   "petrol95": 1.599,
    "diesel": 1.899,
-   "lpg": 0.899,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "lpg": 0.999,
+   "price_updated": "2026-12-30T23:59:33+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T23:59:33+02:00",
+    "diesel": "2026-12-30T10:00:00+02:00",
+    "lpg": "2026-12-30T23:58:31+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -923,10 +928,10 @@
    "municipality": "Elektrėnų sav.",
    "lat": 54.78952,
    "lon": 24.67274,
-   "petrol95": 1.649,
-   "diesel": 2.049,
+   "petrol95": 1.644,
+   "diesel": 2.044,
    "lpg": null,
-   "price_updated": "2026-12-30T16:14:14+02:00",
+   "price_updated": "2026-12-30T23:34:13+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -5745,7 +5750,7 @@
    "petrol95": 1.659,
    "diesel": 2.029,
    "lpg": 0.989,
-   "price_updated": "2026-12-30T11:20:16+02:00",
+   "price_updated": "2026-12-30T23:07:00+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -8462,15 +8467,20 @@
    "municipality": "Ukmergės r. sav.",
    "lat": 55.244221,
    "lon": 24.749789,
-   "petrol95": 1.514,
-   "diesel": 1.895,
-   "lpg": 0.899,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "petrol95": 1.659,
+   "diesel": 2.039,
+   "lpg": 0.989,
+   "price_updated": "2026-12-30T23:07:21+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T23:07:21+02:00",
+    "diesel": "2026-12-30T23:06:19+02:00",
+    "lpg": "2026-12-30T23:05:17+02:00"
+   }
   },
   {
    "network": "UAB Baltic Petroleum",
@@ -8597,17 +8607,12 @@
    "petrol95": 1.759,
    "diesel": 2.169,
    "lpg": 1.099,
-   "price_updated": "2026-12-30T13:43:55+02:00",
+   "price_updated": "2026-12-30T23:39:37+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null,
-   "fuel_updated": {
-    "petrol95": "2026-12-30T11:19:39+02:00",
-    "diesel": "2026-12-30T11:19:39+02:00",
-    "lpg": "2026-12-30T13:43:55+02:00"
-   }
+   "display_address_source": null
   },
   {
    "network": "UAB Viada LT",
@@ -9175,19 +9180,19 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.677445,
    "lon": 25.07905,
-   "petrol95": 1.519,
-   "diesel": 1.899,
-   "lpg": 0.899,
-   "price_updated": "2026-12-30T11:00:59+02:00",
+   "petrol95": 1.649,
+   "diesel": 2.049,
+   "lpg": 1.029,
+   "price_updated": "2026-12-30T23:59:02+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2026-12-30T11:00:57+02:00",
-    "diesel": "2026-12-30T11:00:58+02:00",
-    "lpg": "2026-12-30T11:00:59+02:00"
+    "petrol95": "2026-12-30T23:56:57+02:00",
+    "diesel": "2026-12-30T23:59:02+02:00",
+    "lpg": "2026-12-30T23:57:59+02:00"
    }
   },
   {
@@ -9212,15 +9217,20 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.720866,
    "lon": 25.284772,
-   "petrol95": 1.519,
-   "diesel": 1.899,
-   "lpg": 0.949,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "petrol95": 1.699,
+   "diesel": 2.099,
+   "lpg": 0.999,
+   "price_updated": "2026-12-30T23:54:22+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T23:52:18+02:00",
+    "diesel": "2026-12-30T23:54:22+02:00",
+    "lpg": "2026-12-30T23:53:20+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -9261,14 +9271,19 @@
    "lat": 54.665833,
    "lon": 25.274061,
    "petrol95": 1.519,
-   "diesel": 1.899,
-   "lpg": 0.899,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "diesel": 2.099,
+   "lpg": 1.069,
+   "price_updated": "2026-12-30T23:59:32+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T10:00:00+02:00",
+    "diesel": "2026-12-30T23:59:32+02:00",
+    "lpg": "2026-12-30T23:58:30+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -9276,15 +9291,20 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.703388,
    "lon": 25.415941,
-   "petrol95": 1.519,
-   "diesel": 1.899,
-   "lpg": 0.899,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "petrol95": 1.659,
+   "diesel": 2.039,
+   "lpg": 0.999,
+   "price_updated": "2026-12-30T23:41:58+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T23:40:56+02:00",
+    "diesel": "2026-12-30T23:41:58+02:00",
+    "lpg": "2026-12-30T23:39:54+02:00"
+   }
   },
   {
    "network": "UAB Alauša",
@@ -10062,10 +10082,10 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.68087,
    "lon": 25.20763,
-   "petrol95": 1.644,
-   "diesel": 2.044,
+   "petrol95": 1.634,
+   "diesel": 2.034,
    "lpg": null,
-   "price_updated": "2026-12-30T18:34:13+02:00",
+   "price_updated": "2026-12-30T23:34:13+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10110,10 +10130,10 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.67261,
    "lon": 25.19828,
-   "petrol95": 1.639,
-   "diesel": 2.039,
+   "petrol95": 1.629,
+   "diesel": 2.029,
    "lpg": null,
-   "price_updated": "2026-12-30T18:34:13+02:00",
+   "price_updated": "2026-12-30T23:34:13+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -10126,19 +10146,15 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.65823,
    "lon": 25.15884,
-   "petrol95": 1.639,
-   "diesel": 2.039,
+   "petrol95": 1.629,
+   "diesel": 2.029,
    "lpg": null,
-   "price_updated": "2026-12-30T17:24:24+02:00",
+   "price_updated": "2026-12-30T23:34:13+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null,
-   "fuel_updated": {
-    "petrol95": "2026-12-30T17:24:24+02:00",
-    "diesel": "2026-12-30T16:54:13+02:00"
-   }
+   "display_address_source": null
   },
   {
    "network": "UAB Neste Lietuva",
