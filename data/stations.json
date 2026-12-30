@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-30T08:46:02Z",
+    "resolved_utc": "2026-12-30T09:00:47Z",
     "winner_counts": {
-      "portal": 714,
-      "unpriced": 44
+      "portal": 715,
+      "unpriced": 43
     },
     "selected": "portal",
     "saurida_served": 0,
@@ -17,7 +17,7 @@
         "date": "2026-12-30",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-30T08:46:02Z"
+        "fetched_utc": "2026-12-30T09:00:47Z"
       }
     ]
   },
@@ -26,13 +26,13 @@
       "min": 1.499,
       "avg": 1.656,
       "max": 1.799,
-      "count": 697
+      "count": 698
     },
     "diesel": {
       "min": 1.879,
       "avg": 2.05,
       "max": 2.21,
-      "count": 699
+      "count": 700
     },
     "lpg": {
       "min": 0.87,
@@ -1946,14 +1946,21 @@
       "locality": "",
       "petrol95": 1.549,
       "diesel": 1.949,
-      "lpg": 0.999,
+      "lpg": 1.03,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-30T10:00:00+02:00",
+      "price_updated": "2026-12-30T11:00:41+02:00",
       "price_src": "portal",
+      "fuel_updated": {
+        "petrol95": "2026-12-30T10:00:00+02:00",
+        "diesel": "2026-12-30T10:00:00+02:00",
+        "lpg": "2026-12-30T11:00:41+02:00"
+      },
+      "price_intraday": true,
+      "price_time": "11:00",
       "lat": 54.410916,
       "lon": 23.206718,
       "approx": false,
@@ -5369,14 +5376,17 @@
       "address": "Gobergiškės k., Dvaro g. 1, 92498",
       "municipality": "Klaipėdos r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
+      "petrol95": 1.63,
+      "diesel": 2.01,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "no_price": true,
+      "price_updated": "2026-12-30T11:00:39+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "11:00",
       "lat": 55.71917,
       "lon": 21.293355,
       "approx": false,

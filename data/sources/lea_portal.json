@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-30T08:46:02Z",
+ "generated": "2026-12-30T09:00:47Z",
  "source": "LEA degalukainos.ena.lt (public map)",
  "source_url": "https://degalukainos.ena.lt/",
- "api_last_updated": "2026-12-30T08:00:00Z",
+ "api_last_updated": "2026-12-30T09:00:41Z",
  "count": 758,
  "with_coords": 758,
- "priced": 714,
+ "priced": 715,
  "stations": [
   {
    "company": "UAB Baltic Petroleum",
@@ -2006,11 +2006,11 @@
    "prices": {
     "petrol95": 1.549,
     "diesel": 1.949,
-    "lpg": 0.999
+    "lpg": 1.03
    },
    "gas_station_id": null,
    "logo_url": "https://api-degalukainos.ena.lt/storage/companies/dtf0ZD7fuh6KYc6MSnzNzL26Sf23m8O0f4B8rOap.png",
-   "submitted_at": "2026-12-30T08:00:00Z"
+   "submitted_at": "2026-12-30T09:00:41Z"
   },
   {
    "company": "UAB Viada LT",
@@ -5544,10 +5544,13 @@
     "petrol95",
     "diesel"
    ],
-   "prices": {},
+   "prices": {
+    "petrol95": 1.63,
+    "diesel": 2.01
+   },
    "gas_station_id": null,
    "logo_url": null,
-   "submitted_at": "2026-12-30T08:00:00Z"
+   "submitted_at": "2026-12-30T09:00:39Z"
   },
   {
    "company": "AB Orlen Baltics Retail",

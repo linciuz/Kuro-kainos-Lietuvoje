@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-30T08:46:31Z",
+ "generated_utc": "2026-12-30T09:01:03Z",
  "price_date": "2026-12-30",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -21,13 +21,13 @@
    "min": 1.499,
    "avg": 1.656,
    "max": 1.799,
-   "count": 697
+   "count": 698
   },
   "diesel": {
    "min": 1.879,
    "avg": 2.05,
    "max": 2.21,
-   "count": 699
+   "count": 700
   },
   "lpg": {
    "min": 0.87,
@@ -56,7 +56,7 @@
    "municipality": "Plungės r. sav."
   }
  },
- "count": 714,
+ "count": 715,
  "stations": [
   {
    "network": "UAB Baltic Petroleum",
@@ -1538,13 +1538,18 @@
    "lon": 23.206718,
    "petrol95": 1.549,
    "diesel": 1.949,
-   "lpg": 0.999,
-   "price_updated": "2026-12-30T10:00:00+02:00",
+   "lpg": 1.03,
+   "price_updated": "2026-12-30T11:00:41+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T10:00:00+02:00",
+    "diesel": "2026-12-30T10:00:00+02:00",
+    "lpg": "2026-12-30T11:00:41+02:00"
+   }
   },
   {
    "network": "UAB Viada LT",
@@ -4148,6 +4153,22 @@
    "diesel": 2.179,
    "lpg": 1.099,
    "price_updated": "2026-12-30T10:00:00+02:00",
+   "price_src": "portal",
+   "display_municipality": null,
+   "display_municipality_source": null,
+   "display_address": null,
+   "display_address_source": null
+  },
+  {
+   "network": "UAB Vlantana",
+   "address": "Gobergiškės k., Dvaro g. 1, 92498",
+   "municipality": "Klaipėdos r. sav.",
+   "lat": 55.71917,
+   "lon": 21.293355,
+   "petrol95": 1.63,
+   "diesel": 2.01,
+   "lpg": null,
+   "price_updated": "2026-12-30T11:00:39+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
