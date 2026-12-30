@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-30T11:15:45Z",
+    "resolved_utc": "2026-12-30T11:30:43Z",
     "winner_counts": {
       "portal": 726,
       "unpriced": 32
@@ -17,14 +17,14 @@
         "date": "2026-12-30",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-30T11:15:45Z"
+        "fetched_utc": "2026-12-30T11:30:43Z"
       }
     ]
   },
   "summary": {
     "petrol95": {
       "min": 1.499,
-      "avg": 1.653,
+      "avg": 1.652,
       "max": 1.8,
       "count": 708
     },
@@ -4910,23 +4910,18 @@
       "address": "Klaipėda, Minijos g. 154A, 93263",
       "municipality": "Klaipėdos m. sav.",
       "locality": "",
-      "petrol95": 1.57,
-      "diesel": 1.97,
-      "lpg": 0.95,
+      "petrol95": 1.54,
+      "diesel": 1.94,
+      "lpg": 0.92,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-30T11:30:01+02:00",
+      "price_updated": "2026-12-30T13:28:23+02:00",
       "price_src": "portal",
-      "fuel_updated": {
-        "petrol95": "2026-12-30T11:30:01+02:00",
-        "diesel": "2026-12-30T11:30:01+02:00",
-        "lpg": "2026-12-30T10:00:00+02:00"
-      },
       "price_intraday": true,
-      "price_time": "11:30",
+      "price_time": "13:28",
       "lat": 55.668911,
       "lon": 21.158973,
       "approx": false,
@@ -4937,23 +4932,18 @@
       "address": "Klaipėda, Taikos pr. 124, 94286",
       "municipality": "Klaipėdos m. sav.",
       "locality": "",
-      "petrol95": 1.57,
-      "diesel": 1.97,
-      "lpg": 0.95,
+      "petrol95": 1.54,
+      "diesel": 1.94,
+      "lpg": 0.92,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2026-12-30T11:29:48+02:00",
+      "price_updated": "2026-12-30T13:27:58+02:00",
       "price_src": "portal",
-      "fuel_updated": {
-        "petrol95": "2026-12-30T11:29:48+02:00",
-        "diesel": "2026-12-30T11:29:48+02:00",
-        "lpg": "2026-12-30T10:00:00+02:00"
-      },
       "price_intraday": true,
-      "price_time": "11:29",
+      "price_time": "13:27",
       "lat": 55.661071,
       "lon": 21.176244,
       "approx": false
@@ -5075,21 +5065,17 @@
       "address": "Klaipėda, Šilutės pl. 30, 91177",
       "municipality": "Klaipėdos m. sav.",
       "locality": "",
-      "petrol95": 1.699,
-      "diesel": 2.099,
+      "petrol95": 1.649,
+      "diesel": 2.049,
       "lpg": null,
       "fuels": [
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2026-12-30T13:09:16+02:00",
+      "price_updated": "2026-12-30T13:29:18+02:00",
       "price_src": "portal",
-      "fuel_updated": {
-        "petrol95": "2026-12-30T10:00:00+02:00",
-        "diesel": "2026-12-30T13:09:16+02:00"
-      },
       "price_intraday": true,
-      "price_time": "13:09",
+      "price_time": "13:29",
       "lat": 55.69314,
       "lon": 21.17496,
       "approx": false,
