@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import fetch_viada_promos as promo
+import should_commit
 import verify_sources as gate
 
 
@@ -122,6 +123,38 @@ class ViadaSeasonalTests(unittest.TestCase):
                 promo.main(dt.datetime.fromisoformat(now))
                 read.assert_called_once()
             return json.loads(path.read_bytes())
+
+    def test_repeated_viada_checks_do_not_replace_a_pages_build(self):
+        # A repeat check 44 seconds later superseded Pages build 52682794791.
+        path = 'data/sources/viada_promos.json'
+
+        def changed(a, b, file=path):
+            return should_commit.meaningful(json.dumps(a).encode(), json.dumps(b).encode(), file)
+
+        offer = {"valid_date": "2026-12-30", "prices": {"diesel": 1.899, "petrol95": 1.519, "lpg": .899}}
+        early = self.refresh("2026-12-30T04:56:12Z", (offer, False), prior=False)
+        again = self.refresh("2026-12-30T04:56:56Z", (offer, False), prior=False)
+        self.assertFalse(changed(early, again))
+        self.assertTrue(changed(early, again, 'data/stations.json'))
+        self.assertTrue(changed(early, dict(again, generated=early['generated'])))
+        self.assertTrue(changed(early, dict(again, generated_stale_kept=True)))
+        unknown = dict(again['wednesday_check'], status='unavailable')
+        self.assertTrue(changed(early, dict(again, wednesday_check=unknown)))
+        invalid = dict(again['wednesday_check'], checked='2026-12-30')
+        self.assertTrue(changed(early, dict(again, wednesday_check=invalid)))
+        self.assertTrue(changed(early, dict(again, wednesday=dict(offer, prices={'diesel': 1.899}))))
+
+    def test_confirmed_absence_publishes_again_at_vilnius_midnight(self):
+        def absent(when):
+            return json.dumps(self.refresh(when, (None, True), prior=False, listed=True)).encode()
+
+        for day, hour in (('2026-12-29', 22), ('2026-10-06', 21)):
+            before = absent(f'{day}T{hour-1}:59:58Z')
+            midnight = absent(f'{day}T{hour}:00:00Z')
+            repeat = absent(f'{day}T{hour}:00:45Z')
+            path = 'data/sources/viada_promos.json'
+            self.assertTrue(should_commit.meaningful(before, midnight, path))
+            self.assertFalse(should_commit.meaningful(midnight, repeat, path))
 
     def test_stale_wednesday_and_missing_seasonal_link_not_advertised_as_active(self):
         now = "2026-12-16T22:01:00Z"  # already Thursday in Lithuania

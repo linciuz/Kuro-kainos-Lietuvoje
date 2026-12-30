@@ -29,6 +29,8 @@ A key is ignored only when BOTH hold:
   2. its value parses as an ISO-8601 timestamp.
 Condition 2 is what makes this safe: a key that merely LOOKS like a stamp but
 carries real data is never dropped.
+For Viada, compare a matching Wednesday check by Lithuanian calendar date.
+The first check each day still matters even when the offer has not changed.
 
 Deliberately NOT ignored:
   * `updated` in stations.json — that is LEA's PRICE DATE, the single most
@@ -46,10 +48,12 @@ Skipping is only ever chosen when we positively PROVED the diff is noise.
                       skipped (no repo changes; used to measure the real benefit)
 """
 
+from datetime import datetime
 import json
 import re
 import subprocess
 import sys
+from zoneinfo import ZoneInfo
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -109,6 +113,22 @@ def blob(rev, path):
         return b""
 
 
+def comparison_data(content, path):
+    data = json.loads(content.decode("utf-8"))
+    if path == "data/sources/viada_promos.json" and "wednesday_check" in data:
+        # A repeat check can supersede a Pages build still publishing prices.
+        # Absence requires a matching check on the current Lithuanian date.
+        check = data["wednesday_check"]
+        stamp = check["checked"]
+        if stamp != data["generated"] or data.get("generated_stale_kept"):
+            return data  # Preserve evidence of a stale or mismatched check.
+        if not (stamp.endswith("Z") and ISO.match(stamp)):
+            raise ValueError("unexpected Viada check time")
+        when = datetime.fromisoformat(stamp).astimezone(ZoneInfo("Europe/Vilnius"))
+        check["checked"] = when.date().isoformat()
+    return strip_stamps(data)
+
+
 def meaningful(old_bytes, new_bytes, path):
     """True if this file changed for a reason other than a moved clock."""
     if old_bytes == new_bytes:
@@ -116,8 +136,8 @@ def meaningful(old_bytes, new_bytes, path):
     if not path.endswith(".json"):
         return True                     # HTML/XML/CSV: changed is changed
     try:
-        a = strip_stamps(json.loads(old_bytes.decode("utf-8")))
-        b = strip_stamps(json.loads(new_bytes.decode("utf-8")))
+        a = comparison_data(old_bytes, path)
+        b = comparison_data(new_bytes, path)
     except Exception:
         return True                     # unparseable -> assume real
     return json.dumps(a, sort_keys=True, ensure_ascii=False) != \
