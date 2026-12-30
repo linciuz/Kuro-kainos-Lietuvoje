@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2026-12-30T09:46:16Z",
+ "generated_utc": "2026-12-30T10:01:04Z",
  "price_date": "2026-12-30",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -11404,15 +11404,20 @@
    "municipality": "Šilalės r. sav.",
    "lat": 55.485903,
    "lon": 22.199627,
-   "petrol95": 1.57,
-   "diesel": 1.95,
+   "petrol95": 1.55,
+   "diesel": 1.93,
    "lpg": 0.99,
-   "price_updated": "2026-12-30T11:19:52+02:00",
+   "price_updated": "2026-12-30T11:46:29+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2026-12-30T11:46:29+02:00",
+    "diesel": "2026-12-30T11:46:29+02:00",
+    "lpg": "2026-12-30T11:19:52+02:00"
+   }
   },
   {
    "network": "UAB Jozita",
