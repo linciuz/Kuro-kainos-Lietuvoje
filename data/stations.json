@@ -3,7 +3,7 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2026-12-30T07:45:59Z",
+    "resolved_utc": "2026-12-30T08:00:47Z",
     "winner_counts": {
       "portal": 725,
       "unpriced": 33
@@ -17,7 +17,15 @@
         "date": "2026-12-29",
         "error": null,
         "retired": false,
-        "fetched_utc": "2026-12-30T07:45:59Z"
+        "fetched_utc": "2026-12-30T08:00:45Z"
+      },
+      {
+        "source": "sharepoint",
+        "ok": false,
+        "date": null,
+        "error": "ValueError: expected one LEA workbook, found 0",
+        "retired": false,
+        "fetched_utc": "2026-12-30T08:00:47Z"
       }
     ]
   },

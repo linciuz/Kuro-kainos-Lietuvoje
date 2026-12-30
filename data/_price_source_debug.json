@@ -1,5 +1,5 @@
 {
- "checked_utc": "2026-12-30T07:45:59Z",
+ "checked_utc": "2026-12-30T08:00:47Z",
  "sources": [
   {
    "source": "portal",
@@ -7,7 +7,15 @@
    "date": "2026-12-29",
    "error": null,
    "retired": false,
-   "fetched_utc": "2026-12-30T07:45:59Z"
+   "fetched_utc": "2026-12-30T08:00:45Z"
+  },
+  {
+   "source": "sharepoint",
+   "ok": false,
+   "date": null,
+   "error": "ValueError: expected one LEA workbook, found 0",
+   "retired": false,
+   "fetched_utc": "2026-12-30T08:00:47Z"
   }
  ],
  "engine": "ok",
