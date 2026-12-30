@@ -118,6 +118,21 @@ class ArchiveTests(unittest.TestCase):
                 self.assertEqual([c.args[1] for c in get.call_args_list],
                                  [archive.fp.PAGE_URL, archive.ARCHIVE_PAGE, ENA_FILE])
 
+    def test_compact_ena_date_published_on_december_30(self):
+        compact = ENA_FILE.replace("2026-12-29", "20261230")
+        # LEA linked the file through Office with a compact date and a viewer option.
+        index = f'<a href="{VIEWER}{quote(compact, safe="")}&amp;wdOrigin=BROWSELINK">2026 m.</a>'
+        links = archive._Links(index.encode()).urls | {ENA_FILE}
+        day = dt.date(2026, 12, 30)
+        self.assertEqual(archive._workbook_url(links, day), compact)
+        self.assertEqual(archive._workbook_url(links, day.replace(day=29)), ENA_FILE)
+        self.assertEqual(archive._workbook_url(links | {compact}, day), compact)
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            archive._workbook_url(links | {compact.replace("20261230", "2026-12-30")}, day)
+        for bad in ("20260230", "20261231", "2026-1230", "202612-30", "2026123"):
+            with self.subTest(date=bad), self.assertRaises(ValueError):
+                archive._workbook_url([compact.replace("20261230", bad)], day)
+
     def test_select_latest_distinct_ena_file_across_years(self):
         today = dt.date(2026, 12, 29)
         older = ENA_FILE.replace("2026", "2025")

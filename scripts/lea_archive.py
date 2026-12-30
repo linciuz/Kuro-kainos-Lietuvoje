@@ -47,8 +47,9 @@ def _workbook_url(links, today):
             if len(sources) != 1:
                 continue
             link = sources[0]
+        # LEA publishes both DK-YYYY-MM-DD and DK-YYYYMMDD. Keep the linked path.
         match = re.fullmatch(r"https://www\.ena\.lt/uploads/(?:[A-Za-z0-9_-]+/)*"
-                             r"DK-(20[0-9]{2}-[0-9]{2}-[0-9]{2})\.xlsx", link)
+                             r"DK-(20[0-9]{2}(?:-[0-9]{2}-[0-9]{2}|[0-9]{4}))\.xlsx", link)
         if not match:
             continue
         try:
