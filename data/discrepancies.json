@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T12:00:47Z",
+  "generated": "2026-12-30T12:38:00Z",
   "lea_date": "2026-12-30",
   "threshold": 0.015,
   "sources": [
@@ -233,6 +233,23 @@
       "networks": [
         "UAB Saurida"
       ],
+      "fuel": "petrol95",
+      "lea_min": 1.65,
+      "live": 1.61,
+      "delta": -0.04,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Pašakarnių k. Pašakarnių g. 1, 85271|Akmenės r. sav.",
+      "address": "Pašakarnių k. Pašakarnių g. 1, 85271"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
       "fuel": "lpg",
       "lea_min": 0.97,
       "live": 0.99,
@@ -244,6 +261,23 @@
       "stated_date": null,
       "station_key": "UAB Saurida|Pageležių k, 20278|Ukmergės r. sav.",
       "address": "Pageležių k, 20278"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "petrol95",
+      "lea_min": 1.63,
+      "live": 1.61,
+      "delta": -0.02,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Naujoji Akmenė,  V. Kudirkos g. 18A, 85171|Akmenės r. sav.",
+      "address": "Naujoji Akmenė,  V. Kudirkos g. 18A, 85171"
     },
     {
       "chain": "Saurida",
@@ -295,6 +329,23 @@
       "stated_date": null,
       "station_key": "UAB Saurida|Babtai, Vandžiogalos g. 3, 54328|Kauno r. sav.",
       "address": "Babtai, Vandžiogalos g. 3, 54328"
+    },
+    {
+      "chain": "Saurida",
+      "networks": [
+        "UAB Saurida"
+      ],
+      "fuel": "petrol95",
+      "lea_min": 1.63,
+      "live": 1.61,
+      "delta": -0.02,
+      "direction": "down",
+      "scope": "per_station",
+      "source": "Saurida",
+      "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
+      "stated_date": null,
+      "station_key": "UAB Saurida|Akmenės I k., Plento g. 1, 85380|Akmenės r. sav.",
+      "address": "Akmenės I k., Plento g. 1, 85380"
     },
     {
       "chain": "Saurida",
