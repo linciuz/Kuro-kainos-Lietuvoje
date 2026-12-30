@@ -1,28 +1,20 @@
 {
- "checked_utc": "2026-12-30T08:16:04Z",
+ "checked_utc": "2026-12-30T08:30:49Z",
  "sources": [
   {
    "source": "portal",
    "ok": true,
-   "date": "2026-12-29",
+   "date": "2026-12-30",
    "error": null,
    "retired": false,
-   "fetched_utc": "2026-12-30T08:16:03Z"
-  },
-  {
-   "source": "sharepoint",
-   "ok": false,
-   "date": null,
-   "error": "ValueError: expected one LEA workbook, found 0",
-   "retired": false,
-   "fetched_utc": "2026-12-30T08:16:04Z"
+   "fetched_utc": "2026-12-30T08:30:49Z"
   }
  ],
  "engine": "ok",
- "file_date": "2026-12-29",
+ "file_date": "2026-12-30",
  "stations": 758,
  "winners": {
-  "portal": 725,
-  "unpriced": 33
+  "portal": 714,
+  "unpriced": 44
  }
 }

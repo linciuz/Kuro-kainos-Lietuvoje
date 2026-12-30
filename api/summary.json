@@ -1,46 +1,46 @@
 {
  "$schema_version": 1,
- "price_date": "2026-12-29",
+ "price_date": "2026-12-30",
  "currency": "EUR",
- "stations_with_prices": 725,
+ "stations_with_prices": 714,
  "national": {
   "petrol95": {
-   "min": 1.549,
-   "avg": 1.68,
-   "max": 1.8,
-   "count": 707
+   "min": 1.499,
+   "avg": 1.656,
+   "max": 1.799,
+   "count": 697
   },
   "diesel": {
-   "min": 1.939,
-   "avg": 2.075,
+   "min": 1.879,
+   "avg": 2.05,
    "max": 2.21,
-   "count": 708
+   "count": 699
   },
   "lpg": {
    "min": 0.87,
-   "avg": 1.023,
+   "avg": 1.017,
    "max": 1.14,
-   "count": 569
+   "count": 559
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.549,
-   "network": "UAB Velseka",
-   "address": "Kupiškis, Panevėžio g. 5, 40134",
-   "municipality": "Kupiškio r. sav."
+   "price": 1.499,
+   "network": "UAB Alauša",
+   "address": "Vilnius, Šv. Stepono g. 44, 01312",
+   "municipality": "Vilniaus m. sav."
   },
   "diesel": {
-   "price": 1.939,
+   "price": 1.879,
    "network": "UAB Alauša",
-   "address": "Bajorų k., Šimonių g. 36, 29352",
-   "municipality": "Anykščių r. sav."
+   "address": "Vilnius, Šv. Stepono g. 44, 01312",
+   "municipality": "Vilniaus m. sav."
   },
   "lpg": {
    "price": 0.87,
-   "network": "UAB Jozita",
-   "address": "Kaunas, Baltų pr. 141A, 47126",
-   "municipality": "Kauno m. sav."
+   "network": "UAB Madalva",
+   "address": "Plungė, Lentpjūvės g. 10A, 90118",
+   "municipality": "Plungės r. sav."
   }
  },
  "source": "LEA ir pažymėtos naujesnės operatorių kainos, kai pateiktos",
