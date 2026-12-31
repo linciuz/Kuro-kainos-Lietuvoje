@@ -1,40 +1,40 @@
 {
  "$schema_version": 1,
- "price_date": "2026-12-30",
+ "price_date": "2026-12-31",
  "currency": "EUR",
  "stations_with_prices": 738,
  "national": {
   "petrol95": {
-   "min": 1.499,
-   "avg": 1.649,
+   "min": 1.519,
+   "avg": 1.673,
    "max": 1.8,
-   "count": 720
+   "count": 721
   },
   "diesel": {
-   "min": 1.879,
-   "avg": 2.042,
-   "max": 2.21,
-   "count": 721
+   "min": 1.899,
+   "avg": 2.062,
+   "max": 2.2,
+   "count": 722
   },
   "lpg": {
    "min": 0.87,
-   "avg": 1.017,
+   "avg": 1.021,
    "max": 1.14,
-   "count": 582
+   "count": 580
   }
  },
  "cheapest": {
   "petrol95": {
-   "price": 1.499,
-   "network": "UAB Alauša",
-   "address": "Vilnius, Šv. Stepono g. 44, 01312",
-   "municipality": "Vilniaus m. sav."
+   "price": 1.519,
+   "network": "UAB Velseka",
+   "address": "Kupiškis, Panevėžio g. 5, 40134",
+   "municipality": "Kupiškio r. sav."
   },
   "diesel": {
-   "price": 1.879,
-   "network": "UAB Alauša",
-   "address": "Vilnius, Šv. Stepono g. 44, 01312",
-   "municipality": "Vilniaus m. sav."
+   "price": 1.899,
+   "network": "UAB Velseka",
+   "address": "Kupiškis, Panevėžio g. 5, 40134",
+   "municipality": "Kupiškio r. sav."
   },
   "lpg": {
    "price": 0.87,
