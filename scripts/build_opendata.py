@@ -331,7 +331,7 @@ def build_docs_page(updated, rows):
 <p class="bc"><a href="{SITE}/">Fuelis</a> › Atviri duomenys</p>
 <h1>Atviri degalų kainų duomenys (API)</h1>
 <p class="lead">Nemokama, atvira Lietuvos degalų kainų API. <strong>{n} degalinių</strong> su paskelbtomis kainomis, adresais ir turimomis koordinatėmis.
-Naujausios gautos darbo dienų kainos (rinkinio data: <strong>{updated}</strong>). JSON ir CSV. Be registracijos, be raktų, be limitų.</p>
+Paskutinės paskelbtos kainos (rinkinio data: <strong>{updated}</strong>). JSON ir CSV. Be registracijos, be raktų, be limitų.</p>
 <p>Kainų šaltiniai šiame rinkinyje: <strong>{source_line}</strong>. Pagrindas — LEA duomenys;
 <code>price_src</code> pažymi naujesnę patikrintą operatoriaus kainą, kai ji naudojama.
 Rinkinio data (<code>price_date</code>) ir atskiro kainos įrašo laikas (<code>price_updated</code>) yra skirtingi.</p>
@@ -382,9 +382,9 @@ print(df.groupby("municipality")["diesel_eur"].mean().sort_values().head())</cod
 <pre><code>{esc(sample)}</code></pre>
 
 <h2>Atnaujinimo dažnis</h2>
-<p>LEA pateikia darbo dienų kainų rinkinius. Tikriname juos kelis kartus per dieną;
-tikslus naujo rinkinio paskelbimo laikas ir jo pasirodymo Fuelis vėlavimas nėra garantuojami.
-Savaitgaliais, per šventes ar dar negavus naujo rinkinio gali likti ankstesnės darbo dienos kainos.
+<p>Atvėrus <a href="/">degalų paiešką</a>, naršyklė kas minutę tikrina LEA žemėlapį.
+Kainos gali pasirodyti vėliau dėl degalinės pranešimo arba LEA duomenų atnaujinimo laiko.
+JSON ir CSV failai atnaujinami atskiru grafiku, todėl naujausios kainos juose gali skirtis.
 Vertinkite <code>price_date</code> ir kiekvieno įrašo <code>price_updated</code>.
 <code>generated_utc</code> žymi tik API failo paruošimo laiką.</p>
 

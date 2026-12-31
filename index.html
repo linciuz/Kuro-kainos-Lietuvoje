@@ -83,7 +83,7 @@
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <!-- Everything the page loads is same-origin except OSM map tiles, the
          report Worker, and the FormSubmit contact endpoint — pinned by CSP. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; connect-src 'self' https://kk-reports.fuelis.workers.dev https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'self'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.tile.openstreetmap.org; connect-src 'self' https://api-degalukainos.ena.lt https://kk-reports.fuelis.workers.dev https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; frame-ancestors 'self'; object-src 'none'">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -213,8 +213,7 @@
 
         .stations-container { padding: 0 15px 15px; max-height: 60vh; overflow-y: auto; }
         .count-line { font-size: 12px; color: #888; margin: 6px 2px 10px; }
-        /* Price re-reported by the operator AFTER LEA's 10:00 daily list —
-           shown only on those stations, so it stays information not decoration */
+        /* Per-fuel report time or operator source */
         .intraday-line { font-size: 11.5px; color: #15803d; font-weight: 600; margin: 2px 0 0; }
         .station-card {
             background: white; border: 1px solid #e0e0e0; border-radius: 12px;
@@ -459,7 +458,7 @@
         .ios-step .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #0057D8; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
         .ios-step .ios-share { flex: none; width: 24px; height: 24px; vertical-align: middle; }
         .ios-note { margin-top: 14px; font-size: 12.5px; color: #7a7f87; line-height: 1.45; }
-        /* Side-opening info banner: the 10:00-snapshot caveat */
+        /* Side-opening info banner: fuel price sources */
         .info-handle { position: fixed; left: 0; bottom: 88px; z-index: 2401; width: 42px; height: 46px; background: #ffcf66;
             border: none; border-radius: 0 12px 12px 0; box-shadow: 3px 4px 16px rgba(0,0,0,0.22); font-size: 19px;
             cursor: pointer; color: #6b4e00; line-height: 1; }   /* always-visible, always-clickable tab */
@@ -622,7 +621,7 @@
             <!-- FUELIS:STATIC-PRICES --><div class="crawl-prices" id="crawl-prices" lang="lt"><p><strong>Lietuvos kainų suvestinė · 2026-12-31</strong>: dyzelinas vid. €2.046, benzinas 95 vid. €1.658, dujos €1.022 (€/l) — 740 degalinių su kainomis. LEA ir, kai naujesnės, pažymėtos operatorių kainos. <a href="https://fuelis.lt/kainos/">Kuro kainos pagal savivaldybę</a> · <a href="https://fuelis.lt/atviri-duomenys.html">Atviri duomenys (API)</a>.</p></div><!-- /FUELIS:STATIC-PRICES -->
             <div class="footer-info" lang="lt">
                 <p>Fuelis – nepriklausoma kuro kainų paieška Lietuvoje. Palyginkite benzino 95, dyzelino ir dujų (LPG) kainas pagal savivaldybę, tinklą ar adresą. Leiskite nustatyti vietą, kad galėtumėte rikiuoti pagal atstumą, arba peržiūrėkite degalines žemėlapyje.</p>
-                <p>Pagrindinis šaltinis – <a href="https://www.ena.lt/degalu-kainos-degalinese/" target="_blank" rel="noopener">LEA skelbiami degalinių duomenys</a>. Kai turime naujesnes kainas, dalį įrašų papildome operatorių, pavyzdžiui, „Saurida“, duomenimis. Tikrinkite nurodytą rinkinio datą ir kainų atnaujinimo informaciją; kainos degalinėse dienos metu gali keistis.</p>
+                <p>Pagrindinis šaltinis – <a href="https://www.ena.lt/degalu-kainos-degalinese/" target="_blank" rel="noopener">LEA skelbiami degalinių duomenys</a>. Kai turime naujesnes kainas, dalį įrašų papildome operatorių, pavyzdžiui, „Saurida“, duomenimis. Kol naršote degalų kainas, „Fuelis“ kas minutę tikrina LEA žemėlapį. Prie kainos matote jos pateikimo laiką. Jei ryšys nutrūksta, lieka paskutinė žinoma kaina. Atsisiunčiamas rinkinys ir miestų puslapiai atnaujinami atskirai.</p>
                 <p>Kuro kainos: <a href="kainos/vilniaus-m-sav.html">Vilniuje</a> · <a href="kainos/kauno-m-sav.html">Kaune</a> · <a href="kainos/klaipedos-m-sav.html">Klaipėdoje</a> · <a href="kainos/siauliu-m-sav.html">Šiauliuose</a> · <a href="kainos/panevezio-m-sav.html">Panevėžyje</a> · <a href="kainos/marijampoles-sav.html">Marijampolėje</a>.</p>
             </div>
         </footer>
@@ -630,6 +629,7 @@
 
     <script src="vendor/leaflet/leaflet.js"></script>
     <script src="i18n.js"></script>
+    <script src="lea-live.js"></script>
     <script src="app.js"></script>
     <script>
       // Translate the static controls now (i18n.js + app.js are already parsed),

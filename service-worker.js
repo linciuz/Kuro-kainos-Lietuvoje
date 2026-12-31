@@ -2,11 +2,11 @@
 // Network-first for code + data so updates always reach users (with offline
 // cache fallback); cache-first only for SAME-ORIGIN images. Bump CACHE on
 // shell changes.
-const CACHE = "kk-v80";
+const CACHE = "kk-v81";
 const PRICE_CACHE = "fuelis-stations-v1";
 const STATIONS_URL = new URL("./data/stations.json", self.registration.scope);
 const SHELL = [
-  "./", "./index.html", "./app.js", "./i18n.js", "./manifest.webmanifest",
+  "./", "./index.html", "./app.js", "./lea-live.js", "./i18n.js", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png",
   "./vendor/leaflet/leaflet.js", "./vendor/leaflet/leaflet.css",
   "./vendor/leaflet/images/marker-icon.png", "./vendor/leaflet/images/marker-shadow.png"

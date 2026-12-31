@@ -43,6 +43,16 @@ tools/gen_icons.py           → sugeneruoja PWA ikonas
 ```
 
 ### Duomenų šaltinis
+Atvėrus degalų sąrašą arba žemėlapį, naršyklė kas minutę tikrina
+[LEA viešą žemėlapį](https://api-degalukainos.ena.lt/api/v1/public/prices/latest).
+Paslėptame skirtuke ir EV režimu patikros sustoja. Naudojama HTTP spartinančioji atmintinė,
+o jei naršyklė palaiko „Web Locks“, skirtukai dalijasi viena patikra. Gavus 429 atsakymą
+daroma bent 5 min. pertrauka. Nesiunčiami slapukai, paieškos žodžiai ar koordinatės.
+Patikros nenaudoja dirbtinio intelekto, „GitHub Actions“ ar „Cloudflare Workers“.
+Prie kiekvienos degalų rūšies nurodomas jos įrašo laikas Lietuvos laiku. Pranešimai
+gali vėluoti, o nutrūkus ryšiui lieka paskutinė žinoma kaina. Atsisiunčiamas rinkinys,
+miestų puslapiai ir istorija toliau atnaujinami pagal atskirą grafiką.
+
 [LEA dienos kainų puslapis](https://www.ena.lt/degalu-kainos-degalinese/) nukreipia į
 [degalinių žemėlapį](https://degalukainos.ena.lt/). Jo vieša JSON sąsaja
 [`/api/v1/public/prices/latest`](https://api-degalukainos.ena.lt/api/v1/public/prices/latest)
@@ -64,8 +74,10 @@ Kiekvienos kuro rūšies laikas tikrinamas atskirai. Ankstesnės dienos šalies 
 ir kainų istorija lieka nepakeistos. „Cloudflare“ kas valandą inicijuoja LEA patikrą
 13–22 val. UTC pirmadieniais–penktadieniais ir 6–22 val. UTC savaitgaliais.
 Darbo savaitės dienomis 22 val. UTC taip pat tikrinami kiti šaltiniai.
-Tais pačiais valandų intervalais „GitHub Actions“ numatyta atsarginė
-LEA patikra 23-ią kiekvienos valandos minutę.
+„GitHub Actions“ 23-ią minutę tikrina LEA naktimis ir dalį kitų valandų.
+Abu tvarkaraščiai kartu apima visas 24 valandas. Atskirų „GitHub“ patikrų
+skaičius išlieka toks pat – po 10 pirmadieniais–penktadieniais ir po 17
+šeštadieniais bei sekmadieniais. Tikslus paleidimo laikas gali vėluoti.
 
 LEA portalas pateikia operatorių registruotas GPS koordinates. Jos ir tiesioginiai
 operatorių degalinių katalogai naudojami tikslesnėms vietoms; `geocode.py` yra atsarginis

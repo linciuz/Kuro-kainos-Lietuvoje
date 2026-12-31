@@ -884,17 +884,17 @@
   "pl": "lokalizacja może być niedokładna — sprawdź przed wyjazdem!"
  },
  "flag_change": {
-  "lt": "⚠️ Kaina galėjo pasikeisti nuo 10:00 valandos — €{price}/L",
-  "en": "⚠️ Price may have changed since 10:00 — €{price}/L",
-  "lv": "⚠️ Cena, iespējams, mainījusies kopš plkst. 10:00 — €{price}/L",
-  "et": "⚠️ Hind võis pärast kella 10:00 muutuda — €{price}/L",
-  "uk": "⚠️ Ціна могла змінитися після 10:00 — €{price}/L",
-  "ru": "⚠️ Цена могла измениться после 10:00 — €{price}/L",
-  "pl": "⚠️ Cena mogła się zmienić od 10:00 — €{price}/L",
-  "de": "⚠️ Preis könnte sich seit 10:00 geändert haben — €{price}/L",
-  "sv": "⚠️ Priset kan ha ändrats sedan kl. 10:00 — €{price}/L",
-  "fi": "⚠️ Hinta on voinut muuttua klo 10:00 jälkeen — €{price}/L",
-  "no": "⚠️ Prisen kan ha endret seg siden kl. 10:00 — €{price}/L"
+  "lt": "⚠️ Kaina galėjo pasikeisti — €{price}/L",
+  "en": "⚠️ Price may have changed — €{price}/L",
+  "lv": "⚠️ Cena var būt mainījusies — €{price}/L",
+  "et": "⚠️ Hind võib olla muutunud — €{price}/L",
+  "uk": "⚠️ Ціна могла змінитися — €{price}/L",
+  "ru": "⚠️ Цена могла измениться — €{price}/L",
+  "pl": "⚠️ Cena mogła się zmienić — €{price}/L",
+  "de": "⚠️ Preis kann sich geändert haben — €{price}/L",
+  "sv": "⚠️ Priset kan ha ändrats — €{price}/L",
+  "fi": "⚠️ Hinta on voinut muuttua — €{price}/L",
+  "no": "⚠️ Prisen kan ha endret seg — €{price}/L"
  },
  "station_default": {
   "lt": "Degalinė",
@@ -1066,17 +1066,17 @@
   "no": "⚠️ Prisene på noen stasjoner kan ha endret seg siden disse prisene ble registrert."
  },
  "banner_side": {
-  "lt": "LEA kainos atitinka nurodytą įrašo laiką.\nLEA duomenys atnaujinami darbo dienomis; paskelbimo laikas gali skirtis.\nKainos degalinėse dienos metu gali keistis.",
-  "en": "LEA prices reflect the reporting time shown.\nThe LEA dataset is updated on working days; publication time may vary.\nPrices at stations can change during the day.",
-  "lv": "LEA cenas atbilst norādītajam ieraksta laikam.\nLEA dati tiek atjaunināti darbdienās; publicēšanas laiks var atšķirties.\nCenas uzpildes stacijās dienas laikā var mainīties.",
-  "et": "LEA hinnad vastavad näidatud andmekirje ajale.\nLEA andmeid uuendatakse tööpäevadel; avaldamise aeg võib erineda.\nHinnad tanklates võivad päeva jooksul muutuda.",
-  "uk": "Ціни LEA відповідають зазначеному часу запису.\nДані LEA оновлюються в робочі дні; час публікації може змінюватися.\nЦіни на заправках можуть змінюватися протягом дня.",
-  "ru": "Цены LEA соответствуют указанному времени записи.\nДанные LEA обновляются в рабочие дни; время публикации может различаться.\nЦены на заправках могут меняться в течение дня.",
-  "pl": "Ceny LEA odpowiadają podanemu czasowi zapisu.\nDane LEA są aktualizowane w dni robocze; godzina publikacji może się różnić.\nCeny na stacjach mogą zmieniać się w ciągu dnia.",
-  "de": "Die LEA-Preise beziehen sich auf den angegebenen Meldezeitpunkt.\nDie LEA-Daten werden an Werktagen aktualisiert; die Veröffentlichungszeit kann variieren.\nDie Preise an Tankstellen können sich im Tagesverlauf ändern.",
-  "sv": "LEA-priserna avser den angivna rapporteringstidpunkten.\nLEA-uppgifterna uppdateras på vardagar; publiceringstiden kan variera.\nPriserna på stationerna kan ändras under dagen.",
-  "fi": "LEA-hinnat vastaavat ilmoitettua raportointiaikaa.\nLEA-tiedot päivitetään arkipäivisin; julkaisuajankohta voi vaihdella.\nAsemien hinnat voivat muuttua päivän aikana.",
-  "no": "LEA-prisene gjelder det oppgitte rapporteringstidspunktet.\nLEA-dataene oppdateres på virkedager; publiseringstidspunktet kan variere.\nPrisene på stasjonene kan endres i løpet av dagen."
+  "lt": "LEA kainos atitinka nurodytą įrašo laiką. Kol peržiūrite degalų kainas, LEA žemėlapis tikrinamas kas minutę. Duomenys gali vėluoti.",
+  "en": "LEA prices reflect the reporting time shown. While you view fuel prices, we check the LEA map every minute. Reports can be delayed.",
+  "lv": "LEA cenas atbilst norādītajam ieraksta laikam. Kamēr skatāt degvielas cenas, LEA karti pārbaudām ik minūti. Dati var kavēties.",
+  "et": "LEA hinnad vastavad näidatud andmekirje ajale. Kütusehindade vaatamisel kontrollime LEA kaarti iga minut. Andmed võivad hilineda.",
+  "uk": "Ціни LEA відповідають зазначеному часу запису. Під час перегляду цін на пальне карта LEA перевіряється щохвилини. Дані можуть надходити із затримкою.",
+  "ru": "Цены LEA соответствуют указанному времени записи. Пока вы смотрите цены на топливо, мы проверяем карту LEA каждую минуту. Данные могут поступать с задержкой.",
+  "pl": "Ceny LEA odpowiadają podanemu czasowi zapisu. Podczas przeglądania cen paliw mapa LEA jest sprawdzana co minutę. Dane mogą być opóźnione.",
+  "de": "Die LEA-Preise beziehen sich auf den angegebenen Meldezeitpunkt. Beim Anzeigen der Kraftstoffpreise prüfen wir jede Minute die LEA-Karte. Meldungen können sich verzögern.",
+  "sv": "LEA-priserna avser den angivna rapporteringstidpunkten. När du ser på drivmedelspriser kontrollerar vi LEA-kartan varje minut. Uppgifter kan vara fördröjda.",
+  "fi": "LEA-hinnat vastaavat ilmoitettua raportointiaikaa. Polttoainehintoja katsellessasi tarkistamme LEA-kartan minuutin välein. Tiedot voivat päivittyä viiveellä.",
+  "no": "LEA-prisene gjelder det oppgitte rapporteringstidspunktet. Når du ser på drivstoffpriser, sjekker vi LEA-kartet hvert minutt. Oppdateringer kan bli forsinket."
  },
  "el_market": {
   "lt": "Elektros rinkos kaina",
@@ -3016,17 +3016,17 @@
   "no": "oppdatert {time}"
  },
  "price_intraday_hint": {
-  "lt": "LEA įrašo laikas — naujesnis nei 10:00 sąrašas (pati kaina gali būti nepakitusi)",
-  "en": "LEA record time — newer than the 10:00 list (the price itself may be unchanged)",
-  "lv": "LEA ieraksta laiks — jaunāks nekā plkst. 10:00 saraksts (cena var būt nemainīga)",
-  "et": "LEA kirje aeg — uuem kui kella 10:00 nimekiri (hind ise võib olla muutumatu)",
-  "uk": "Час запису LEA — новіший за список о 10:00 (сама ціна могла не змінитися)",
-  "ru": "Время записи LEA — новее списка в 10:00 (сама цена могла не измениться)",
-  "pl": "Czas wpisu LEA — nowszy niż lista z 10:00 (sama cena może być bez zmian)",
-  "de": "LEA-Datensatzzeit — neuer als die 10:00-Liste (der Preis selbst kann unverändert sein)",
-  "sv": "LEA-postens tid — nyare än 10:00-listan (priset kan vara oförändrat)",
-  "fi": "LEA-tietueen aika — uudempi kuin klo 10:00 lista (hinta voi olla ennallaan)",
-  "no": "LEA-oppføringens tid — nyere enn 10:00-listen (prisen kan være uendret)"
+  "lt": "Šios degalų rūšies kainos pateikimo LEA laikas Lietuvoje",
+  "en": "Time this fuel price was reported to LEA, Lithuanian time",
+  "lv": "Šīs degvielas cenas iesniegšanas laiks LEA pēc Lietuvas laika",
+  "et": "Kütuse hinna LEA-le teatamise aeg Leedu aja järgi",
+  "uk": "Час подання ціни цього пального до LEA за литовським часом",
+  "ru": "Время подачи цены этого топлива в LEA по времени Литвы",
+  "de": "Meldezeit dieses Kraftstoffpreises an die LEA in litauischer Zeit",
+  "sv": "Tid då detta bränslepris rapporterades till LEA, litauisk tid",
+  "fi": "Hinnan ilmoitusaika LEA:lle Liettuan aikaa",
+  "no": "Tidspunkt da denne prisen ble meldt til LEA, litauisk tid",
+  "pl": "Czas zgłoszenia ceny tego paliwa do LEA według czasu litewskiego"
  },
  "price_operator": {
   "lt": "tinklo skelbiama kaina",
@@ -3053,5 +3053,44 @@
   "sv": "Publicerat av bensinkedjan själv — nyare än LEA-listan.",
   "fi": "Ketjun itsensä julkaisema hinta — tuoreempi kuin LEA:n lista.",
   "no": "Publisert av kjeden selv — nyere enn LEA-listen."
+ },
+ "live_checked": {
+  "lt": "LEA kainos patikrintos {time} (LT)",
+  "en": "LEA prices checked {time} (LT)",
+  "lv": "LEA cenas pārbaudītas {time} (LT)",
+  "et": "LEA hindu kontrolliti {time} (LT)",
+  "uk": "Ціни LEA перевірено {time} (LT)",
+  "ru": "Цены LEA проверены {time} (LT)",
+  "de": "LEA-Preise geprüft am {time} (LT)",
+  "sv": "LEA-priser kontrollerade {time} (LT)",
+  "fi": "LEA-hinnat tarkistettu {time} (LT)",
+  "no": "LEA-priser sjekket {time} (LT)",
+  "pl": "Ceny LEA sprawdzono {time} (LT)"
+ },
+ "live_partial": {
+  "lt": "LEA patikrinta {time} (LT). Dalis kainų iš ankstesnių įrašų.",
+  "en": "LEA checked {time} (LT). Some prices are from earlier reports.",
+  "lv": "LEA pārbaudīta {time} (LT). Dažas cenas ir no agrākiem ziņojumiem.",
+  "et": "LEA kontrollitud {time} (LT). Osa hindu on varasematest andmetest.",
+  "uk": "LEA перевірено {time} (LT). Деякі ціни з попередніх звітів.",
+  "ru": "LEA проверено {time} (LT). Часть цен из предыдущих отчётов.",
+  "de": "LEA geprüft am {time} (LT). Einige Preise stammen aus früheren Meldungen.",
+  "sv": "LEA kontrollerad {time} (LT). Vissa priser är från tidigare rapporter.",
+  "fi": "LEA tarkistettu {time} (LT). Osa hinnoista on aiemmista ilmoituksista.",
+  "no": "LEA sjekket {time} (LT). Noen priser er fra tidligere meldinger.",
+  "pl": "Sprawdzono LEA {time} (LT). Część cen pochodzi z wcześniejszych zgłoszeń."
+ },
+ "live_unavailable": {
+  "lt": "Nepavyko patikrinti LEA. Rodomos paskutinės žinomos kainos. Rinkinio data {date}.",
+  "en": "LEA check unavailable. Showing last known prices. Dataset dated {date}.",
+  "lv": "LEA nav pieejama. Redzamas pēdējās zināmās cenas. Datu kopa {date}.",
+  "et": "LEA kontroll ebaõnnestus. Näitame viimaseid teadaolevaid hindu. Andmed {date}.",
+  "uk": "Не вдалося перевірити LEA. Останні відомі ціни. Набір даних від {date}.",
+  "ru": "Не удалось проверить LEA. Показаны последние известные цены. Дата набора {date}.",
+  "de": "LEA nicht erreichbar. Letzte bekannte Preise. Datensatz vom {date}.",
+  "sv": "LEA kan inte nås. Senast kända priser visas. Datamängd från {date}.",
+  "fi": "LEA ei ole käytettävissä. Viimeisimmät tiedossa olevat hinnat. Aineisto {date}.",
+  "no": "LEA er utilgjengelig. Viser sist kjente priser. Datasett fra {date}.",
+  "pl": "Nie można sprawdzić LEA. Ostatnie znane ceny. Zbiór z {date}."
  }
 }

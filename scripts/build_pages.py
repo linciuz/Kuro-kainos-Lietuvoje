@@ -370,8 +370,8 @@ Kainos degalinėje gali pasikeisti; prieš pildami pasitikrinkite kolonėlėje.<
 <a href="{SITE}/">Interaktyvioje paieškoje ir žemėlapyje</a> galite ieškoti pagal tinklą ar adresą;
 leidę nustatyti vietą, rikiuoti pagal atstumą ir atidaryti navigaciją.</p>
 <p class="note">Rinkinio data ir atskiro šaltinio įrašo laikas reiškia skirtingus dalykus.
-Paskutiniai paskelbti duomenys gali būti ankstesnės darbo dienos; naujas rinkinys nėra
-garantija, kad kiekvienos kolonėlės kaina šiuo metu tokia pati.
+Šiame puslapyje pateikiamas išsaugotas rinkinys. Norėdami patikrinti naujesnes kainas,
+atidarykite <a href="{SITE}/">degalų paiešką</a>. Joje LEA žemėlapis tikrinamas kas minutę.
 <a href="{SITE}/atviri-duomenys.html">Duomenų šaltiniai ir atnaujinimo paaiškinimas</a>.</p></div>
 <p class="meta"><a href="{SITE}/">← Fuelis žemėlapis ir paieška</a> ·
 <a href="{SITE}/atviri-duomenys.html">Atviri duomenys (JSON/CSV API)</a></p>"""

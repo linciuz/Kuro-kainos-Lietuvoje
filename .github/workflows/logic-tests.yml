@@ -2,10 +2,10 @@ name: Fuelis logic regressions
 
 on:
   pull_request:
-    paths: ["app.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", "worker/**", ".github/workflows/logic-tests.yml", ".github/workflows/update-prices.yml"]
+    paths: ["app.js", "lea-live.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", "worker/**", ".github/workflows/logic-tests.yml", ".github/workflows/update-prices.yml"]
   push:
     branches: [main, "codex/**"]
-    paths: ["app.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", "worker/**", ".github/workflows/logic-tests.yml", ".github/workflows/update-prices.yml"]
+    paths: ["app.js", "lea-live.js", "i18n*", "service-worker.js", "scripts/**", "tests/**", "tools/audit/**", "worker/**", ".github/workflows/logic-tests.yml", ".github/workflows/update-prices.yml"]
 
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check lea-live.js
           node --check i18n.js
           node --check service-worker.js
       - name: Test real recorded source contracts and failure handling offline
