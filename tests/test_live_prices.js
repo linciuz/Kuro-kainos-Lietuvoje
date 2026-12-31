@@ -164,5 +164,28 @@ async function timers() {
     assert.equal(a.status().failed, undefined);
     assert.equal(JSON.stringify(original), saved);
     assert.equal(state.until - time, 60000);
+
+    // A user can switch away while LEA is still responding. On return the
+    // pending prices must paint once, without another network request.
+    time += 60000;
+    state = null; cached = null; rendered = null;
+    const c = tab(structuredClone(before));
+    browser.fetch = async () => { count++; visible = false; return new Response(raw); };
+    await c.sync();
+    assert.equal(count, 5);
+    assert.equal(rendered, null);
+    visible = true;
+    await c.sync();
+    assert.equal(count, 5);
+    assert.equal(rendered.accepted, 731);
+
+    // The local storage marker can survive a Cache Storage eviction. Never
+    // claim that missing bytes were validated by the successful tab.
+    cached = null;
+    browser.fetch = async () => { count++; throw Error("offline"); };
+    const d = tab(structuredClone(before));
+    await d.sync();
+    assert.equal(d.status().failed, true);
+    assert.equal(count, 6);
 }
 timers().then(() => console.log("LEA browser overlay OK")).catch(e => { console.error(e); process.exitCode = 1; });

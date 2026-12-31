@@ -462,10 +462,13 @@ const livePrices = typeof LeaLive === "undefined" ? null : LeaLive.create({
 });
 
 function updateLivePrices(result) {
+    const checkedDate = livePrices.status()?.time?.slice(0, 10);
+    const dayChanged = checkedDate && checkedDate !== (DATA.liveDate || DATA.updated);
+    if (checkedDate) DATA.liveDate = checkedDate;
     updateChrome();
-    if (!result?.changed.size) return;
-    renderSummary();
-    if (result.changed.has(fuelType)) {
+    if (!dayChanged && !result?.changed.size) return;
+    if (result?.changed.size) renderSummary();
+    if (dayChanged || result.changed.has(fuelType)) {
         if (view === "map") renderMap(true);
         else {
             const list = document.getElementById("stations-list");
@@ -496,7 +499,7 @@ async function load() {
             } catch (e) {}
         }
     }
-    if (liveReady && livePrices) await livePrices.restore();
+    if (livePrices && (liveReady || OFFLINE_DATA)) await livePrices.restore();
     dedupePricelessStations();
     seedNewLoyaltyNetworks();   // a network added since the user enabled discounts joins once
     // EV data is heavy — only on the critical path when we BOOT into
@@ -2215,7 +2218,7 @@ function updateChrome() {
     if (!DATA.updated) { upd.textContent = ""; upd.className = ""; return; }
     // Offline / fetch-failed: the shown prices are the last SAVED copy — say so
     // honestly instead of the reassuring "updated <date>" line.
-    if (OFFLINE_DATA) {
+    if (OFFLINE_DATA && (fuelType === "ev" || !livePrices?.status()?.time)) {
         upd.className = "stale";
         upd.textContent = t("offline_note", { date: DATA.updated });
         return;
@@ -2629,7 +2632,7 @@ function stationPriceTime(s, fuel) {
     const stamp = s.fuel_updated?.[fuel] || s.price_updated;
     if (!stamp) return s.price_intraday ? s.price_time : "";
     // On partial map days show the actual record date for both new and retained prices.
-    if (DATA.publication_summary || (DATA.updated && stamp.slice(0, 10) !== DATA.updated)) {
+    if (DATA.publication_summary || (DATA.updated && stamp.slice(0, 10) !== (DATA.liveDate || DATA.updated))) {
         return stamp.slice(0, 16).replace("T", " ");
     }
     return s.price_src === "portal" || s.price_intraday ? stamp.slice(11, 16) : "";

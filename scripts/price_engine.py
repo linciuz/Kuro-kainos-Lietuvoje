@@ -405,10 +405,13 @@ def resolve(results=None, previous=None):
     best = max(ok, key=lambda r: r["date"], default=None)
     # A rolling map can still have a quorum on an older day while individual
     # stations report newer changes. Never downgrade a newer national release.
+    baseline = max((best or {}).get("date", ""), (previous or {}).get("updated", ""))
     partial = report["source"] == "portal" and bool(report.get("rows")) and (
-        not report["ok"] or (previous and report["date"] < previous["updated"])
-        or (best and report["date"] < best["date"]))
-    if partial and previous and (not best or previous["updated"] >= best["date"]):
+        not report["ok"] or (report["date"] < baseline and any(
+            t.astimezone(VILNIUS).date().isoformat() >= baseline
+            for row in report["stations"] for t in row.get("_ts", {}).values())))
+    if partial and previous and previous.get("stations") and previous.get("summary") and (
+            not best or previous["updated"] >= best["date"]):
         best = {"source": "retained", "date": previous["updated"]}
         stations = previous["stations"]
     elif best:
@@ -422,7 +425,7 @@ def resolve(results=None, previous=None):
         # If today's changes arrive mixed into yesterday's full map, retain
         # yesterday's national numbers. A first import can only use prices
         # that actually belong to the day with national coverage.
-        if previous and previous["updated"] == best["date"]:
+        if previous and previous.get("summary") and previous["updated"] == best["date"]:
             publication_summary = previous.get("publication_summary") or previous["summary"]
         else:
             publication_summary = fp.summarize([

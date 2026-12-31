@@ -144,7 +144,14 @@ const LeaLive = (() => {
     // One foreground request per minute, shared across tabs when Web Locks
     // and storage are available. The HTTP cache handles ETags and 304 responses.
     function create({ active, data, render, cacheName, read, write, timeout }) {
-        let timer, pending, last, state = {}, appliedTo, appliedAt;
+        let timer, pending, last, state = {}, appliedTo, appliedAt, deferred;
+        function announce(result) {
+            if (!active()) {
+                if (result?.changed.size) deferred = result;
+                return;
+            }
+            render(result);
+        }
         function meta() {
             const saved = read(lock, {});
             return saved?.until > (state.until || 0) && saved.until <= Date.now() + 86400000
@@ -189,7 +196,7 @@ const LeaLive = (() => {
                 result = await restore();
                 if ((Date.now() < prev.until && (prev.failures || (result && last.checked === prev.checked))) || navigator.onLine === false || !active()) {
                     state = prev;
-                    if (active()) render(result);
+                    announce(result);
                     return;
                 }
             }
@@ -226,11 +233,12 @@ const LeaLive = (() => {
                 remember({ checked: prev.checked, snapshot: prev.snapshot, failures, until: Date.now() +
                     Math.max(backoff, response?.status === 429 ? 5 * minute : 0, delay || 0) });
             }
-            if (active()) render(result);
+            announce(result);
         }
         function sync() {
             clearTimeout(timer);
             if (!active()) return;
+            if (deferred) { render(deferred); deferred = null; }
             if (pending) return pending;
             // Do not repeatedly parse or repaint when the user changes fuel.
             const next = meta();
