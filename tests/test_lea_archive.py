@@ -133,6 +133,28 @@ class ArchiveTests(unittest.TestCase):
             with self.subTest(date=bad), self.assertRaises(ValueError):
                 archive._workbook_url([compact.replace("20261230", bad)], day)
 
+    def test_year_only_workbook_link_published_on_december_31(self):
+        annual = ENA_FILE.replace("2026-12-29", "2026")
+        today = dt.date(2026, 12, 31)
+        viewer = VIEWER + quote(annual, safe="") + "&amp;wdOrigin=BROWSELINK"
+        links = archive._Links(f'<a href="{viewer}">2026 m.</a>'.encode()).urls
+        self.assertEqual(archive._workbook_url(links, today), annual)
+        self.assertEqual(archive._workbook_url(links, dt.date(2027, 1, 1)), annual)
+        self.assertEqual(archive._workbook_url(links | {annual}, today), annual)
+        self.assertEqual(archive._workbook_url(links | {ENA_FILE}, today), ENA_FILE)
+        first = ENA_FILE.replace("12-29", "01-01")
+        self.assertEqual(archive._workbook_url(links | {first}, today), first)
+        following = annual.replace("2026", "2027")
+        options = links | {following, ENA_FILE}
+        self.assertEqual(archive._workbook_url(options, today), ENA_FILE)
+        self.assertEqual(archive._workbook_url(options, dt.date(2027, 1, 4)), following)
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            archive._workbook_url(links | {annual.replace("EDAC", "duplicate")}, today)
+        for bad in (following, annual.replace("www.ena.lt", "www.ena.lt.invalid"),
+                    annual.replace("DK-2026", "DK-2026-12"), annual + "?other=1"):
+            with self.subTest(link=bad), self.assertRaises(ValueError):
+                archive._workbook_url([bad], today)
+
     def test_select_latest_distinct_ena_file_across_years(self):
         today = dt.date(2026, 12, 29)
         older = ENA_FILE.replace("2026", "2025")

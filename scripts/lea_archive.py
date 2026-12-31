@@ -47,17 +47,24 @@ def _workbook_url(links, today):
             if len(sources) != 1:
                 continue
             link = sources[0]
-        # LEA publishes both DK-YYYY-MM-DD and DK-YYYYMMDD. Keep the linked path.
+        # LEA links DK-YYYY.xlsx as well as compact and hyphenated dates.
         match = re.fullmatch(r"https://www\.ena\.lt/uploads/(?:[A-Za-z0-9_-]+/)*"
-                             r"DK-(20[0-9]{2}(?:-[0-9]{2}-[0-9]{2}|[0-9]{4}))\.xlsx", link)
+                             r"DK-(20[0-9]{2}(?:-[0-9]{2}-[0-9]{2}|[0-9]{4})?)\.xlsx", link)
         if not match:
+            continue
+        # Rank a year-only link below explicit dates in that year. The actual
+        # publication date always comes from the newest validated workbook rows.
+        if len(match[1]) == 4:
+            year = int(match[1])
+            if year <= today.year:
+                dated.setdefault((year, 0), set()).add(link)
             continue
         try:
             day = dt.date.fromisoformat(match[1])
         except ValueError:
             continue
         if day <= today:
-            dated.setdefault(day, set()).add(link)
+            dated.setdefault((day.year, day.toordinal()), set()).add(link)
 
     candidates = dated[max(dated)] if dated else legacy
     if len(candidates) != 1:
