@@ -55,7 +55,18 @@ class ScheduleTests(unittest.TestCase):
         ])
         workflow = (ROOT / ".github/workflows/update-prices.yml").read_text(encoding="utf-8")
         self.assertIn("inputs.lea_only == true", workflow)
-        for schedule in ("23 13-22 * * 1-5", "23 6-22 * * 0,6"):
+        # Exercise the actual cron fields, including the midnight gap. The
+        # browser has a separate live path, independent of both schedulers.
+        for schedule, first, budget in (
+            ("23 0-3,13,15,17,19,21,23 * * 1-5", 4, 10),
+            ("23 0-6,8,10,12,14,16,18-21,23 * * 0,6", 6, 17),
+        ):
+            hours = set()
+            for field in schedule.split()[1].split(","):
+                bounds = list(map(int, field.split("-")))
+                hours.update(range(bounds[0], bounds[-1] + 1))
+            self.assertEqual(len(hours), budget)
+            self.assertEqual(hours | set(range(first, 23)), set(range(24)))
             self.assertIn(f'- cron: "{schedule}"', workflow)
             self.assertIn(f"github.event.schedule == '{schedule}'", workflow)
         subprocess.run(["node", str(ROOT / "tests/test_price_schedule.js")], check=True)
@@ -251,6 +262,10 @@ class RefreshTests(unittest.TestCase):
                 self.assertEqual(engine._parse_ts(stamp), engine._parse_ts(portal._timestamp(quote["submitted_at"])))
         self.assertEqual((matched, unmatched), (731, 1))  # one different operator/address since Dec 16
         self.assertEqual(after["price_engine"]["reports_applied"], matched)
+        # Compare the real holiday response with the browser, including every
+        # retained price and per-fuel timestamp, without any network calls.
+        subprocess.run(["node", str(ROOT / "tests/test_live_prices.js")], check=True,
+                       input=json.dumps(dict(before=before, after=after, now=NOW.isoformat())).encode())
         append_history.main()
         self.assertEqual(read(append_history.HIST), history)
         mixed = next(s for s in current.values() if s.get("fuel_updated") and s["price_updated"].startswith("2026-12-25"))
@@ -265,6 +280,45 @@ class RefreshTests(unittest.TestCase):
             for fuel in engine.FUELS:
                 if fuel in old[key]["fuels"]:
                     self.assertEqual(delayed[key][fuel], station[fuel])
+
+    def test_rolling_map_can_mix_a_full_day_and_newer_individual_changes(self):
+        # Combine observed rows from the Dec 16 and Dec 25 responses. There
+        # are enough Dec 16 prices for national coverage even with this swap.
+        prices.main([self.base])
+        before = read(self.stations)
+        append_history.main()
+        history = read(append_history.HIST)
+        payload = json.loads(self.full)
+        key = lambda s: (s["company"]["name"], s["address"], s["municipality"])
+        holiday = {key(s): s for s in json.loads(self.holiday)["data"]}
+        earlier = next(s for s in payload["data"] if key(s) in holiday
+                       and (holiday[key(s)]["prices"].get("dyzelinas") or {}).get("price")
+                       and (s["prices"].get("dyzelinas") or {}).get("price")
+                       and s["prices"]["dyzelinas"]["price"] != holiday[key(s)]["prices"]["dyzelinas"]["price"])
+        new_diesel = holiday[key(earlier)]["prices"]["dyzelinas"]
+        earlier["prices"]["dyzelinas"] = new_diesel
+        with patch.object(portal, "_download", return_value=payload):
+            mixed = engine.from_portal()
+        self.assertEqual(mixed["date"], DAY)
+        prices.main([mixed])
+        after = read(self.stations)
+        self.assertEqual(after["updated"], DAY)
+        self.assertEqual(after["publication_summary"], before["summary"])
+        identity = tuple(v.strip() for v in key(earlier))
+        row = keyed(after["stations"])[identity]
+        self.assertEqual(row["diesel"], new_diesel["price"])
+        self.assertTrue(row["price_updated"].startswith("2026-12-25"))
+        append_history.main()
+        self.assertEqual(read(append_history.HIST), history)
+
+        # A previous publication can also be newer than the majority date.
+        # It must survive while the later reports still reach users.
+        previous = dict(before, updated="2026-12-23")
+        merged, day, meta = engine.resolve([mixed], previous)
+        self.assertEqual(day, previous["updated"])
+        self.assertEqual(meta["publication_summary"], previous["summary"])
+        self.assertEqual(keyed(merged)[identity]["diesel"], new_diesel["price"])
+        self.assertEqual(meta["reports_applied"], 1)
 
     def test_partial_correction_with_unchanged_lea_time(self):
         # Pasūduonės on 2026-12-23. Map captures 82ac2ea5 and 8702ccf3

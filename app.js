@@ -286,9 +286,7 @@ function applyStaticI18n() {
     setInfoBanner();
 }
 
-// Side-opening info banner: the "prices are LEA's 10:00 snapshot; real pump
-// prices drift during the day (up or down)" caveat. Auto-opens once per session,
-// then lives as a small ℹ️ tab on the left edge.
+// Side-opening price source notice, shown once per session.
 function setInfoBanner() {
     const el = document.getElementById("info-banner-text");
     if (el) el.textContent = t("banner_side");
@@ -455,6 +453,32 @@ async function readStations(response, save = false) {
     return data;
 }
 
+// A failed script download must never disable the published snapshot.
+let liveReady = false;
+const livePrices = typeof LeaLive === "undefined" ? null : LeaLive.create({
+    active: () => liveReady && !document.hidden && fuelType !== "ev" && !!DATA.updated,
+    data: () => DATA, cacheName: PRICE_CACHE, read: lsGet, write: lsSet, timeout: fetchTimeout,
+    render: updateLivePrices
+});
+
+function updateLivePrices(result) {
+    const checkedDate = livePrices.status()?.time?.slice(0, 10);
+    const dayChanged = checkedDate && checkedDate !== (DATA.liveDate || DATA.updated);
+    if (checkedDate) DATA.liveDate = checkedDate;
+    updateChrome();
+    if (!dayChanged && !result?.changed.size) return;
+    if (result?.changed.size) renderSummary();
+    if (dayChanged || result.changed.has(fuelType)) {
+        if (view === "map") renderMap(true);
+        else {
+            const list = document.getElementById("stations-list");
+            const top = list.scrollTop;
+            renderList(Math.max(LIST_CHUNK, list.querySelectorAll(".station-card").length));
+            list.scrollTop = top;
+        }
+    }
+}
+
 async function load() {
     // ---- Critical path: ONE fetch, then paint. Everything the first render
     // needs is in stations.json; the other sources only decorate it. ----------
@@ -475,6 +499,7 @@ async function load() {
             } catch (e) {}
         }
     }
+    if (livePrices && (liveReady || OFFLINE_DATA)) await livePrices.restore();
     dedupePricelessStations();
     seedNewLoyaltyNetworks();   // a network added since the user enabled discounts joins once
     // EV data is heavy — only on the critical path when we BOOT into
@@ -506,8 +531,9 @@ async function load() {
     render();
     updateFeatureButtons();
     applyUrlState();        // restore fuel/muni/view/search from a shared link (once)
-    // First visit ever: the "?" legend wins; otherwise the once-per-session
-    // "10:00 snapshot" caveat banner.
+    liveReady = true;
+    const initialCheck = livePrices?.sync();
+    // First visit shows help. Later visits show the data source notice once.
     if (!maybeAutoOpenHelp()) maybeAutoOpenInfo();
     maybeAutoLocate();      // silent locate when permission is ALREADY granted (never prompts)
     // Delegate report-button clicks (station keys can contain quotes/pipes).
@@ -546,7 +572,11 @@ async function load() {
     updateChrome();
     render();
     updateFeatureButtons();
-    if (!OFFLINE_DATA) checkPriceAlerts(); // Saved prices must never trigger or reset alerts.
+    // Never turn a minute check into a notification loop.
+    if (!OFFLINE_DATA && ALERTS.enabled) {
+        await initialCheck;
+        checkPriceAlerts();
+    }
     // Idle prefetch so the EV tab is instant when the user eventually taps it.
     if (fuelType !== "ev") (window.requestIdleCallback || ((f) => setTimeout(f, 3000)))(() => ensureEvLoaded());
 }
@@ -2161,7 +2191,9 @@ async function loadDiscrepancies() {
 // Discrepancy flag for a station at the current fuel, or null.
 function flagFor(s) {
     const own = DISCREP.byStation[stationKey(s)];
-    return (own && own[fuelType]) || null;
+    const item = own && own[fuelType];
+    if (item?.lea_min != null && item.lea_min !== s[fuelType]) return null;
+    return item || null;
 }
 
 const BIG_CITIES = ["Vilniaus m. sav.", "Kauno m. sav.", "Klaipėdos m. sav.",
@@ -2186,12 +2218,25 @@ function updateChrome() {
     if (!DATA.updated) { upd.textContent = ""; upd.className = ""; return; }
     // Offline / fetch-failed: the shown prices are the last SAVED copy — say so
     // honestly instead of the reassuring "updated <date>" line.
-    if (OFFLINE_DATA) {
+    if (OFFLINE_DATA && (fuelType === "ev" || !livePrices?.status()?.time)) {
         upd.className = "stale";
         upd.textContent = t("offline_note", { date: DATA.updated });
         return;
     }
-    // LEA publishes Mon–Fri; >4 days old means a missed/failed update — warn.
+    if (fuelType !== "ev") {
+        const status = livePrices?.status();
+        if (status?.time) {
+            upd.className = status.partial ? "stale" : "";
+            upd.textContent = t(status.partial ? "live_partial" : "live_checked", { time: status.time });
+            return;
+        }
+        if (status?.failed || !livePrices) {
+            upd.className = "stale";
+            upd.textContent = t("live_unavailable", { date: DATA.updated });
+            return;
+        }
+    }
+    // Warn on an old published copy while the live map is unavailable.
     const days = Math.floor((Date.now() - Date.parse(DATA.updated)) / 86400000);
     if (days > 4) {
         upd.className = "stale";
@@ -2241,6 +2286,8 @@ function onSearchInput() {
 
 function selectFuel(f) {
     fuelType = f;
+    livePrices?.sync();
+    updateChrome();
     if (f !== "ev") clearTimeout(evStatusTimer);
     document.querySelectorAll(".fuel-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
     const fbtn = document.getElementById("btn-" + f);
@@ -2545,7 +2592,7 @@ function navButtons(s) {
 const ARROW_DOWN = '<svg class="badge-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>';
 const ARROW_UP = '<svg class="badge-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>';
 
-function renderList() {
+function renderList(limit = LIST_CHUNK) {
     const list = document.getElementById("stations-list");
     if (!DATA.stations || DATA.stations.length === 0) {
         list.innerHTML = `<div class="msg">${t("empty_list")}</div>`;
@@ -2563,10 +2610,10 @@ function renderList() {
     // Parse the first chunk now; append the rest on demand so every matching
     // station remains reachable without building the full DOM at once.
     const cards = rows.map(s => stationCardHtml(s, best, worst));
-    _listRest = cards.slice(LIST_CHUNK);
+    _listRest = cards.slice(limit);
     list.innerHTML =
         `<div class="count-line">${t("showing_stations", { n: nLabel })}</div>` +
-        cards.slice(0, LIST_CHUNK).join("") +
+        cards.slice(0, limit).join("") +
         (_listRest.length ? `<button type="button" class="show-more-btn" id="show-more" onclick="showMoreCards()">${esc(t("show_more", { n: _listRest.length }))}</button>` : "");
 }
 
@@ -2585,10 +2632,10 @@ function stationPriceTime(s, fuel) {
     const stamp = s.fuel_updated?.[fuel] || s.price_updated;
     if (!stamp) return s.price_intraday ? s.price_time : "";
     // On partial map days show the actual record date for both new and retained prices.
-    if (DATA.publication_summary || (DATA.updated && stamp.slice(0, 10) !== DATA.updated)) {
+    if (DATA.publication_summary || (DATA.updated && stamp.slice(0, 10) !== (DATA.liveDate || DATA.updated))) {
         return stamp.slice(0, 16).replace("T", " ");
     }
-    return s.price_intraday && stamp.slice(11, 19) > "10:00:00" ? stamp.slice(11, 16) : "";
+    return s.price_src === "portal" || s.price_intraday ? stamp.slice(11, 16) : "";
 }
 
 function stationCardHtml(s, best, worst) {
@@ -2600,15 +2647,7 @@ function stationCardHtml(s, best, worst) {
             const approxTag = s.approx ? ` <span class="approx-tag">${t("approx_warn")}</span>` : "";
             const fl = flagFor(s);
             const flagLine = fl ? `<div class="change-flag">${t("flag_change", { price: fl.live.toFixed(3) })}</div>` : "";
-            // Operator re-reported this price AFTER LEA's 10:00 daily list — the
-            // one case where we know more than the official snapshot, so it is
-            // worth a line. Stations still on the 10:00 file show nothing
-            // (a clock on all 700 would be noise, not information).
-            // Attribution has to be PER STATION now: since 2026-08-11 a handful
-            // of Saurida stations are served from the chain's own page because
-            // LEA had them frozen for six days. The footer still credits LEA,
-            // which is true for ~96% of stations — but claiming it for these
-            // would be wrong, so they say where the number actually came from.
+            // Show the selected fuel's own report time or its operator source.
             const recordTime = stationPriceTime(s, fuelType);
             const intraday = s.price_src === "saurida"
                 ? `<div class="intraday-line" title="${escAttr(t("price_operator_hint"))}">🏷️ ${esc(t("price_operator"))}</div>`
@@ -2676,10 +2715,11 @@ function addUserMarker() {
         .addTo(map).bindPopup(t("you_are_here"));
 }
 
-function renderMap() {
+function renderMap(preserveView = false) {
     ensureMap();
     if (!map) return;
     setTimeout(() => map.invalidateSize(), 0);
+    const popupKey = preserveView && markersLayer.getLayers().find(m => m.isPopupOpen())?.fuelKey;
     markersLayer.clearLayers();
 
     let rows = getRows().filter(s => s.lat != null && s.lon != null);
@@ -2728,12 +2768,19 @@ function renderMap() {
             ${priceLine}${priceTime}${loyaltyPop}${dist}${approxNote}
             ${fuelChips(s)}
             <div class="popup-nav">${navButtons(s)}</div>`;
-        L.marker([s.lat, s.lon], { icon }).bindPopup(popup, { minWidth: 220 }).addTo(markersLayer);
+        const marker = L.marker([s.lat, s.lon], { icon }).bindPopup(popup, { minWidth: 220 });
+        marker.fuelKey = stationKey(s);
+        marker.addTo(markersLayer);
+        if (marker.fuelKey === popupKey) {
+            marker.getPopup().options.autoPan = false;
+            marker.openPopup();
+            marker.getPopup().options.autoPan = true;
+        }
         bounds.push([s.lat, s.lon]);
     });
 
-    if (!userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
-    addUserMarker();   // keep the "you are here" pin on top of the price pins
+    if (!preserveView && !userPos && bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+    if (!preserveView) addUserMarker();
 }
 
 window.addEventListener("load", load);
@@ -2741,8 +2788,11 @@ window.addEventListener("load", load);
 // Re-fetch data when a long-open / backgrounded PWA is brought back to the
 // foreground (throttled to once per 10 min) so prices don't go silently stale.
 let _lastLoad = Date.now();
+window.addEventListener("online", () => OFFLINE_DATA ? load() : livePrices?.sync());
+window.addEventListener("offline", () => { livePrices?.sync(); updateChrome(); });
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
+        livePrices?.sync();
         clearTimeout(evStatusTimer);
         return;
     }
@@ -2753,5 +2803,5 @@ document.addEventListener("visibilitychange", () => {
     if (Date.now() - _lastLoad > 10 * 60 * 1000) {
         _lastLoad = Date.now();
         load();
-    }
+    } else livePrices?.sync();
 });

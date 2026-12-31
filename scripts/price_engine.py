@@ -402,9 +402,16 @@ def resolve(results=None, previous=None):
         results = poll_lea()
     ok = [r for r in results if r["ok"]]
     report = results[0]
-    partial = report["source"] == "portal" and not report["ok"] and bool(report.get("rows"))
     best = max(ok, key=lambda r: r["date"], default=None)
-    if partial and previous and (not best or previous["updated"] >= best["date"]):
+    # A rolling map can still have a quorum on an older day while individual
+    # stations report newer changes. Never downgrade a newer national release.
+    baseline = max((best or {}).get("date", ""), (previous or {}).get("updated", ""))
+    partial = report["source"] == "portal" and bool(report.get("rows")) and (
+        not report["ok"] or (report["date"] < baseline and any(
+            t.astimezone(VILNIUS).date().isoformat() >= baseline
+            for row in report["stations"] for t in row.get("_ts", {}).values())))
+    if partial and previous and previous.get("stations") and previous.get("summary") and (
+            not best or previous["updated"] >= best["date"]):
         best = {"source": "retained", "date": previous["updated"]}
         stations = previous["stations"]
     elif best:
@@ -413,6 +420,18 @@ def resolve(results=None, previous=None):
         raise RuntimeError("every price source failed")
     import fetch_prices as fp
     publication_summary = None
+    if best["source"] == "portal" and any(
+            (s.get("price_updated") or "")[:10] > best["date"] for s in stations):
+        # If today's changes arrive mixed into yesterday's full map, retain
+        # yesterday's national numbers. A first import can only use prices
+        # that actually belong to the day with national coverage.
+        if previous and previous.get("summary") and previous["updated"] == best["date"]:
+            publication_summary = previous.get("publication_summary") or previous["summary"]
+        else:
+            publication_summary = fp.summarize([
+                {f: s[f] if (s.get("fuel_updated", {}).get(f) or s.get("price_updated") or "")[:10]
+                 == best["date"] else None for f in FUELS} for s in stations
+            ])
     if best["source"] != "retained" and previous and previous.get("stations"):
         # A cached full list may arrive after a newer intraday update. Only
         # timestamps on or after the publication date can survive the merge.
@@ -421,7 +440,7 @@ def resolve(results=None, previous=None):
         if preserved:
             print(f"[engine] kept {preserved} newer LEA quotes over delayed data")
             if any((s.get("price_updated") or "")[:10] > best["date"] for s in stations):
-                publication_summary = original_summary
+                publication_summary = publication_summary or original_summary
     if partial:
         if best["source"] == "retained":
             publication_summary = previous.get("publication_summary") or previous["summary"]

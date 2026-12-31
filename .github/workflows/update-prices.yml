@@ -12,11 +12,11 @@ on:
     - cron: "11,41 6,7 * * 1-5"         # every 30 min, 09:11–10:41 LT summer (08:11–09:41 winter)
     - cron: "13,43 8,9,10,11 * * 1-5"   # every 30 min, 11:13–14:43 LT summer (10:13–13:43 winter)
     - cron: "47 12 * * 1-5"             # 15:47 LT afternoon safety net
-    # LEA publishes voluntary station reports after the national window, even
-    # on holidays. Extra hourly slots only poll LEA, not the other providers.
-    # Evening changes included a 21:55 UTC report on 2026-12-22.
-    - cron: "23 13-22 * * 1-5"
-    - cron: "23 6-22 * * 0,6"
+    # LEA reports changes on nights, weekends and holidays too. Keep 10/17
+    # map-only checks per weekday/weekend day. Fill every hour outside the
+    # Worker's 04–22 UTC weekday / 06–22 UTC weekend dispatch windows.
+    - cron: "23 0-3,13,15,17,19,21,23 * * 1-5"
+    - cron: "23 0-6,8,10,12,14,16,18-21,23 * * 0,6"
   workflow_dispatch:
     inputs:
       lea_only:
@@ -43,7 +43,7 @@ jobs:
   prices:
     runs-on: ubuntu-latest
     env:
-      LEA_ONLY: ${{ inputs.lea_only == true || github.event.schedule == '23 13-22 * * 1-5' || github.event.schedule == '23 6-22 * * 0,6' }}
+      LEA_ONLY: ${{ inputs.lea_only == true || github.event.schedule == '23 0-3,13,15,17,19,21,23 * * 1-5' || github.event.schedule == '23 0-6,8,10,12,14,16,18-21,23 * * 0,6' }}
     steps:
       - uses: actions/checkout@v4
         with:
