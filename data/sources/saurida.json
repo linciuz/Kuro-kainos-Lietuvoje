@@ -3,222 +3,222 @@
  "source_url": "https://www.saurida.lt/kuro-kainos-degalinese/",
  "scope": "per_station",
  "role": "LEA cross-check and newer prices for verified station matches",
- "fetched": "2026-12-30T20:26:09Z",
+ "fetched": "2026-12-31T13:29:16Z",
  "stations": 34,
  "summary": {
   "diesel": {
-   "min": 1.96,
-   "max": 2.01,
+   "min": 1.99,
+   "max": 2.03,
    "count": 31,
-   "median": 1.99
+   "median": 2.02
   },
   "petrol95": {
-   "min": 1.58,
+   "min": 1.62,
    "max": 1.69,
    "count": 31,
-   "median": 1.6
+   "median": 1.64
   },
   "lpg": {
-   "min": 0.92,
-   "max": 0.97,
+   "min": 0.95,
+   "max": 0.99,
    "count": 30,
-   "median": 0.97
+   "median": 0.99
   }
  },
  "prices": [
   {
-   "name": "Šilalė",
-   "diesel": 1.96,
-   "petrol95": 1.59,
+   "name": "Skuodas",
+   "diesel": 1.99,
+   "petrol95": 1.64,
+   "lpg": 0.99
+  },
+  {
+   "name": "Kušliškiai",
+   "diesel": 2.02,
+   "petrol95": 1.62,
    "lpg": 0.97
   },
   {
    "name": "Kaunas",
-   "diesel": 1.98,
-   "petrol95": 1.58,
-   "lpg": 0.92
+   "diesel": 2.0,
+   "petrol95": 1.62,
+   "lpg": 0.95
   },
   {
    "name": "Lazdijai",
-   "diesel": 1.97,
-   "petrol95": 1.59,
-   "lpg": 0.97
-  },
-  {
-   "name": "Kušliškiai",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.96
+   "diesel": 2.0,
+   "petrol95": 1.63,
+   "lpg": 0.99
   },
   {
    "name": "Domeikava",
-   "diesel": 1.99,
+   "diesel": 2.03,
    "petrol95": 1.63,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Marijampolė",
-   "diesel": 1.99,
-   "petrol95": 1.6
+   "diesel": 2.02,
+   "petrol95": 1.62
   },
   {
    "name": "Mauručiai",
-   "diesel": 2.0,
+   "diesel": 2.02,
    "petrol95": 1.62
   },
   {
    "name": "Vilnius, Stanevičiaus g. 3A",
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Vilnius, Rygos g. 2B",
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Velžiai",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.62,
+   "lpg": 0.99
   },
   {
    "name": "Visaginas",
-   "diesel": 2.0,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.64,
+   "lpg": 0.99
   },
   {
    "name": "Neveronys, Martinavos g.",
-   "diesel": 2.0,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.63,
+   "lpg": 0.99
   },
   {
    "name": "Vilnius, Jankiškių g.",
-   "diesel": 1.99,
+   "diesel": 2.02,
    "petrol95": 1.68,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Ukmergė, Vilniaus g.",
-   "diesel": 1.98,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.0,
+   "petrol95": 1.64,
+   "lpg": 0.99
   },
   {
    "name": "Ukmergė, Kareivinių g.",
-   "diesel": 1.98,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.0,
+   "petrol95": 1.64,
+   "lpg": 0.99
+  },
+  {
+   "name": "Šilalė",
+   "diesel": 2.01,
+   "petrol95": 1.66,
+   "lpg": 0.99
   },
   {
    "name": "Šiauliai, Vilniaus g.",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.64,
+   "lpg": 0.99
   },
   {
    "name": "Šiauliai, Pramonės g.",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.97
-  },
-  {
-   "name": "Skuodas",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.64,
+   "lpg": 0.99
   },
   {
    "name": "Rumšiškės",
-   "diesel": 1.99,
-   "petrol95": 1.64,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.66,
+   "lpg": 0.99
   },
   {
    "name": "Radviliškis",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.64,
+   "lpg": 0.99
   },
   {
    "name": "Prienai",
-   "diesel": 1.99,
-   "petrol95": 1.63,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.66,
+   "lpg": 0.99
   },
   {
    "name": "Pašvenčiai",
-   "diesel": 1.99,
-   "petrol95": 1.63,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.65,
+   "lpg": 0.99
   },
   {
    "name": "Pašakarniai",
-   "diesel": 1.99,
+   "diesel": 2.02,
    "petrol95": 1.65,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Pageležiai",
-   "diesel": 2.0,
+   "diesel": 2.02,
    "petrol95": 1.62,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "N.Akmenė",
-   "diesel": 1.99,
+   "diesel": 2.02,
    "petrol95": 1.63,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Lekėčiai",
-   "diesel": 2.01,
+   "diesel": 2.03,
    "petrol95": 1.69,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Klaipėda",
-   "diesel": 1.99,
-   "petrol95": 1.59,
-   "lpg": 0.96
-  },
-  {
-   "name": "Kalvarija",
-   "lpg": 0.97
-  },
-  {
-   "name": "Čekoniškės",
-   "diesel": 1.98,
-   "petrol95": 1.6
-  },
-  {
-   "name": "Babtai",
-   "diesel": 1.99,
+   "diesel": 2.01,
    "petrol95": 1.62,
    "lpg": 0.97
   },
   {
+   "name": "Kalvarija",
+   "lpg": 0.99
+  },
+  {
+   "name": "Čekoniškės",
+   "diesel": 2.02,
+   "petrol95": 1.64
+  },
+  {
+   "name": "Babtai",
+   "diesel": 2.02,
+   "petrol95": 1.62,
+   "lpg": 0.99
+  },
+  {
    "name": "Alytus, Pramonės g.",
-   "diesel": 1.99,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.62,
+   "lpg": 0.99
   },
   {
    "name": "Alytus, Miškininkų g.",
-   "diesel": 1.99,
-   "petrol95": 1.6
+   "diesel": 2.02,
+   "petrol95": 1.62
   },
   {
    "name": "Akmenė",
-   "diesel": 1.99,
+   "diesel": 2.02,
    "petrol95": 1.63,
-   "lpg": 0.97
+   "lpg": 0.99
   },
   {
    "name": "Zujūnai",
-   "diesel": 1.98,
-   "petrol95": 1.6,
-   "lpg": 0.97
+   "diesel": 2.02,
+   "petrol95": 1.64,
+   "lpg": 0.99
   }
  ]
 }
