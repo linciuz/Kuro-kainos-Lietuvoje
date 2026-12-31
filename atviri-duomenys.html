@@ -38,7 +38,7 @@
                "sameAs": "https://github.com/linciuz/Kuro-kainos-Lietuvoje" },
  "includedInDataCatalog": { "@type": "DataCatalog", "name": "Fuelis" },
  "distribution": [
-  { "@type": "DataDownload", "name": "Visos degalinės (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/prices.json", "contentSize": "347 KB" },
+  { "@type": "DataDownload", "name": "Visos degalinės (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/prices.json", "contentSize": "349 KB" },
   { "@type": "DataDownload", "name": "Visos degalinės (CSV)", "encodingFormat": "text/csv", "contentUrl": "https://fuelis.lt/api/prices.csv", "contentSize": "103 KB" },
   { "@type": "DataDownload", "name": "Dienos santrauka (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/summary.json", "contentSize": "1 KB" },
   { "@type": "DataDownload", "name": "Kainų istorija (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/history.json", "contentSize": "46 KB" }
@@ -73,7 +73,7 @@
 <p class="bc"><a href="https://fuelis.lt/">Fuelis</a> › Atviri duomenys</p>
 <h1>Atviri degalų kainų duomenys (API)</h1>
 <p class="lead">Nemokama, atvira Lietuvos degalų kainų API. <strong>740 degalinių</strong> su paskelbtomis kainomis, adresais ir turimomis koordinatėmis.
-Naujausios gautos darbo dienų kainos (rinkinio data: <strong>2026-12-31</strong>). JSON ir CSV. Be registracijos, be raktų, be limitų.</p>
+Paskutinės paskelbtos kainos (rinkinio data: <strong>2026-12-31</strong>). JSON ir CSV. Be registracijos, be raktų, be limitų.</p>
 <p>Kainų šaltiniai šiame rinkinyje: <strong>portal: 740</strong>. Pagrindas — LEA duomenys;
 <code>price_src</code> pažymi naujesnę patikrintą operatoriaus kainą, kai ji naudojama.
 Rinkinio data (<code>price_date</code>) ir atskiro kainos įrašo laikas (<code>price_updated</code>) yra skirtingi.</p>
@@ -144,9 +144,9 @@ print(df.groupby("municipality")["diesel_eur"].mean().sort_values().head())</cod
 }</code></pre>
 
 <h2>Atnaujinimo dažnis</h2>
-<p>LEA pateikia darbo dienų kainų rinkinius. Tikriname juos kelis kartus per dieną;
-tikslus naujo rinkinio paskelbimo laikas ir jo pasirodymo Fuelis vėlavimas nėra garantuojami.
-Savaitgaliais, per šventes ar dar negavus naujo rinkinio gali likti ankstesnės darbo dienos kainos.
+<p>Atvėrus <a href="/">degalų paiešką</a>, naršyklė kas minutę tikrina LEA žemėlapį.
+Kainos gali pasirodyti vėliau dėl degalinės pranešimo arba LEA duomenų atnaujinimo laiko.
+JSON ir CSV failai atnaujinami atskiru grafiku, todėl naujausios kainos juose gali skirtis.
 Vertinkite <code>price_date</code> ir kiekvieno įrašo <code>price_updated</code>.
 <code>generated_utc</code> žymi tik API failo paruošimo laiką.</p>
 
