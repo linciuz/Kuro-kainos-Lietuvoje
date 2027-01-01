@@ -1,6 +1,6 @@
 {
  "$schema_version": 1,
- "generated_utc": "2027-01-01T13:59:05Z",
+ "generated_utc": "2027-01-01T14:55:27Z",
  "price_date": "2027-01-01",
  "currency": "EUR",
  "unit": "EUR per litre",
@@ -25,7 +25,7 @@
   },
   "diesel": {
    "min": 1.939,
-   "avg": 2.092,
+   "avg": 2.091,
    "max": 2.289,
    "count": 730
   },
@@ -205,15 +205,15 @@
    "petrol95": 1.669,
    "diesel": 2.119,
    "lpg": 1.08,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:13+02:00"
    }
   },
@@ -832,15 +832,15 @@
    "petrol95": 1.769,
    "diesel": 2.219,
    "lpg": 1.139,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:14+02:00"
    }
   },
@@ -883,14 +883,19 @@
    "lat": 54.78679,
    "lon": 24.713959,
    "petrol95": 1.749,
-   "diesel": 2.149,
-   "lpg": 1.059,
-   "price_updated": "2027-01-01T00:00:00+02:00",
+   "diesel": 2.189,
+   "lpg": 1.099,
+   "price_updated": "2027-01-01T16:15:23+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T00:00:00+02:00",
+    "diesel": "2027-01-01T16:15:23+02:00",
+    "lpg": "2027-01-01T16:15:23+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -1063,9 +1068,9 @@
    "lat": 55.082541,
    "lon": 24.270744,
    "petrol95": 1.739,
-   "diesel": 2.199,
+   "diesel": 2.179,
    "lpg": 1.129,
-   "price_updated": "2027-01-01T15:27:40+02:00",
+   "price_updated": "2027-01-01T16:39:57+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -1079,14 +1084,19 @@
    "lat": 55.058167,
    "lon": 24.263538,
    "petrol95": 1.739,
-   "diesel": 2.199,
+   "diesel": 2.179,
    "lpg": 1.129,
-   "price_updated": "2027-01-01T12:04:49+02:00",
+   "price_updated": "2027-01-01T16:00:32+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T12:04:49+02:00",
+    "diesel": "2027-01-01T16:00:32+02:00",
+    "lpg": "2027-01-01T12:04:49+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -2006,15 +2016,20 @@
    "municipality": "Kauno m. sav.",
    "lat": 54.903837,
    "lon": 23.835313,
-   "petrol95": 1.729,
+   "petrol95": 1.699,
    "diesel": 2.149,
-   "lpg": 1.13,
-   "price_updated": "2027-01-01T15:53:29+02:00",
+   "lpg": 1.12,
+   "price_updated": "2027-01-01T16:36:04+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:36:04+02:00",
+    "diesel": "2027-01-01T15:53:29+02:00",
+    "lpg": "2027-01-01T16:36:04+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -2062,7 +2077,7 @@
    "petrol95": 1.829,
    "diesel": 2.259,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -2157,15 +2172,15 @@
    "petrol95": 1.668,
    "diesel": 2.083,
    "lpg": 1.099,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:13+02:00"
    }
   },
@@ -2178,7 +2193,7 @@
    "petrol95": 1.638,
    "diesel": 2.053,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -2231,15 +2246,15 @@
    "petrol95": 1.729,
    "diesel": 2.169,
    "lpg": 1.129,
-   "price_updated": "2027-01-01T15:55:04+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:04+02:00",
-    "diesel": "2027-01-01T15:55:04+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:16+02:00"
    }
   },
@@ -2252,15 +2267,15 @@
    "petrol95": 1.679,
    "diesel": 2.139,
    "lpg": 1.04,
-   "price_updated": "2027-01-01T15:55:04+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:04+02:00",
-    "diesel": "2027-01-01T15:55:04+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:16+02:00"
    }
   },
@@ -2273,7 +2288,7 @@
    "petrol95": 1.669,
    "diesel": 2.103,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -2305,15 +2320,15 @@
    "petrol95": 1.758,
    "diesel": 2.212,
    "lpg": 1.079,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:15+02:00"
    }
   },
@@ -2326,16 +2341,12 @@
    "petrol95": 1.679,
    "diesel": 2.109,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:04+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null,
-   "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:04+02:00"
-   }
+   "display_address_source": null
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -3791,14 +3802,19 @@
    "lat": 55.594151,
    "lon": 23.179514,
    "petrol95": 1.679,
-   "diesel": 2.079,
-   "lpg": 1.049,
-   "price_updated": "2027-01-01T00:00:00+02:00",
+   "diesel": 2.089,
+   "lpg": 1.059,
+   "price_updated": "2027-01-01T16:31:34+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:31:33+02:00",
+    "diesel": "2027-01-01T16:31:33+02:00",
+    "lpg": "2027-01-01T16:31:34+02:00"
+   }
   },
   {
    "network": "UAB Eniris",
@@ -3918,15 +3934,20 @@
    "municipality": "Klaipėdos m. sav.",
    "lat": 55.720835,
    "lon": 21.152538,
-   "petrol95": 1.699,
-   "diesel": 2.129,
+   "petrol95": 1.589,
+   "diesel": 2.029,
    "lpg": 1.009,
-   "price_updated": "2027-01-01T12:04:49+02:00",
+   "price_updated": "2027-01-01T16:01:34+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:01:34+02:00",
+    "diesel": "2027-01-01T16:01:34+02:00",
+    "lpg": "2027-01-01T12:04:49+02:00"
+   }
   },
   {
    "network": "UAB Baltic Petroleum",
@@ -3985,15 +4006,15 @@
    "petrol95": 1.679,
    "diesel": 2.139,
    "lpg": 1.119,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:14+02:00"
    }
   },
@@ -5189,7 +5210,7 @@
    "petrol95": 1.758,
    "diesel": 2.223,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -5587,7 +5608,7 @@
    "petrol95": 1.678,
    "diesel": 2.129,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -5867,14 +5888,19 @@
    "lat": 56.163959,
    "lon": 22.101525,
    "petrol95": 1.689,
-   "diesel": 2.119,
+   "diesel": 2.099,
    "lpg": 1.049,
-   "price_updated": "2027-01-01T12:04:49+02:00",
+   "price_updated": "2027-01-01T16:01:34+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T12:04:49+02:00",
+    "diesel": "2027-01-01T16:01:34+02:00",
+    "lpg": "2027-01-01T12:04:49+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -6089,15 +6115,20 @@
    "municipality": "Molėtų r. sav.",
    "lat": 55.264341,
    "lon": 25.490041,
-   "petrol95": 1.749,
-   "diesel": 2.129,
-   "lpg": 1.059,
-   "price_updated": "2027-01-01T00:00:00+02:00",
+   "petrol95": 1.759,
+   "diesel": 2.199,
+   "lpg": 1.119,
+   "price_updated": "2027-01-01T16:26:12+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:25:03+02:00",
+    "diesel": "2027-01-01T16:26:12+02:00",
+    "lpg": "2027-01-01T16:26:12+02:00"
+   }
   },
   {
    "network": "UAB Neste Lietuva",
@@ -6406,15 +6437,15 @@
    "petrol95": 1.679,
    "diesel": 2.129,
    "lpg": 1.13,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:14+02:00"
    }
   },
@@ -6427,15 +6458,15 @@
    "petrol95": 1.758,
    "diesel": 2.223,
    "lpg": 1.12,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:15+02:00"
    }
   },
@@ -6914,17 +6945,12 @@
    "petrol95": 1.829,
    "diesel": 2.259,
    "lpg": 1.149,
-   "price_updated": "2027-01-01T12:30:45+02:00",
+   "price_updated": "2027-01-01T16:31:31+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null,
-   "fuel_updated": {
-    "petrol95": "2027-01-01T11:26:18+02:00",
-    "diesel": "2027-01-01T11:26:18+02:00",
-    "lpg": "2027-01-01T12:30:45+02:00"
-   }
+   "display_address_source": null
   },
   {
    "network": "UAB Viada LT",
@@ -6969,10 +6995,10 @@
    "municipality": "Pasvalio r. sav.",
    "lat": 56.070931,
    "lon": 24.411231,
-   "petrol95": 1.629,
-   "diesel": 2.089,
+   "petrol95": 1.639,
+   "diesel": 2.059,
    "lpg": null,
-   "price_updated": "2027-01-01T12:04:51+02:00",
+   "price_updated": "2027-01-01T16:01:34+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -7552,15 +7578,15 @@
    "petrol95": 1.779,
    "diesel": 2.219,
    "lpg": 1.09,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:15+02:00"
    }
   },
@@ -8203,15 +8229,20 @@
    "municipality": "Tauragės r. sav.",
    "lat": 55.243308,
    "lon": 22.253031,
-   "petrol95": 1.619,
-   "diesel": 2.069,
+   "petrol95": 1.599,
+   "diesel": 2.029,
    "lpg": 1.039,
-   "price_updated": "2027-01-01T12:04:50+02:00",
+   "price_updated": "2027-01-01T16:00:32+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:00:32+02:00",
+    "diesel": "2027-01-01T16:00:32+02:00",
+    "lpg": "2027-01-01T12:04:50+02:00"
+   }
   },
   {
    "network": "UAB Bonsa",
@@ -8886,7 +8917,7 @@
    "petrol95": 1.699,
    "diesel": 2.129,
    "lpg": 1.099,
-   "price_updated": "2027-01-01T12:48:49+02:00",
+   "price_updated": "2027-01-01T16:09:51+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -8994,15 +9025,20 @@
    "municipality": "Utenos r. sav.",
    "lat": 55.512301,
    "lon": 25.643978,
-   "petrol95": 1.659,
-   "diesel": 2.059,
-   "lpg": 1.019,
-   "price_updated": "2027-01-01T00:00:00+02:00",
+   "petrol95": 1.639,
+   "diesel": 2.029,
+   "lpg": 1.029,
+   "price_updated": "2027-01-01T16:20:38+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:20:38+02:00",
+    "diesel": "2027-01-01T16:19:35+02:00",
+    "lpg": "2027-01-01T16:20:38+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -9220,7 +9256,7 @@
    "petrol95": 1.759,
    "diesel": 2.219,
    "lpg": null,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
@@ -9257,15 +9293,15 @@
    "petrol95": 1.739,
    "diesel": 2.139,
    "lpg": 1.13,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:16+02:00"
    }
   },
@@ -9763,15 +9799,20 @@
    "municipality": "Vilniaus m. sav.",
    "lat": 54.710932,
    "lon": 25.161516,
-   "petrol95": 1.649,
-   "diesel": 2.129,
+   "petrol95": 1.619,
+   "diesel": 2.059,
    "lpg": 1.02,
-   "price_updated": "2027-01-01T12:04:50+02:00",
+   "price_updated": "2027-01-01T16:00:32+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:00:32+02:00",
+    "diesel": "2027-01-01T16:00:32+02:00",
+    "lpg": "2027-01-01T12:04:50+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -9798,15 +9839,15 @@
    "petrol95": 1.658,
    "diesel": 2.093,
    "lpg": 1.149,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:13+02:00"
    }
   },
@@ -9935,15 +9976,15 @@
    "petrol95": 1.733,
    "diesel": 2.137,
    "lpg": 1.149,
-   "price_updated": "2027-01-01T15:55:04+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:04+02:00",
-    "diesel": "2027-01-01T15:55:04+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:16+02:00"
    }
   },
@@ -9977,15 +10018,15 @@
    "petrol95": 1.689,
    "diesel": 2.138,
    "lpg": 1.079,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:13+02:00"
    }
   },
@@ -10156,15 +10197,15 @@
    "petrol95": 1.699,
    "diesel": 2.149,
    "lpg": 1.129,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:14+02:00"
    }
   },
@@ -11357,15 +11398,15 @@
    "petrol95": 1.734,
    "diesel": 2.164,
    "lpg": 1.1,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:13+02:00"
    }
   },
@@ -12033,15 +12074,15 @@
    "petrol95": 1.678,
    "diesel": 2.133,
    "lpg": 1.149,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:14+02:00"
    }
   },
@@ -12075,15 +12116,15 @@
    "petrol95": 1.648,
    "diesel": 2.093,
    "lpg": 1.149,
-   "price_updated": "2027-01-01T15:55:04+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:04+02:00",
-    "diesel": "2027-01-01T15:55:04+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:17+02:00"
    }
   },
@@ -12337,15 +12378,20 @@
    "municipality": "Šiaulių r. sav.",
    "lat": 55.956317,
    "lon": 23.342812,
-   "petrol95": 1.749,
-   "diesel": 2.129,
-   "lpg": 1.079,
-   "price_updated": "2027-01-01T00:00:00+02:00",
+   "petrol95": 1.699,
+   "diesel": 2.139,
+   "lpg": 1.129,
+   "price_updated": "2027-01-01T16:37:11+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
-   "display_address_source": null
+   "display_address_source": null,
+   "fuel_updated": {
+    "petrol95": "2027-01-01T16:37:11+02:00",
+    "diesel": "2027-01-01T16:37:11+02:00",
+    "lpg": "2027-01-01T16:36:04+02:00"
+   }
   },
   {
    "network": "UAB Circle K Lietuva",
@@ -12489,15 +12535,15 @@
    "petrol95": 1.849,
    "diesel": 2.289,
    "lpg": 1.139,
-   "price_updated": "2027-01-01T15:55:03+02:00",
+   "price_updated": "2027-01-01T16:50:03+02:00",
    "price_src": "portal",
    "display_municipality": null,
    "display_municipality_source": null,
    "display_address": null,
    "display_address_source": null,
    "fuel_updated": {
-    "petrol95": "2027-01-01T15:55:03+02:00",
-    "diesel": "2027-01-01T15:55:03+02:00",
+    "petrol95": "2027-01-01T16:50:03+02:00",
+    "diesel": "2027-01-01T16:50:03+02:00",
     "lpg": "2027-01-01T11:02:15+02:00"
    }
   },
