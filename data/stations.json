@@ -3,10 +3,10 @@
   "source": "Lietuvos energetikos agentūra (ena.lt)",
   "source_url": "https://www.ena.lt/degalu-kainos-degalinese/",
   "price_engine": {
-    "resolved_utc": "2027-01-01T19:00:25Z",
+    "resolved_utc": "2027-01-01T20:00:23Z",
     "winner_counts": {
-      "portal": 750,
-      "unpriced": 8
+      "portal": 751,
+      "unpriced": 7
     },
     "selected": "portal",
     "saurida_served": 0,
@@ -17,7 +17,7 @@
         "date": "2027-01-01",
         "error": null,
         "retired": false,
-        "fetched_utc": "2027-01-01T19:00:25Z"
+        "fetched_utc": "2027-01-01T20:00:23Z"
       }
     ]
   },
@@ -26,19 +26,19 @@
       "min": 1.549,
       "avg": 1.673,
       "max": 1.849,
-      "count": 729
+      "count": 730
     },
     "diesel": {
       "min": 1.939,
       "avg": 2.092,
       "max": 2.289,
-      "count": 730
+      "count": 731
     },
     "lpg": {
       "min": 0.87,
       "avg": 1.047,
       "max": 1.169,
-      "count": 592
+      "count": 593
     }
   },
   "stations": [
@@ -226,15 +226,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:03+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:03+02:00",
+        "diesel": "2027-01-01T22:00:03+02:00",
         "lpg": "2027-01-01T11:02:13+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.42474,
       "lon": 24.003441,
       "approx": false,
@@ -665,21 +665,18 @@
       "address": "Anykščiai, Vienuolio g. 34A, 29148",
       "municipality": "Anykščių r. sav.",
       "locality": "",
-      "petrol95": 1.549,
-      "diesel": 1.949,
-      "lpg": 0.959,
+      "petrol95": 1.639,
+      "diesel": 2.039,
+      "lpg": 1.039,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T07:57:17+02:00",
+      "price_updated": "2027-01-01T21:51:13+02:00",
       "price_src": "portal",
-      "fuel_updated": {
-        "petrol95": "2027-01-01T07:56:07+02:00",
-        "diesel": "2027-01-01T07:57:17+02:00",
-        "lpg": "2027-01-01T07:57:17+02:00"
-      },
+      "price_intraday": true,
+      "price_time": "21:51",
       "lat": 55.5226,
       "lon": 25.087988,
       "approx": false
@@ -1021,15 +1018,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.010273,
       "lon": 23.993451,
       "approx": false,
@@ -1320,10 +1317,10 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T16:39:57+02:00",
+      "price_updated": "2027-01-01T21:09:36+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "16:39",
+      "price_time": "21:09",
       "lat": 55.082541,
       "lon": 24.270744,
       "approx": false,
@@ -2592,15 +2589,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:15+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.935606,
       "lon": 23.870423,
       "approx": false,
@@ -2645,10 +2642,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.893093,
       "lon": 23.995791,
       "approx": false,
@@ -2720,10 +2717,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.912106,
       "lon": 23.956737,
       "approx": false,
@@ -2741,10 +2738,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.91451,
       "lon": 23.900006,
       "approx": false,
@@ -2831,10 +2828,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.93361,
       "lon": 23.965471,
       "approx": false,
@@ -2895,15 +2892,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:16+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.92831,
       "lon": 23.973625,
       "approx": false,
@@ -2922,15 +2919,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:16+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.928513,
       "lon": 23.928984,
       "approx": false,
@@ -2970,15 +2967,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:03+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:03+02:00",
+        "diesel": "2027-01-01T22:00:03+02:00",
         "lpg": "2027-01-01T11:02:13+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.894038,
       "lon": 24.006868,
       "approx": false,
@@ -5106,15 +5103,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.687653,
       "lon": 21.145064,
       "approx": false,
@@ -6593,10 +6590,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.286587,
       "lon": 23.972302,
       "approx": false,
@@ -7143,10 +7140,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.557122,
       "lon": 23.353979,
       "approx": false,
@@ -8185,15 +8182,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.71768,
       "lon": 24.371095,
       "approx": false,
@@ -8212,15 +8209,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:15+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.731853,
       "lon": 24.342399,
       "approx": false,
@@ -9526,23 +9523,23 @@
       "address": "Radviliškis, Šiaulių g. 12, 82142",
       "municipality": "Radviliškio r. sav.",
       "locality": "",
-      "petrol95": 1.619,
-      "diesel": 2.019,
-      "lpg": 1.029,
+      "petrol95": 1.674,
+      "diesel": 2.054,
+      "lpg": 1.035,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T13:52:40+02:00",
+      "price_updated": "2027-01-01T21:42:07+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T13:52:40+02:00",
-        "diesel": "2027-01-01T13:51:38+02:00",
-        "lpg": "2027-01-01T13:50:35+02:00"
+        "petrol95": "2027-01-01T21:40:03+02:00",
+        "diesel": "2027-01-01T21:42:07+02:00",
+        "lpg": "2027-01-01T21:41:05+02:00"
       },
       "price_intraday": true,
-      "price_time": "13:52",
+      "price_time": "21:42",
       "lat": 55.81545,
       "lon": 23.543683,
       "approx": false
@@ -9626,15 +9623,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:15+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.811565,
       "lon": 23.550058,
       "approx": false,
@@ -11746,10 +11743,10 @@
         "petrol95",
         "diesel"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.210626,
       "lon": 24.57792,
       "approx": false,
@@ -11797,15 +11794,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:16+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.636443,
       "lon": 23.074778,
       "approx": false,
@@ -12578,15 +12575,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.713292,
       "lon": 25.209223,
       "approx": false,
@@ -12734,15 +12731,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:03+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:03+02:00",
+        "diesel": "2027-01-01T22:00:03+02:00",
         "lpg": "2027-01-01T11:02:13+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.695298,
       "lon": 25.218638,
       "approx": false,
@@ -12911,15 +12908,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:16+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.702899,
       "lon": 25.263932,
       "approx": false,
@@ -12980,15 +12977,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:03+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:03+02:00",
+        "diesel": "2027-01-01T22:00:03+02:00",
         "lpg": "2027-01-01T11:02:13+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.718708,
       "lon": 25.300565,
       "approx": false,
@@ -14462,15 +14459,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:03+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:03+02:00",
+        "diesel": "2027-01-01T22:00:03+02:00",
         "lpg": "2027-01-01T11:02:13+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 54.760518,
       "lon": 25.201747,
       "approx": false,
@@ -14578,15 +14575,18 @@
       "address": "Kena, Miško g. 6, 13146",
       "municipality": "Vilniaus r. sav.",
       "locality": "",
-      "petrol95": null,
-      "diesel": null,
-      "lpg": null,
+      "petrol95": 1.759,
+      "diesel": 2.159,
+      "lpg": 1.099,
       "fuels": [
         "petrol95",
         "diesel",
         "lpg"
       ],
-      "no_price": true,
+      "price_updated": "2027-01-01T21:25:10+02:00",
+      "price_src": "portal",
+      "price_intraday": true,
+      "price_time": "21:25",
       "lat": 54.646057,
       "lon": 25.625138,
       "approx": false
@@ -15304,15 +15304,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:03+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:14+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.9289,
       "lon": 23.297667,
       "approx": false,
@@ -15360,15 +15360,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:05+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:05+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:17+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.91276,
       "lon": 23.273898,
       "approx": false,
@@ -15950,15 +15950,15 @@
         "diesel",
         "lpg"
       ],
-      "price_updated": "2027-01-01T21:00:04+02:00",
+      "price_updated": "2027-01-01T22:00:04+02:00",
       "price_src": "portal",
       "fuel_updated": {
-        "petrol95": "2027-01-01T21:00:04+02:00",
-        "diesel": "2027-01-01T21:00:04+02:00",
+        "petrol95": "2027-01-01T22:00:04+02:00",
+        "diesel": "2027-01-01T22:00:04+02:00",
         "lpg": "2027-01-01T11:02:15+02:00"
       },
       "price_intraday": true,
-      "price_time": "21:00",
+      "price_time": "22:00",
       "lat": 55.48419,
       "lon": 22.587226,
       "approx": false,
