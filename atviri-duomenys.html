@@ -38,7 +38,7 @@
                "sameAs": "https://github.com/linciuz/Kuro-kainos-Lietuvoje" },
  "includedInDataCatalog": { "@type": "DataCatalog", "name": "Fuelis" },
  "distribution": [
-  { "@type": "DataDownload", "name": "Visos degalinės (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/prices.json", "contentSize": "351 KB" },
+  { "@type": "DataDownload", "name": "Visos degalinės (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/prices.json", "contentSize": "355 KB" },
   { "@type": "DataDownload", "name": "Visos degalinės (CSV)", "encodingFormat": "text/csv", "contentUrl": "https://fuelis.lt/api/prices.csv", "contentSize": "104 KB" },
   { "@type": "DataDownload", "name": "Dienos santrauka (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/summary.json", "contentSize": "1 KB" },
   { "@type": "DataDownload", "name": "Kainų istorija (JSON)", "encodingFormat": "application/json", "contentUrl": "https://fuelis.lt/api/history.json", "contentSize": "46 KB" }
@@ -102,10 +102,10 @@ console.log(r.cheapest.diesel);
 </code></pre>
 <p>Šio <strong>2027-01-01</strong> rinkinio tikras atsakymo pavyzdys:</p>
 <pre><code>{
- &quot;price&quot;: 1.929,
- &quot;network&quot;: &quot;UAB Velseka&quot;,
- &quot;address&quot;: &quot;Kupiškis, Panevėžio g. 5, 40134&quot;,
- &quot;municipality&quot;: &quot;Kupiškio r. sav.&quot;
+ &quot;price&quot;: 1.939,
+ &quot;network&quot;: &quot;UAB Alauša&quot;,
+ &quot;address&quot;: &quot;Bajorų k., Šimonių g. 36, 29352&quot;,
+ &quot;municipality&quot;: &quot;Anykščių r. sav.&quot;
 }</code></pre>
 <h3>Į „pandas“ (Python)</h3>
 <pre><code>import pandas as pd
@@ -133,9 +133,9 @@ print(df.groupby("municipality")["diesel_eur"].mean().sort_values().head())</cod
  &quot;lat&quot;: 56.318461,
  &quot;lon&quot;: 22.885615,
  &quot;petrol95&quot;: 1.639,
- &quot;diesel&quot;: 2.089,
+ &quot;diesel&quot;: 2.069,
  &quot;lpg&quot;: 1.039,
- &quot;price_updated&quot;: &quot;2027-01-01T12:04:48+02:00&quot;,
+ &quot;price_updated&quot;: &quot;2027-01-01T15:32:01+02:00&quot;,
  &quot;price_src&quot;: &quot;portal&quot;,
  &quot;display_municipality&quot;: null,
  &quot;display_municipality_source&quot;: null,

@@ -1,13 +1,13 @@
 network,address,municipality,lat,lon,petrol95_eur,diesel_eur,lpg_eur,price_updated,price_date
-UAB Baltic Petroleum,"Naujoji Akmenė, V. Kudirkos g. 21A, 85145",Akmenės r. sav.,56.318461,22.885615,1.639,2.089,1.039,2027-01-01T12:04:48+02:00,2027-01-01
+UAB Baltic Petroleum,"Naujoji Akmenė, V. Kudirkos g. 21A, 85145",Akmenės r. sav.,56.318461,22.885615,1.639,2.069,1.039,2027-01-01T15:32:01+02:00,2027-01-01
 UAB Eniris,"Skabeikių k. 4, 85233",Akmenės r. sav.,56.160143,22.760735,1.629,1.999,0.999,2027-01-01T06:47:26+02:00,2027-01-01
 UAB Eniris,"Venta, Plento g. 2, 85302",Akmenės r. sav.,56.194307,22.6779,1.629,1.999,0.999,2027-01-01T05:27:55+02:00,2027-01-01
 UAB Saurida,"Akmenės I k., Plento g. 1, 85380",Akmenės r. sav.,56.238461,22.750823,1.63,2.02,0.99,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Saurida,"Naujoji Akmenė,  V. Kudirkos g. 18A, 85171",Akmenės r. sav.,56.317229,22.884847,1.63,2.02,0.99,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Saurida,"Pašakarnių k. Pašakarnių g. 1, 85271",Akmenės r. sav.,56.298148,22.885039,1.65,2.02,0.99,2027-01-01T00:00:00+02:00,2027-01-01
 AB Orlen Baltics Retail,"Alytus, Kauno g. 73, 62107",Alytaus m. sav.,54.403324,24.037088,1.599,1.999,0.959,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Alytus, Santaikos g. 33, 62100",Alytaus m. sav.,54.38677,24.033208,1.609,2.049,1.019,2027-01-01T12:04:47+02:00,2027-01-01
-UAB Circle K Lietuva,"Alytus, Naujoji g. 120, 62175",Alytaus m. sav.,54.42474,24.003441,1.669,2.119,1.08,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Baltic Petroleum,"Alytus, Santaikos g. 33, 62100",Alytaus m. sav.,54.38677,24.033208,1.599,2.029,1.019,2027-01-01T15:32:01+02:00,2027-01-01
+UAB Circle K Lietuva,"Alytus, Naujoji g. 120, 62175",Alytaus m. sav.,54.42474,24.003441,1.669,2.119,1.08,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Alytus, Rūtų g. 2B, 62119",Alytaus m. sav.,54.395068,24.037857,1.658,2.089,1.069,2027-01-01T11:55:04+02:00,2027-01-01
 UAB Emsi,"Alytus, Ūdrijos g. 2, 62402",Alytaus m. sav.,54.408331,24.01636,1.57,1.97,0.97,2027-01-01T08:56:35+02:00,2027-01-01
 UAB Neste Lietuva,"Alytus, Santaikos g. 34A, 62123",Alytaus m. sav.,54.38706,24.02632,1.618,2.053,,2027-01-01T00:39:15+02:00,2027-01-01
@@ -44,7 +44,7 @@ UAB Viada LT,"Biržai, Pasvalio g. 1B, 41132",Biržų r. sav.,56.202034,24.73776
 UAB Baltic Petroleum,"Druskininkai, Gardino g. 79, 69191",Druskininkų sav.,53.99993,23.988055,1.759,2.209,1.099,2027-01-01T12:04:47+02:00,2027-01-01
 UAB Baltic Petroleum,"Druskininkai, Leipalingio g. 26, 66371",Druskininkų sav.,54.030364,23.983674,1.759,2.209,1.099,2027-01-01T12:04:49+02:00,2027-01-01
 UAB Baltic Petroleum,"Leipalingis, Merkinės g. 37, 67280",Druskininkų sav.,54.094631,23.871494,1.759,2.209,1.099,2027-01-01T12:04:50+02:00,2027-01-01
-UAB Circle K Lietuva,"Druskininkai, M. K. Čiurlionio g. 113, 66161",Druskininkų sav.,54.010273,23.993451,1.769,2.219,1.139,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Druskininkai, M. K. Čiurlionio g. 113, 66161",Druskininkų sav.,54.010273,23.993451,1.769,2.219,1.139,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Tomega,"Druskininkai, Gardino g. 98, 66225",Druskininkų sav.,53.990179,24.005703,1.67,2.07,1.04,2027-01-01T00:00:00+02:00,2027-01-01
 AB Orlen Baltics Retail,"Kakliniškių k., Žilvičių g. 1A, 26138",Elektrėnų sav.,54.790914,24.670579,1.619,2.019,0.959,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Boost Petrol,"Elektrėnai, Dubijos g. 36, 26130",Elektrėnų sav.,54.78679,24.713959,1.749,2.149,1.059,2027-01-01T00:00:00+02:00,2027-01-01
@@ -56,8 +56,8 @@ UAB Viada LT,"Vievis, Kauno g. 26A, 21376",Elektrėnų sav.,54.771212,24.820776,
 UAB Alauša,"Ignalina, Švenčionių g. 29A, 30132",Ignalinos r. sav.,55.332048,26.167128,1.729,2.129,1.019,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Propano ir butano dujų centras,"Ignalina, Švenčionių g. 35, 30132",Ignalinos r. sav.,55.327181,26.17448,1.749,2.159,1.02,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Viada LT,"Ignalina, Turistų g. 28A, 30138",Ignalinos r. sav.,55.33896,26.145555,1.779,2.229,1.149,2027-01-01T12:49:56+02:00,2027-01-01
-UAB Baltic Petroleum,"Gudžionių k., Plento g. 24, 58244",Jonavos r. sav.,55.099135,24.31627,1.659,2.119,1.089,2027-01-01T12:04:47+02:00,2027-01-01
-UAB Baltic Petroleum,"Jonava, Žemaitės g. 1, 55134",Jonavos r. sav.,55.082541,24.270744,1.739,2.199,1.129,2027-01-01T12:04:50+02:00,2027-01-01
+UAB Baltic Petroleum,"Gudžionių k., Plento g. 24, 58244",Jonavos r. sav.,55.099135,24.31627,1.689,2.159,1.089,2027-01-01T15:30:55+02:00,2027-01-01
+UAB Baltic Petroleum,"Jonava, Žemaitės g. 1, 55134",Jonavos r. sav.,55.082541,24.270744,1.739,2.199,1.129,2027-01-01T15:27:40+02:00,2027-01-01
 UAB Baltic Petroleum,"Spanėnų k., Plento g. 46, 55305",Jonavos r. sav.,55.058167,24.263538,1.739,2.199,1.129,2027-01-01T12:04:49+02:00,2027-01-01
 UAB Circle K Lietuva,"Jonava, Vasario 16-osios g. 33, 55164",Jonavos r. sav.,55.07057,24.263506,1.738,2.189,1.139,2027-01-01T11:55:04+02:00,2027-01-01
 UAB Emsi,"Jonava, Vasario 16-osios g. 70, 55165",Jonavos r. sav.,55.070886,24.258832,1.639,2.039,,2027-01-01T08:56:35+02:00,2027-01-01
@@ -67,7 +67,7 @@ UAB Vimijula,"Ručiūnų k., Kauno g. 2A, 55355",Jonavos r. sav.,55.137949,24.19
 UAB Žibalas,"Jonava, Taurostos g. 16A, 55195",Jonavos r. sav.,55.072115,24.294946,1.74,2.15,1.14,2027-01-01T00:00:00+02:00,2027-01-01
 Sigito Rimkevičiaus komercinė įmonė,"Joniškis, Turgaus g. 3, 84172",Joniškio r. sav.,56.228934,23.610088,1.609,2.009,0.999,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Apsaga,"Radikių k., 13, 84164",Joniškio r. sav.,56.207315,23.5803,1.619,2.019,1.019,2027-01-01T13:51:37+02:00,2027-01-01
-UAB Baltic Petroleum,"Joniškis, Vilniaus g. 72, 84172",Joniškio r. sav.,56.223278,23.597525,1.639,2.099,1.019,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Joniškis, Vilniaus g. 72, 84172",Joniškio r. sav.,56.223278,23.597525,1.639,2.069,1.019,2027-01-01T15:32:01+02:00,2027-01-01
 UAB Circle K Lietuva,"Satkūnų k., Sidabros g. 2A, 84101",Joniškio r. sav.,56.258582,23.621817,1.749,2.189,1.049,2027-01-01T11:05:04+02:00,2027-01-01
 UAB Viada LT,"Joniškis, Vilniaus g. 51, 84166",Joniškio r. sav.,56.224624,23.601087,1.749,2.159,1.099,2027-01-01T12:49:56+02:00,2027-01-01
 UAB Baltic Petroleum,"Jurbarkas, Muitinės g. 22A, 74111",Jurbarko r. sav.,55.078109,22.744778,1.669,2.109,1.06,2027-01-01T12:04:48+02:00,2027-01-01
@@ -87,8 +87,8 @@ UAB Eniris,"Bačkonių k., Pastrėvio g. 1A, 56240",Kaišiadorių r. sav.,54.802
 UAB Saurida,"Rumšiškės, Lekavičiaus g. 71, 56337",Kaišiadorių r. sav.,54.87185,24.213203,1.66,2.02,0.99,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Viada LT,"Kaišiadorys, Gedimino g. 135, 56173",Kaišiadorių r. sav.,54.855176,24.441932,1.729,2.169,1.099,2027-01-01T12:30:45+02:00,2027-01-01
 UAB Alauša,"Salaperaugio k., Europos g. 17, 69286",Kalvarijos sav.,54.32026,23.140098,1.699,2.149,1.069,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Pasiekų k., Europos g. 12, 69270",Kalvarijos sav.,54.322374,23.145167,1.729,2.159,1.069,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Baltic Petroleum,"Salaperaugio k., Europos g. 9, 69286",Kalvarijos sav.,54.324245,23.144647,1.729,2.159,1.069,2027-01-01T12:04:49+02:00,2027-01-01
+UAB Baltic Petroleum,"Pasiekų k., Europos g. 12, 69270",Kalvarijos sav.,54.322374,23.145167,1.699,2.149,1.069,2027-01-01T15:32:01+02:00,2027-01-01
+UAB Baltic Petroleum,"Salaperaugio k., Europos g. 9, 69286",Kalvarijos sav.,54.324245,23.144647,1.699,2.149,1.069,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Circle K Lietuva,"Brazavo k., Muitinės g. 5B, 69231",Kalvarijos sav.,54.368225,23.183729,1.748,2.213,,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Salaperaugio k., Europos g. 13a, 69286",Kalvarijos sav.,54.32286,23.141192,1.748,2.213,,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Neste Lietuva,"N. Valios k., Europos g. 6, 69270",Kalvarijos sav.,54.32832,23.15056,,2.183,,2027-01-01T00:39:16+02:00,2027-01-01
@@ -108,28 +108,28 @@ MB Tormenta,"Kaunas, Linkuvos g. 77, 48314",Kauno m. sav.,54.9143,23.887705,1.58
 UAB Alauša,"Kaunas, Palemono g. 171, 52107",Kauno m. sav.,54.923488,24.072113,1.599,1.999,,2027-01-01T14:18:29+02:00,2027-01-01
 UAB Baltic Petroleum,"Kaunas, Taikos pr. 120, 52140",Kauno m. sav.,54.917432,24.034789,1.629,2.089,1.079,2027-01-01T12:04:49+02:00,2027-01-01
 UAB Baltic Petroleum,"Kaunas, Chemijos g. 6, 51344",Kauno m. sav.,54.9032,23.982769,1.589,2.039,1.039,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Baltic Petroleum,"Kaunas, Jonavos g. 60A, 44191",Kauno m. sav.,54.905045,23.89955,1.629,2.069,1.029,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Kaunas, Jonavos g. 60A, 44191",Kauno m. sav.,54.905045,23.89955,1.629,2.059,1.029,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Baltic Petroleum,"Kaunas, Minkovskių g. 132, 46245",Kauno m. sav.,54.885703,23.91197,1.609,2.049,1.019,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Baltic Petroleum,"Kaunas, Raudondvario pl. 82, 47179",Kauno m. sav.,54.907738,23.874252,1.599,2.059,1.069,2027-01-01T12:04:47+02:00,2027-01-01
-UAB Baltic Petroleum,"Kaunas, Vaidoto g. 153, 45392",Kauno m. sav.,54.861298,23.958563,1.729,2.189,1.119,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Boost Petrol,"Kaunas, Marvelės g. 132, 46230",Kauno m. sav.,54.903837,23.835313,1.729,2.149,1.13,2027-01-01T13:50:35+02:00,2027-01-01
+UAB Baltic Petroleum,"Kaunas, Raudondvario pl. 82, 47179",Kauno m. sav.,54.907738,23.874252,1.589,2.019,1.069,2027-01-01T15:30:55+02:00,2027-01-01
+UAB Baltic Petroleum,"Kaunas, Vaidoto g. 153, 45392",Kauno m. sav.,54.861298,23.958563,1.689,2.149,1.119,2027-01-01T15:32:01+02:00,2027-01-01
+UAB Boost Petrol,"Kaunas, Marvelės g. 132, 46230",Kauno m. sav.,54.903837,23.835313,1.729,2.149,1.13,2027-01-01T15:53:29+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Briedžių takas 6B, 49106",Kauno m. sav.,54.934968,23.966167,1.829,2.259,1.149,2027-01-01T11:50:04+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Islandijos pl. 32, 47446",Kauno m. sav.,54.938358,23.898278,1.779,2.213,,2027-01-01T12:00:05+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, Islandijos pl. 61C, 49117",Kauno m. sav.,54.93361,23.965471,1.829,2.259,,2027-01-01T15:00:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, Islandijos pl. 61C, 49117",Kauno m. sav.,54.93361,23.965471,1.829,2.259,,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Jonavos g. 38, 44263",Kauno m. sav.,54.901627,23.894905,1.668,2.119,1.04,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, K. Baršausko g. 57, 51423",Kauno m. sav.,54.899055,23.959933,1.689,2.129,1.149,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Karaliaus Mindaugo pr. 34A, 44306",Kauno m. sav.,54.894043,23.914109,1.688,2.153,,2027-01-01T12:00:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Pramonės pr. 18, 51183",Kauno m. sav.,54.916233,23.986631,1.669,2.129,1.069,2027-01-01T11:50:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, R. Kalantos g. 159, 52314",Kauno m. sav.,54.894038,24.006868,1.668,2.083,1.099,2027-01-01T15:00:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, R. Kalantos g. 68, 52365",Kauno m. sav.,54.893093,23.995791,1.638,2.053,,2027-01-01T15:00:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, R. Kalantos g. 159, 52314",Kauno m. sav.,54.894038,24.006868,1.668,2.083,1.099,2027-01-01T15:55:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, R. Kalantos g. 68, 52365",Kauno m. sav.,54.893093,23.995791,1.638,2.053,,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Raudondvario pl. 107A, 47186",Kauno m. sav.,54.908277,23.864957,1.654,2.089,1.119,2027-01-01T11:50:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Savanorių pr. 321, 50120",Kauno m. sav.,54.920105,23.952899,1.679,2.129,,2027-01-01T11:50:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, Savanorių pr. 404B, 50301",Kauno m. sav.,54.92831,23.973625,1.729,2.169,1.129,2027-01-01T15:00:04+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, Sukilėlių pr. 120, 49237",Kauno m. sav.,54.928513,23.928984,1.679,2.139,1.04,2027-01-01T15:00:04+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, Taikos pr. 52A, 51305",Kauno m. sav.,54.912106,23.956737,1.669,2.103,,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, Savanorių pr. 404B, 50301",Kauno m. sav.,54.92831,23.973625,1.729,2.169,1.129,2027-01-01T15:55:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, Sukilėlių pr. 120, 49237",Kauno m. sav.,54.928513,23.928984,1.679,2.139,1.04,2027-01-01T15:55:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, Taikos pr. 52A, 51305",Kauno m. sav.,54.912106,23.956737,1.669,2.103,,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Tvirtovės al. 33A, 50157",Kauno m. sav.,54.91317,23.926177,1.678,2.123,,2027-01-01T12:00:05+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, Vakarinio aplinkkelio 10, 48182",Kauno m. sav.,54.935606,23.870423,1.758,2.212,1.079,2027-01-01T15:00:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Kaunas, Varnių g. 46, 48403",Kauno m. sav.,54.91451,23.900006,1.679,2.109,,2027-01-01T15:00:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, Vakarinio aplinkkelio 10, 48182",Kauno m. sav.,54.935606,23.870423,1.758,2.212,1.079,2027-01-01T15:55:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Kaunas, Varnių g. 46, 48403",Kauno m. sav.,54.91451,23.900006,1.679,2.109,,2027-01-01T15:55:04+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Veiverių g. 49A, 46336",Kauno m. sav.,54.880829,23.89393,1.679,2.143,,2027-01-01T11:50:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Kaunas, Žemaičių pl. 19, 48255",Kauno m. sav.,54.92526,23.890491,1.759,2.193,1.079,2027-01-01T12:00:05+02:00,2027-01-01
 UAB Deguva,"Kaunas, Raudondvario pl. 234, 47158",Kauno m. sav.,54.921132,23.825926,,,1.02,2027-01-01T00:00:00+02:00,2027-01-01
@@ -167,7 +167,7 @@ UAB Skulas,"Kaunas, Ašigalio g. 1A, 49161",Kauno m. sav.,54.933125,23.943498,1.
 UAB Skulas,"Kaunas, Marvelės g. 106D, 46205",Kauno m. sav.,54.901238,23.854402,1.599,1.999,0.929,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Viada LT,"Kaunas, A. Juozapavičiaus pr. 90, 45267",Kauno m. sav.,54.878612,23.934291,1.689,2.149,1.149,2027-01-01T13:53:45+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Ateities pl. 105, 52119",Kauno m. sav.,54.927366,24.042995,1.829,2.259,1.149,2027-01-01T12:31:55+02:00,2027-01-01
-UAB Viada LT,"Kaunas, Ateities pl. 37A, 52119",Kauno m. sav.,54.918186,24.03998,1.689,2.149,1.069,2027-01-01T13:52:38+02:00,2027-01-01
+UAB Viada LT,"Kaunas, Ateities pl. 37A, 52119",Kauno m. sav.,54.918186,24.03998,1.669,2.129,1.069,2027-01-01T15:06:47+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Baltijos g. 90B, 47130",Kauno m. sav.,54.917942,23.873741,1.699,2.179,1.079,2027-01-01T13:52:38+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Biruliškių g. 18A, 51205",Kauno m. sav.,54.911393,24.021123,1.689,2.149,,2027-01-01T13:52:38+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Didžioji g. 84, 45462",Kauno m. sav.,54.855161,24.013276,1.699,2.149,1.149,2027-01-01T13:53:45+02:00,2027-01-01
@@ -177,16 +177,16 @@ UAB Viada LT,"Kaunas, Karaliaus Mindaugo pr. 54, 44351",Kauno m. sav.,54.887367,
 UAB Viada LT,"Kaunas, Marijampolės pl. 29, 45438",Kauno m. sav.,54.849398,23.966899,1.699,2.149,1.149,2027-01-01T13:51:41+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Miežėnų g. 18, 47115",Kauno m. sav.,54.917625,23.863202,1.699,2.179,1.079,2027-01-01T13:53:45+02:00,2027-01-01
 UAB Viada LT,"Kaunas, P. Lukšio g. 66A, 49404",Kauno m. sav.,54.92493,23.942566,1.679,2.129,1.099,2027-01-01T13:53:45+02:00,2027-01-01
-UAB Viada LT,"Kaunas, Pramonės pr. 44, 50302",Kauno m. sav.,54.927182,23.974693,1.729,2.159,1.129,2027-01-01T12:31:55+02:00,2027-01-01
+UAB Viada LT,"Kaunas, Pramonės pr. 44, 50302",Kauno m. sav.,54.927182,23.974693,1.729,2.169,1.129,2027-01-01T15:45:45+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Raudondvario pl. 288, 47164",Kauno m. sav.,54.921287,23.810526,1.699,2.129,1.119,2027-01-01T13:53:45+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Statybininkų g. 3A, 50124",Kauno m. sav.,54.920176,23.948821,1.679,2.129,1.099,2027-01-01T13:52:38+02:00,2027-01-01
-UAB Viada LT,"Kaunas, T. Masiulio g. 22B, 52447",Kauno m. sav.,54.880954,24.009885,1.689,2.149,1.099,2027-01-01T13:51:41+02:00,2027-01-01
+UAB Viada LT,"Kaunas, T. Masiulio g. 22B, 52447",Kauno m. sav.,54.880954,24.009885,1.669,2.089,1.099,2027-01-01T15:05:45+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Veiverių g. 117, 46354",Kauno m. sav.,54.8665,23.889237,1.689,2.149,1.149,2027-01-01T13:53:45+02:00,2027-01-01
 UAB Viada LT,"Kaunas, Veiverių g. 124B, 46282",Kauno m. sav.,54.883351,23.893813,1.689,2.149,1.149,2027-01-01T13:52:38+02:00,2027-01-01
 AB Orlen Baltics Retail,"Biruliškių k., 54469",Kauno r. sav.,54.932439,23.995479,1.599,1.999,0.959,2027-01-01T00:00:00+02:00,2027-01-01
 AB Orlen Baltics Retail,"Ringaudų k., Beržų g. 2N, 53335",Kauno r. sav.,54.888672,23.818451,1.639,2.039,0.969,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Jaučakių k., 54217",Kauno r. sav.,55.038374,23.607911,1.689,2.159,1.089,2027-01-01T12:04:47+02:00,2027-01-01
-UAB Baltic Petroleum,"Pagirių k., Marijampolės g. 1, 53282",Kauno r. sav.,54.814628,23.87254,1.619,2.069,1.029,2027-01-01T12:04:49+02:00,2027-01-01
+UAB Baltic Petroleum,"Jaučakių k., 54217",Kauno r. sav.,55.038374,23.607911,1.689,2.129,1.089,2027-01-01T15:32:01+02:00,2027-01-01
+UAB Baltic Petroleum,"Pagirių k., Marijampolės g. 1, 53282",Kauno r. sav.,54.814628,23.87254,1.639,2.029,1.029,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Baltic Petroleum,"Ringaudų k., Gėlių g. 1A, 53335",Kauno r. sav.,54.889495,23.804724,1.629,2.089,1.029,2027-01-01T12:04:50+02:00,2027-01-01
 UAB Circle K Lietuva,"Mastaičių k., Baltijos g. 1, 53289",Kauno r. sav.,54.818556,23.858111,1.789,2.259,1.149,2027-01-01T11:05:03+02:00,2027-01-01
 UAB Emsi,"Ilgakiemio k., Kauno g. 25, 53288",Kauno r. sav.,54.783741,23.87667,1.619,2.019,0.99,2027-01-01T08:56:35+02:00,2027-01-01
@@ -223,7 +223,7 @@ UAB Baltic Petroleum,"Klaipėda, Liepų g. 79A, 92195",Klaipėdos m. sav.,55.72
 UAB Baltic Petroleum,"Klaipėda, Šilutės pl. 1, 91109",Klaipėdos m. sav.,55.704933,21.163291,1.709,2.139,1.039,2027-01-01T12:04:47+02:00,2027-01-01
 UAB Circle K Lietuva,"Klaipėda, H. Manto g. 96, 92295",Klaipėdos m. sav.,55.730408,21.124619,1.689,2.133,,2027-01-01T11:55:04+02:00,2027-01-01
 UAB Circle K Lietuva,"Klaipėda, Jūrininkų pr. 31, 95225",Klaipėdos m. sav.,55.656796,21.182391,1.768,2.22,,2027-01-01T12:05:05+02:00,2027-01-01
-UAB Circle K Lietuva,"Klaipėda, Minijos g. 90, 93234",Klaipėdos m. sav.,55.687653,21.145064,1.679,2.139,1.119,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Klaipėda, Minijos g. 90, 93234",Klaipėdos m. sav.,55.687653,21.145064,1.679,2.139,1.119,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Klaipėda, Sausio 15-osios g. 2, 91200",Klaipėdos m. sav.,55.702286,21.138001,1.798,2.239,,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Klaipėda, Taikos pr. 112A, 93150",Klaipėdos m. sav.,55.666609,21.172719,1.758,2.163,1.08,2027-01-01T12:00:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Klaipėda, Taikos pr. 61B, 91182",Klaipėdos m. sav.,55.69244,21.153767,1.679,2.139,,2027-01-01T11:55:04+02:00,2027-01-01
@@ -244,11 +244,11 @@ UAB Neste Lietuva,"Klaipėda, Šilutės pl. 5C, 91109",Klaipėdos m. sav.,55.703
 UAB Stateta,"Klaipėda, Minijos g. 90, 93239",Klaipėdos m. sav.,55.685288,21.147101,1.569,1.969,0.999,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Trevena,"Klaipėda, Kretingos g. 28A, 92211",Klaipėdos m. sav.,55.728398,21.132584,1.63,2.04,1.02,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Trevena,"Klaipėda, Minijos g. 152A, 93263",Klaipėdos m. sav.,55.669656,21.158613,1.63,2.04,1.02,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Viada LT,"Klaipėda, Liepojos g. 242, 92330",Klaipėdos m. sav.,55.753758,21.131369,1.739,2.199,1.099,2027-01-01T12:02:59+02:00,2027-01-01
-UAB Viada LT,"Klaipėda, Nemuno g. 139, 93185",Klaipėdos m. sav.,55.675209,21.153004,1.699,2.159,1.099,2027-01-01T12:02:59+02:00,2027-01-01
-UAB Viada LT,"Klaipėda, Priestočio g. 28, 92191",Klaipėdos m. sav.,55.719228,21.141141,1.699,2.159,1.079,2027-01-01T12:02:59+02:00,2027-01-01
-UAB Viada LT,"Klaipėda, Taikos pr. 70A-1, 93202",Klaipėdos m. sav.,55.68327,21.160516,1.699,2.159,1.099,2027-01-01T12:04:07+02:00,2027-01-01
-UAB Viada LT,"Klaipėda, Šilutės pl. 52, 94181",Klaipėdos m. sav.,55.681724,21.18516,1.739,2.199,1.099,2027-01-01T12:04:07+02:00,2027-01-01
+UAB Viada LT,"Klaipėda, Liepojos g. 242, 92330",Klaipėdos m. sav.,55.753758,21.131369,1.699,2.139,1.099,2027-01-01T15:09:00+02:00,2027-01-01
+UAB Viada LT,"Klaipėda, Nemuno g. 139, 93185",Klaipėdos m. sav.,55.675209,21.153004,1.679,2.139,1.099,2027-01-01T15:09:00+02:00,2027-01-01
+UAB Viada LT,"Klaipėda, Priestočio g. 28, 92191",Klaipėdos m. sav.,55.719228,21.141141,1.699,2.139,1.079,2027-01-01T15:07:56+02:00,2027-01-01
+UAB Viada LT,"Klaipėda, Taikos pr. 70A-1, 93202",Klaipėdos m. sav.,55.68327,21.160516,1.679,2.139,1.099,2027-01-01T15:09:00+02:00,2027-01-01
+UAB Viada LT,"Klaipėda, Šilutės pl. 52, 94181",Klaipėdos m. sav.,55.681724,21.18516,1.699,2.139,1.099,2027-01-01T15:07:56+02:00,2027-01-01
 AB Orlen Baltics Retail,"Jakų k., Vilniaus pl. 13, 92498",Klaipėdos r. sav.,55.707827,21.245804,1.649,2.049,0.969,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Adukesta,"Maciuičių k., Laisvės g. 50, 96159",Klaipėdos r. sav.,55.693533,21.41399,1.62,2.04,1.0,2027-01-01T13:44:31+02:00,2027-01-01
 UAB Baltic Petroleum,"Gargždai, Dariaus ir Girėno g. 10, 96144",Klaipėdos r. sav.,55.707425,21.380302,1.649,2.099,1.059,2027-01-01T12:04:51+02:00,2027-01-01
@@ -282,7 +282,7 @@ UAB Baltic Petroleum,"Noriūnų k., Parko g. 3A, 40395",Kupiškio r. sav.,55.796
 UAB Narjanta,"Aleksandrijos k., Kikonių g. 10, 40335",Kupiškio r. sav.,55.824587,25.001069,1.729,2.069,1.039,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Narjanta,"Dvariškių vs. 2, 40402",Kupiškio r. sav.,55.773414,24.754327,1.699,2.059,1.019,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Stateta,"Kupiškis, Panevėžio g. 9, 40134",Kupiškio r. sav.,55.826051,24.979937,1.569,1.969,0.999,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Velseka,"Kupiškis, Panevėžio g. 5, 40134",Kupiškio r. sav.,55.82749,24.985695,1.549,1.929,0.969,2027-01-01T00:00:00+02:00,2027-01-01
+UAB Velseka,"Kupiškis, Panevėžio g. 5, 40134",Kupiškio r. sav.,55.82749,24.985695,1.589,2.039,1.019,2027-01-01T15:30:47+02:00,2027-01-01
 UAB Viada LT,"Kerelių k. 1A, 40473",Kupiškio r. sav.,55.856593,25.173694,1.759,2.159,1.099,2027-01-01T12:49:56+02:00,2027-01-01
 UAB Viada LT,"Kupiškis, Pergalės g. 15, 40109",Kupiškio r. sav.,55.844576,24.979033,1.759,2.159,1.099,2027-01-01T12:49:56+02:00,2027-01-01
 IĮ M.Augustinaičio,"Šingalių k., Kėdainių g. 44, 58185",Kėdainių r. sav.,55.249628,23.851884,1.67,2.02,1.07,2027-01-01T00:00:00+02:00,2027-01-01
@@ -292,8 +292,8 @@ S.Savicko įmonė,"Kėdainiai, J.Basanavičiaus g. 103, 57350",Kėdainių r. sav
 S.Savicko įmonė,"Kėdainiai, Šėtos g. 120, 58115",Kėdainių r. sav.,55.2973,24.001282,1.718,2.183,,2027-01-01T13:11:04+02:00,2027-01-01
 S.Savicko įmonė,"Saviečių k., Vandžiogalos g. 29, 58151",Kėdainių r. sav.,55.166946,23.994797,1.718,2.183,1.02,2027-01-01T13:11:04+02:00,2027-01-01
 Sigito Rimkevičiaus komercinė įmonė,"Pelėdnagiai, Miškininkų g. 14, 58163",Kėdainių r. sav.,55.252507,23.96797,1.579,1.979,1.039,2027-01-01T00:34:41+02:00,2027-01-01
-UAB Baltic Petroleum,"Kėdainiai, J. Basanavičiaus g. 95B, 57352",Kėdainių r. sav.,55.276904,23.955788,1.729,2.189,1.099,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Circle K Lietuva,"Kėdainiai, J. Basanavičiaus g. 40A, 57290",Kėdainių r. sav.,55.286587,23.972302,1.758,2.223,,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Baltic Petroleum,"Kėdainiai, J. Basanavičiaus g. 95B, 57352",Kėdainių r. sav.,55.276904,23.955788,1.719,2.189,1.099,2027-01-01T15:32:02+02:00,2027-01-01
+UAB Circle K Lietuva,"Kėdainiai, J. Basanavičiaus g. 40A, 57290",Kėdainių r. sav.,55.286587,23.972302,1.758,2.223,,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Emsi,"Juodgirio k. 1, 58212",Kėdainių r. sav.,55.197379,23.626093,1.679,2.079,1.039,2027-01-01T08:56:35+02:00,2027-01-01
 UAB Eniris,"Ruoščių k. 1, 57109",Kėdainių r. sav.,55.336183,23.914917,1.603,1.994,0.99,2027-01-01T06:19:51+02:00,2027-01-01
 UAB Gelvybė,"Aristava, Aristavos g. 4, 58111",Kėdainių r. sav.,55.297137,24.07692,1.639,2.019,1.0,2027-01-01T00:00:00+02:00,2027-01-01
@@ -301,7 +301,7 @@ UAB Mindega,"Šėta, Ramygalos g. 55, 58129",Kėdainių r. sav.,55.290432,24.252
 UAB Neste Lietuva,"Kėdainiai, J. Basanavičiaus g. 91E, 57356",Kėdainių r. sav.,55.27815,23.95989,1.718,2.183,,2027-01-01T00:39:15+02:00,2027-01-01
 UAB Viada LT,"Dotnuva, Tilto g. 2A, 58352",Kėdainių r. sav.,55.374762,23.880889,1.779,2.199,1.129,2027-01-01T12:49:56+02:00,2027-01-01
 UAB Viada LT,"Gudžiūnų k., Baisogalos g. 5, 58267",Kėdainių r. sav.,55.518636,23.773689,1.779,2.199,1.129,2027-01-01T12:49:56+02:00,2027-01-01
-UAB Baltic Petroleum,"Lazdijai, Turistų g. 88, 67102",Lazdijų r. sav.,54.220722,23.508868,1.629,2.029,1.059,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Lazdijai, Turistų g. 88, 67102",Lazdijų r. sav.,54.220722,23.508868,1.629,2.029,1.049,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Circle K Lietuva,"Lazdijai, Nekrūnų k. 1, 67171",Lazdijų r. sav.,54.22686,23.525304,1.709,2.089,1.079,2027-01-01T11:05:06+02:00,2027-01-01
 UAB Emsi,"Lazdijų sen., Janaslavo k. 11, 67170",Lazdijų r. sav.,54.175764,23.480939,1.569,1.969,,2027-01-01T08:56:36+02:00,2027-01-01
 UAB Eniris,"Alytaus g. 59, Krosnos k., 67443",Lazdijų r. sav.,54.379084,23.52855,1.619,2.019,1.019,2027-01-01T05:51:38+02:00,2027-01-01
@@ -313,10 +313,10 @@ AB Orlen Baltics Retail,"Aleksandravo k., 68100",Marijampolės sav.,54.583087,23
 UAB Alauša,"Marijampolė, Sporto g. 50A, 68110",Marijampolės sav.,54.5663568448131,23.379866332714766,1.599,1.999,,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Alauša,"Marijampolė, Stoties g. 49, 68261",Marijampolės sav.,54.562137,23.366404,1.619,2.059,0.999,2027-01-01T14:08:09+02:00,2027-01-01
 UAB Alauša,"Puskelnių k., Plytinės g. 2, 68103",Marijampolės sav.,54.605595,23.404858,1.569,1.959,,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Marijampolė, P. Armino g. 69, 68127",Marijampolės sav.,54.533904,23.353163,1.689,2.129,1.029,2027-01-01T12:04:50+02:00,2027-01-01
-UAB Baltic Petroleum,"Marijampolė, Vasaros g. 15, 68266",Marijampolės sav.,54.555636,23.375454,1.689,2.129,1.039,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Baltic Petroleum,"Pietarių k., Kauno g. 164, 68100",Marijampolės sav.,54.586919,23.384638,1.689,2.129,1.039,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Circle K Lietuva,"Marijampolė, J. Dailidės g. 10, 68307",Marijampolės sav.,54.557122,23.353979,1.678,2.129,,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Baltic Petroleum,"Marijampolė, P. Armino g. 69, 68127",Marijampolės sav.,54.533904,23.353163,1.649,2.099,1.029,2027-01-01T15:30:55+02:00,2027-01-01
+UAB Baltic Petroleum,"Marijampolė, Vasaros g. 15, 68266",Marijampolės sav.,54.555636,23.375454,1.649,2.099,1.039,2027-01-01T15:30:55+02:00,2027-01-01
+UAB Baltic Petroleum,"Pietarių k., Kauno g. 164, 68100",Marijampolės sav.,54.586919,23.384638,1.649,2.099,1.039,2027-01-01T15:30:55+02:00,2027-01-01
+UAB Circle K Lietuva,"Marijampolė, J. Dailidės g. 10, 68307",Marijampolės sav.,54.557122,23.353979,1.678,2.129,,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Marijampolė, Kauno g. 130, 68230",Marijampolės sav.,54.576249,23.371213,1.678,2.129,1.11,2027-01-01T11:55:04+02:00,2027-01-01
 UAB Emsi,"Igliaukos k., Prienų g. 7, 69117",Marijampolės sav.,54.55799,23.656297,1.63,2.03,0.99,2027-01-01T08:56:35+02:00,2027-01-01
 UAB Emsi,"Marijampolė, Stoties g. 6B, 68110",Marijampolės sav.,54.565209,23.368721,1.619,2.019,0.99,2027-01-01T08:56:36+02:00,2027-01-01
@@ -345,7 +345,7 @@ UAB Tumasa,"Židikai, Mažeikių g. 10, 89442",Mažeikių r. sav.,56.317994,22.0
 UAB Viada LT,"Mažeikiai, Montuotojų g. 2A, 89101",Mažeikių r. sav.,56.315904,22.302419,1.689,2.129,1.079,2027-01-01T12:49:57+02:00,2027-01-01
 UAB Viada LT,"Mažeikiai, Žemaitijos g. 75, 89132",Mažeikių r. sav.,56.300281,22.360747,1.689,2.129,1.079,2027-01-01T12:49:57+02:00,2027-01-01
 UAB Visvilas,"Tirkšlių k., Laukų g. 2C, 89330",Mažeikių r. sav.,56.258439,22.30945,1.63,2.03,0.98,2027-01-01T13:50:22+02:00,2027-01-01
-UAB Baltic Petroleum,"Molėtai, Vilniaus g. 104, 33114",Molėtų r. sav.,55.217337,25.403375,1.729,2.189,1.109,2027-01-01T12:04:48+02:00,2027-01-01
+UAB Baltic Petroleum,"Molėtai, Vilniaus g. 104, 33114",Molėtų r. sav.,55.217337,25.403375,1.749,2.199,1.109,2027-01-01T15:32:01+02:00,2027-01-01
 UAB Boost Petrol,"Smėlinkos vs. 1, 33171",Molėtų r. sav.,55.264341,25.490041,1.749,2.129,1.059,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Neste Lietuva,"Molėtai, Aplinkkelio g. 165, 33134",Molėtų r. sav.,55.221586,25.436488,1.753,2.208,,2027-01-01T00:44:16+02:00,2027-01-01
 UAB Viada LT,"Gojaus k., Utenos g. 16, 33165",Molėtų r. sav.,55.214635,25.437845,1.759,2.199,1.119,2027-01-01T12:49:57+02:00,2027-01-01
@@ -365,8 +365,8 @@ AB Orlen Baltics Retail,"Panevėžys, Senamiesčio g. 115, 35114",Panevėžio m.
 UAB Alauša,"Panevėžys, Projektuotojų g. 49, 37162",Panevėžio m. sav.,55.721989,24.328182,1.549,1.939,,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Baltic Petroleum,"Panevėžys, Smėlynės g. 169, 37454",Panevėžio m. sav.,55.757611,24.367739,1.629,2.089,1.059,2027-01-01T12:04:48+02:00,2027-01-01
 UAB Baltic Petroleum,"Panevėžys, Velžio kl. 74, 36148",Panevėžio m. sav.,55.721941,24.391535,1.629,2.089,1.059,2027-01-01T12:04:47+02:00,2027-01-01
-UAB Circle K Lietuva,"Panevėžys, J. Basanavičiaus g. 63, 36204",Panevėžio m. sav.,55.71768,24.371095,1.679,2.129,1.13,2027-01-01T15:00:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Panevėžys, Parko g. 7A, 35189",Panevėžio m. sav.,55.731853,24.342399,1.758,2.223,1.12,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Panevėžys, J. Basanavičiaus g. 63, 36204",Panevėžio m. sav.,55.71768,24.371095,1.679,2.129,1.13,2027-01-01T15:55:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Panevėžys, Parko g. 7A, 35189",Panevėžio m. sav.,55.731853,24.342399,1.758,2.223,1.12,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Deliuvis,"Panevėžys, G. Petkevičaitės-Bitės g. 35C, 37138",Panevėžio m. sav.,55.722438,24.342183,1.579,1.969,0.989,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Deliuvis,"Panevėžys, Pušaloto g. 140, 35100",Panevėžio m. sav.,55.746497,24.329929,1.579,1.969,0.989,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Deliuvis,"Panevėžys, S. Kerbedžio g. 2, 35135",Panevėžio m. sav.,55.743174,24.342494,1.579,1.969,0.989,2027-01-01T00:00:00+02:00,2027-01-01
@@ -430,8 +430,8 @@ UAB Apsaga,"Baisogalos k., Beržų g. 19, 82323",Radviliškio r. sav.,55.634599,
 UAB Apsaga,"Radviliškis, Šiaulių g. 12, 82142",Radviliškio r. sav.,55.81545,23.543683,1.619,2.019,1.029,2027-01-01T13:52:40+02:00,2027-01-01
 UAB Baltic Petroleum,"Radviliškis, Miško g. 64, 82128",Radviliškio r. sav.,55.800801,23.565702,1.639,2.079,1.03,2027-01-01T12:04:47+02:00,2027-01-01
 UAB Baltic Petroleum,"Radviliškis, Šiaulių g. 1A, 82142",Radviliškio r. sav.,55.825541,23.523356,1.639,2.079,1.03,2027-01-01T12:04:50+02:00,2027-01-01
-UAB Baltic Petroleum,"Užuovėjos k., 82215",Radviliškio r. sav.,55.76333,23.742948,1.629,2.079,1.04,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Circle K Lietuva,"Radviliškis, Gedimino g. 42B, 82174",Radviliškio r. sav.,55.811565,23.550058,1.779,2.219,1.09,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Baltic Petroleum,"Užuovėjos k., 82215",Radviliškio r. sav.,55.76333,23.742948,1.619,2.019,1.02,2027-01-01T15:30:55+02:00,2027-01-01
+UAB Circle K Lietuva,"Radviliškis, Gedimino g. 42B, 82174",Radviliškio r. sav.,55.811565,23.550058,1.779,2.219,1.09,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Emsi,"Radviliškis, Miško g. 62, 77158",Radviliškio r. sav.,55.802003,23.563835,1.609,1.989,0.97,2027-01-01T08:56:37+02:00,2027-01-01
 UAB Neste Lietuva,"Radviliškis, Versmės g. 2, 82197",Radviliškio r. sav.,55.81384,23.54581,1.743,2.188,,2027-01-01T00:44:16+02:00,2027-01-01
 UAB Saurida,"Radviliškis, Gedimino g. 50C, 82482",Radviliškio r. sav.,55.814602,23.553195,1.64,2.02,0.99,2027-01-01T00:00:00+02:00,2027-01-01
@@ -440,7 +440,7 @@ AB Orlen Baltics Retail,"Nemakščių apyl., Pikelių k. 6, 60375",Raseinių r. 
 AB Orlen Baltics Retail,"Pikelių k. 8, 60375",Raseinių r. sav.,55.464558,22.68467,1.739,2.139,1.029,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Baltic Petroleum,"Girkalnio k., Žemaičių g. 39, 60311",Raseinių r. sav.,55.318307,23.210769,1.669,2.099,1.06,2027-01-01T12:04:50+02:00,2027-01-01
 UAB Baltic Petroleum,"Kalnujų k. 1, 60191",Raseinių r. sav.,55.335647,23.102326,1.689,2.129,1.079,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Baltic Petroleum,"Raseiniai, Vilniaus g. 30, 60183",Raseinių r. sav.,55.370856,23.133187,1.629,2.089,1.05,2027-01-01T12:04:48+02:00,2027-01-01
+UAB Baltic Petroleum,"Raseiniai, Vilniaus g. 30, 60183",Raseinių r. sav.,55.370856,23.133187,1.609,2.049,1.03,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Circle K Lietuva,"Raseiniai, Pikelių k. 1, 60376",Raseinių r. sav.,55.461443,22.693344,1.849,2.289,1.139,2027-01-01T11:05:06+02:00,2027-01-01
 UAB Emsi,"Ariogala, Žemaičių g. 30, 60255",Raseinių r. sav.,55.258791,23.495941,1.679,2.079,1.039,2027-01-01T08:56:35+02:00,2027-01-01
 UAB Emsi,"Raščių k. 1A, 60298",Raseinių r. sav.,55.278202,23.341607,1.639,2.039,1.019,2027-01-01T08:56:37+02:00,2027-01-01
@@ -485,7 +485,7 @@ UAB Viada LT,"Tauragė, Dariaus ir Girėno g. 138, 72194",Tauragės r. sav.,55.2
 UAB Viada LT,"Tauragė, Pramonės g. 1, 72338",Tauragės r. sav.,55.240848,22.305187,1.679,2.079,1.079,2027-01-01T12:49:57+02:00,2027-01-01
 AB Orlen Baltics Retail,"Telšiai, Plungės g. 33 D, 87329",Telšių r. sav.,55.979219,22.226678,1.639,2.039,0.959,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Baltic Petroleum,"Ožtakių k., Dariaus ir Girėno g. 76, 88321",Telšių r. sav.,55.730528,22.376891,1.729,2.189,1.109,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Baltic Petroleum,"Telšiai, Šiaulių pl. 12, 88101",Telšių r. sav.,56.004156,22.24464,1.699,2.149,1.099,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Telšiai, Šiaulių pl. 12, 88101",Telšių r. sav.,56.004156,22.24464,1.689,2.139,1.069,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Circle K Lietuva,"Telšiai, Luokės g. 70, 87128",Telšių r. sav.,55.977144,22.265375,1.719,2.169,1.059,2027-01-01T12:00:04+02:00,2027-01-01
 UAB Eniris,"Rainių k., Telšių g. 2B, 88401",Telšių r. sav.,55.956615,22.30116,1.65,2.03,1.01,2027-01-01T05:52:50+02:00,2027-01-01
 UAB Eniris,"Telšiai, Mažeikių g. 1, 87101",Telšių r. sav.,55.999795,22.24161,1.65,2.04,1.02,2027-01-01T06:03:34+02:00,2027-01-01
@@ -514,8 +514,8 @@ UAB Viada LT,"Ukmergė, Žiedo g. 15, 20127",Ukmergės r. sav.,55.245955,24.7430
 UAB Viada LT,"Šventupės k., Beržų g. 13, 20360",Ukmergės r. sav.,55.320213,24.874846,1.789,2.259,1.149,2027-01-01T12:33:02+02:00,2027-01-01
 UAB Alauša,"Daugailių k., Plento g. 17, 28414",Utenos r. sav.,55.594078,25.833553,1.659,2.049,0.999,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Alauša,"Utena, J. Basanavičiaus g. 1C, 28134",Utenos r. sav.,55.495669,25.581784,1.569,1.979,0.959,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Alauša,"Utena, Palijoniškio g. 1, 28183",Utenos r. sav.,55.511847,25.600004,1.629,1.999,0.999,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Utena, Basanavičiaus g. 1B, 28138",Utenos r. sav.,55.495329,25.574878,1.609,2.069,0.999,2027-01-01T12:04:48+02:00,2027-01-01
+UAB Alauša,"Utena, Palijoniškio g. 1, 28183",Utenos r. sav.,55.511847,25.600004,1.659,2.049,0.999,2027-01-01T15:26:39+02:00,2027-01-01
+UAB Baltic Petroleum,"Utena, Basanavičiaus g. 1B, 28138",Utenos r. sav.,55.495329,25.574878,1.599,2.029,0.999,2027-01-01T15:32:01+02:00,2027-01-01
 UAB Boost Petrol,"Utena, Zarasų g. 9, 28216",Utenos r. sav.,55.512301,25.643978,1.659,2.059,1.019,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Circle K Lietuva,"Utena, J. Basanavičiaus g. 108A, 28214",Utenos r. sav.,55.505033,25.620928,1.678,2.099,1.109,2027-01-01T11:50:04+02:00,2027-01-01
 UAB Circle K Lietuva,"Utena, J. Basanavičiaus g. 3, 28134",Utenos r. sav.,55.495936,25.582789,1.678,2.079,1.059,2027-01-01T12:00:05+02:00,2027-01-01
@@ -529,9 +529,9 @@ UAB Viada LT,"Utena, Pramonės g. 23, 28124",Utenos r. sav.,55.490089,25.650927,
 UAB Baltic Petroleum,"Merkinė, Vilniaus g. 87, 65333",Varėnos r. sav.,54.169021,24.207974,1.759,2.209,1.109,2027-01-01T12:04:49+02:00,2027-01-01
 UAB Baltic Petroleum,"Senosios Varėnos k., Vilniaus g. 6A, 65486",Varėnos r. sav.,54.25651,24.547044,1.749,2.209,1.129,2027-01-01T12:04:50+02:00,2027-01-01
 UAB Baltic Petroleum,"Varėna, M. K. Čiurlionio g. 63, 65219",Varėnos r. sav.,54.218348,24.565626,1.749,2.209,1.129,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Circle K Lietuva,"Varėna, Savanorių g. 5, 65186",Varėnos r. sav.,54.210626,24.57792,1.759,2.219,,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Varėna, Savanorių g. 5, 65186",Varėnos r. sav.,54.210626,24.57792,1.759,2.219,,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Viada LT,"Valkininkai, Vilniaus g. 6, 65438",Varėnos r. sav.,54.364895,24.837377,1.829,2.259,1.149,2027-01-01T12:29:33+02:00,2027-01-01
-UAB Circle K Lietuva,"Serdokų k., Vilkaviškio g. 10, 70201",Vilkaviškio r. sav.,54.636443,23.074778,1.739,2.139,1.13,2027-01-01T15:00:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Serdokų k., Vilkaviškio g. 10, 70201",Vilkaviškio r. sav.,54.636443,23.074778,1.739,2.139,1.13,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Emsi,"Vilkaviškis, S. Nėries g. 38, 70165",Vilkaviškio r. sav.,54.657941,23.033195,1.639,2.039,1.01,2027-01-01T08:56:37+02:00,2027-01-01
 UAB Gelvybė,"Rūdos k., Marijampolės g. 8, 70313",Vilkaviškio r. sav.,54.601906,23.194935,1.589,1.989,1.01,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Melkasta,"Gulbiniškių k. 7, 70481",Vilkaviškio r. sav.,54.712026,23.207954,1.6,1.99,1.01,2027-01-01T07:00:01+02:00,2027-01-01
@@ -545,33 +545,33 @@ AB Orlen Baltics Retail,"Vilnius, Žirmūnų g. 1T, 09239",Vilniaus m. sav.,54.6
 UAB Alauša,"Grigiškės, Vilniaus g. 8, 27101",Vilniaus m. sav.,54.677445,25.07905,1.659,2.059,1.029,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Alauša,"Vilnius, Buivydiškių g. 5, 07171",Vilniaus m. sav.,54.71083,25.24041,1.619,2.049,0.999,2027-01-01T14:55:39+02:00,2027-01-01
 UAB Alauša,"Vilnius, Kalvarijų g. 204G, 08247",Vilniaus m. sav.,54.720866,25.284772,1.669,2.089,1.019,2027-01-01T14:56:42+02:00,2027-01-01
-UAB Alauša,"Vilnius, Kirtimų g. 23A, 02300",Vilniaus m. sav.,54.651137,25.150232,1.669,2.099,1.039,2027-01-01T00:00:00+02:00,2027-01-01
+UAB Alauša,"Vilnius, Kirtimų g. 23A, 02300",Vilniaus m. sav.,54.651137,25.150232,1.679,2.129,1.099,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Alauša,"Vilnius, Laisvės pr. 125A, 06118",Vilniaus m. sav.,54.727637,25.235197,1.569,1.969,,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Alauša,"Vilnius, Pelesos g. 1, 02161",Vilniaus m. sav.,54.665833,25.274061,1.699,2.099,1.069,2027-01-01T00:00:00+02:00,2027-01-01
+UAB Alauša,"Vilnius, Pelesos g. 1, 02161",Vilniaus m. sav.,54.665833,25.274061,1.699,2.129,1.099,2027-01-01T15:13:45+02:00,2027-01-01
 UAB Alauša,"Vilnius, Šiaurės g. 39, 11110",Vilniaus m. sav.,54.703388,25.415941,1.659,1.999,0.999,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Alauša,"Vilnius, Šv. Stepono g. 44, 01312",Vilniaus m. sav.,54.669143,25.278796,1.599,2.009,,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Vilnius, Savanorių pr. 121, 03150",Vilniaus m. sav.,54.660926,25.233389,1.649,2.089,1.079,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Vilnius, Savanorių pr. 121, 03150",Vilniaus m. sav.,54.660926,25.233389,1.639,2.079,1.079,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilnius, Visalaukio g. 2, 08401",Vilniaus m. sav.,54.779287,25.341874,1.629,2.069,1.029,2027-01-01T12:04:50+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilnius,  Kalvarijų g. 161A, 08311",Vilniaus m. sav.,54.723999,25.282324,1.669,2.089,1.019,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Baltic Petroleum,"Vilnius, Antakalnio g. 128, 10200",Vilniaus m. sav.,54.722219,25.317234,1.579,2.029,1.019,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Vilnius, Antakalnio g. 128, 10200",Vilniaus m. sav.,54.722219,25.317234,1.619,2.029,1.019,2027-01-01T15:32:01+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilnius, B. Brazdžionio g. 2, 47266",Vilniaus m. sav.,54.613926,25.309,1.609,2.069,,2027-01-01T12:04:50+02:00,2027-01-01
-UAB Baltic Petroleum,"Vilnius, Gerosios Vilties g. 33, 03202",Vilniaus m. sav.,54.666834,25.251065,1.729,2.179,1.109,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Vilnius, Gerosios Vilties g. 33, 03202",Vilniaus m. sav.,54.666834,25.251065,1.699,2.159,1.109,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilnius, Metalo g. 4B, 02189",Vilniaus m. sav.,54.640438,25.267512,1.689,2.129,1.059,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Baltic Petroleum,"Vilnius, Molėtų pl. 27A, 08450",Vilniaus m. sav.,54.767745,25.272406,1.689,2.129,0.999,2027-01-01T12:04:49+02:00,2027-01-01
-UAB Baltic Petroleum,"Vilnius, Rinktinės g. 59, 09318",Vilniaus m. sav.,54.702833,25.288126,1.609,2.069,1.009,2027-01-01T12:04:49+02:00,2027-01-01
+UAB Baltic Petroleum,"Vilnius, Molėtų pl. 27A, 08450",Vilniaus m. sav.,54.767745,25.272406,1.599,2.029,0.999,2027-01-01T15:36:25+02:00,2027-01-01
+UAB Baltic Petroleum,"Vilnius, Rinktinės g. 59, 09318",Vilniaus m. sav.,54.702833,25.288126,1.599,2.059,1.009,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilnius, S. Batoro g. 15, 11100",Vilniaus m. sav.,54.692192,25.346693,1.599,2.029,1.019,2027-01-01T12:04:49+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilnius, Zujūnų g. 2A, 06200",Vilniaus m. sav.,54.710932,25.161516,1.649,2.129,1.02,2027-01-01T12:04:50+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, A. Goštauto g. 13, 01108",Vilniaus m. sav.,54.694412,25.263362,1.753,2.157,,2027-01-01T12:05:04+02:00,2027-01-01
-UAB Circle K Lietuva,"Vilnius, A. P. Kavoliuko g. 32A, 04329",Vilniaus m. sav.,54.695298,25.218638,1.658,2.093,1.149,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Vilnius, A. P. Kavoliuko g. 32A, 04329",Vilniaus m. sav.,54.695298,25.218638,1.658,2.093,1.149,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Baltupio g. 10, 08303",Vilniaus m. sav.,54.73594,25.265611,1.739,2.129,1.059,2027-01-01T12:40:06+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Eišiškių pl. 11, 02184",Vilniaus m. sav.,54.651554,25.269413,1.774,2.229,1.149,2027-01-01T11:50:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Gariūnų g. 45, 02300",Vilniaus m. sav.,54.658767,25.16093,1.718,2.163,,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Geležinio Vilko g. 24, 08412",Vilniaus m. sav.,54.75156,25.26653,1.668,2.093,,2027-01-01T12:00:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Geležinio Vilko g. 2A, 03150",Vilniaus m. sav.,54.670918,25.236569,1.719,2.149,1.149,2027-01-01T11:50:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Geležinio Vilko g. 39, 08104",Vilniaus m. sav.,54.702357,25.264761,1.733,2.137,1.149,2027-01-01T12:00:04+02:00,2027-01-01
-UAB Circle K Lietuva,"Vilnius, Geležinio Vilko g. 4, 08104",Vilniaus m. sav.,54.702899,25.263932,1.733,2.137,1.149,2027-01-01T15:00:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Vilnius, Geležinio Vilko g. 4, 08104",Vilniaus m. sav.,54.702899,25.263932,1.733,2.137,1.149,2027-01-01T15:55:04+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, J. Tiškevičiaus g. 24, 02231",Vilniaus m. sav.,54.623158,25.11018,1.739,2.179,1.139,2027-01-01T11:05:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Vilnius, Kareivių g. 13, 09109",Vilniaus m. sav.,54.718708,25.300565,1.689,2.138,1.079,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Vilnius, Kareivių g. 13, 09109",Vilniaus m. sav.,54.718708,25.300565,1.689,2.138,1.079,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Kareivių g. 3, 08221",Vilniaus m. sav.,54.71551,25.290766,1.678,2.129,1.099,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Laisvės pr. 43C, 05112",Vilniaus m. sav.,54.709145,25.228123,1.678,2.109,1.109,2027-01-01T11:50:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Oslo g. 12, 04123",Vilniaus m. sav.,54.670986,25.192105,1.708,2.153,,2027-01-01T12:05:05+02:00,2027-01-01
@@ -580,7 +580,7 @@ UAB Circle K Lietuva,"Vilnius, Prūsų g. 26A, 02154",Vilniaus m. sav.,54.65865
 UAB Circle K Lietuva,"Vilnius, Savanorių pr. 118, 03153",Vilniaus m. sav.,54.661742,25.235338,1.698,2.143,1.139,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Savanorių pr. 119A, 03150",Vilniaus m. sav.,54.662854,25.234954,1.698,2.143,1.139,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Sporto g. 16A, 09200",Vilniaus m. sav.,54.695012,25.298001,1.678,2.143,,2027-01-01T11:50:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Vilnius, Talino g. 2B, 05200",Vilniaus m. sav.,54.713292,25.209223,1.699,2.149,1.129,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Vilnius, Talino g. 2B, 05200",Vilniaus m. sav.,54.713292,25.209223,1.699,2.149,1.129,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Vilnius, Ukmergės g. 231, 07156",Vilniaus m. sav.,54.72019,25.246241,1.678,2.113,,2027-01-01T11:50:03+02:00,2027-01-01
 UAB Emsi,"Vilnius, Gunkliškių g. 2F, 02231",Vilniaus m. sav.,54.62275,25.105019,1.639,2.039,1.019,2027-01-01T08:56:37+02:00,2027-01-01
 UAB Emsi,"Vilnius, Jeruzalės g. 2, 08414",Vilniaus m. sav.,54.739851,25.276131,1.639,1.999,0.979,2027-01-01T08:56:35+02:00,2027-01-01
@@ -628,28 +628,28 @@ UAB Saurida,"Vilnius, Rygos g. 2, 05264",Vilniaus m. sav.,54.715684,25.22833,,,0
 UAB Saurida,"Vilnius, Stanevičiaus g. 3A, 07131",Vilniaus m. sav.,54.721693,25.255867,,,0.99,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Skulas,"Vilnius, J.Kazlausko g. 33, 08314",Vilniaus m. sav.,54.722374,25.271064,1.659,1.949,0.969,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Stateta,"Vilnius, Ukmergės g. 246, 06120",Vilniaus m. sav.,54.723249,25.241756,1.569,1.969,0.999,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Ateities g. 17B, 06326",Vilniaus m. sav.,54.735665,25.258576,1.749,2.149,1.059,2027-01-01T12:19:41+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Dariaus ir Girėno g. 30A, 02169",Vilniaus m. sav.,54.652882,25.272116,1.769,2.159,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Gariūnų g. 16A, 21401",Vilniaus m. sav.,54.66727,25.17402,1.769,2.149,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Grigiškės, Kovo 11-osios g. 75, 27119",Vilniaus m. sav.,54.669219,25.104721,1.769,2.159,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Justiniškių g. 12, 05131",Vilniaus m. sav.,54.70256,25.219027,1.699,2.149,,2027-01-01T11:35:33+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Kirtimų g. 29, 02244",Vilniaus m. sav.,54.633251,25.15091,1.769,2.149,1.139,2027-01-01T12:19:41+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Laisvės pr. 8, 04133",Vilniaus m. sav.,54.674222,25.222734,1.769,2.149,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Liepkalnio g. 128A, 02121",Vilniaus m. sav.,54.647488,25.303844,1.769,2.149,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Naugarduko g. 74, 03203",Vilniaus m. sav.,54.671112,25.262265,1.769,2.159,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Nemenčinės pl. 5, 10222",Vilniaus m. sav.,54.72644,25.326443,1.769,2.159,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Olandų g. 57, 01205",Vilniaus m. sav.,54.682038,25.313844,1.769,2.149,1.149,2027-01-01T12:17:25+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Ozo g. 12, 08311",Vilniaus m. sav.,54.713645,25.277174,1.769,2.149,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Pilaitės pr. 13, 06264",Vilniaus m. sav.,54.702992,25.204186,1.769,2.159,1.129,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Pilaitės pr. 28, 06264",Vilniaus m. sav.,54.701284,25.203815,1.769,2.159,1.129,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Saltoniškių g. 12, 08105",Vilniaus m. sav.,54.699164,25.260159,1.769,2.149,1.149,2027-01-01T12:18:32+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Sodų g. 22, 03211",Vilniaus m. sav.,54.669536,25.279165,1.719,2.129,1.149,2027-01-01T12:18:32+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Ateities g. 17B, 06326",Vilniaus m. sav.,54.735665,25.258576,1.739,2.129,1.059,2027-01-01T15:01:25+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Dariaus ir Girėno g. 30A, 02169",Vilniaus m. sav.,54.652882,25.272116,1.739,2.169,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Gariūnų g. 16A, 21401",Vilniaus m. sav.,54.66727,25.17402,1.739,2.169,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Grigiškės, Kovo 11-osios g. 75, 27119",Vilniaus m. sav.,54.669219,25.104721,1.759,2.169,1.149,2027-01-01T15:03:38+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Justiniškių g. 12, 05131",Vilniaus m. sav.,54.70256,25.219027,1.699,2.129,,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Kirtimų g. 29, 02244",Vilniaus m. sav.,54.633251,25.15091,1.739,2.169,1.139,2027-01-01T15:03:38+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Laisvės pr. 8, 04133",Vilniaus m. sav.,54.674222,25.222734,1.739,2.169,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Liepkalnio g. 128A, 02121",Vilniaus m. sav.,54.647488,25.303844,1.739,2.169,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Naugarduko g. 74, 03203",Vilniaus m. sav.,54.671112,25.262265,1.739,2.169,1.149,2027-01-01T15:03:38+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Nemenčinės pl. 5, 10222",Vilniaus m. sav.,54.72644,25.326443,1.739,2.169,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Olandų g. 57, 01205",Vilniaus m. sav.,54.682038,25.313844,1.739,2.169,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Ozo g. 12, 08311",Vilniaus m. sav.,54.713645,25.277174,1.739,2.139,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Pilaitės pr. 13, 06264",Vilniaus m. sav.,54.702992,25.204186,1.739,2.169,1.129,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Pilaitės pr. 28, 06264",Vilniaus m. sav.,54.701284,25.203815,1.739,2.169,1.129,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Saltoniškių g. 12, 08105",Vilniaus m. sav.,54.699164,25.260159,1.739,2.139,1.149,2027-01-01T15:02:31+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Sodų g. 22, 03211",Vilniaus m. sav.,54.669536,25.279165,1.699,2.149,1.149,2027-01-01T15:02:31+02:00,2027-01-01
 UAB Viada LT,"Vilnius, Verkių g. 52, 09109",Vilniaus m. sav.,54.721552,25.295063,1.699,2.129,,2027-01-01T11:35:33+02:00,2027-01-01
-UAB Viada LT,"Vilnius, Vilkpėdės g. 2, 03151",Vilniaus m. sav.,54.665035,25.246332,1.719,2.129,,2027-01-01T11:35:33+02:00,2027-01-01
+UAB Viada LT,"Vilnius, Vilkpėdės g. 2, 03151",Vilniaus m. sav.,54.665035,25.246332,1.699,2.149,,2027-01-01T15:02:31+02:00,2027-01-01
 UAB Baltic Petroleum,"Grigaičiai, Pavilnės g. 1, 11236",Vilniaus r. sav.,54.681138,25.41215,1.629,2.089,1.029,2027-01-01T12:04:50+02:00,2027-01-01
-UAB Baltic Petroleum,"Užubalių k., Senasis Ukmergės kl. 4, 14013",Vilniaus r. sav.,54.768547,25.195795,1.649,2.109,1.059,2027-01-01T12:04:49+02:00,2027-01-01
+UAB Baltic Petroleum,"Užubalių k., Senasis Ukmergės kl. 4, 14013",Vilniaus r. sav.,54.768547,25.195795,1.649,2.069,1.059,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Baltic Petroleum,"Vilkaraisčio k., 15173",Vilniaus r. sav.,54.863297,25.490979,1.689,2.129,1.019,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Circle K Lietuva,"Avižienių k., Sudervės g. 2G, 14198",Vilniaus r. sav.,54.760518,25.201747,1.734,2.164,1.1,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Avižienių k., Sudervės g. 2G, 14198",Vilniaus r. sav.,54.760518,25.201747,1.734,2.164,1.1,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Didžiosios Riešės k., Molėtų g. 15, 14262",Vilniaus r. sav.,54.780709,25.273898,1.658,2.083,,2027-01-01T12:05:05+02:00,2027-01-01
 UAB Emsi,"Bukiškis, Ukmergės g. 437, 14183",Vilniaus r. sav.,54.753617,25.211747,1.639,2.039,0.99,2027-01-01T08:56:35+02:00,2027-01-01
 UAB Emsi,"Maišiagala, Mokyklos g. 26, 14243",Vilniaus r. sav.,54.87343,25.073483,1.659,2.059,1.019,2027-01-01T08:56:36+02:00,2027-01-01
@@ -690,9 +690,9 @@ UAB Apsaga,"Šiauliai, Tilžės g. 223, 76200",Šiaulių m. sav.,55.940557,23.32
 UAB Apsaga,"Šiauliai, V. Bielskio g. 47A, 76159",Šiaulių m. sav.,55.956347,23.30845,1.72,2.06,1.02,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Apsaga,"Šiauliai, Vilniaus g. 16, 76265",Šiaulių m. sav.,55.923548,23.350099,1.729,2.059,1.029,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Baltic Petroleum,"Šiauliai, Kupiškio g. 4, 76146",Šiaulių m. sav.,55.957544,23.316059,1.609,2.079,1.009,2027-01-01T12:04:50+02:00,2027-01-01
-UAB Circle K Lietuva,"Šiauliai, Dubijos g. 20A, 77207",Šiaulių m. sav.,55.9289,23.297667,1.678,2.133,1.149,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Šiauliai, Dubijos g. 20A, 77207",Šiaulių m. sav.,55.9289,23.297667,1.678,2.133,1.149,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Circle K Lietuva,"Šiauliai, Pramonės g. 17, 78136",Šiaulių m. sav.,55.909253,23.319491,1.658,2.113,1.079,2027-01-01T11:50:03+02:00,2027-01-01
-UAB Circle K Lietuva,"Šiauliai, Tilžės g. 25, 78229",Šiaulių m. sav.,55.91276,23.273898,1.648,2.093,1.149,2027-01-01T15:00:04+02:00,2027-01-01
+UAB Circle K Lietuva,"Šiauliai, Tilžės g. 25, 78229",Šiaulių m. sav.,55.91276,23.273898,1.648,2.093,1.149,2027-01-01T15:55:04+02:00,2027-01-01
 UAB Emsi,"Šiauliai, Sembos g. 5, 78347",Šiaulių m. sav.,55.898858,23.271864,1.619,2.019,0.99,2027-01-01T08:56:37+02:00,2027-01-01
 UAB Jozita,"Šiauliai, Architektų g. 80, 78171",Šiaulių m. sav.,55.924529,23.279541,1.66,1.99,0.96,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Jozita,"Šiauliai, Girulių g. 1, 78132",Šiaulių m. sav.,55.922129,23.297137,1.66,1.99,0.96,2027-01-01T00:00:00+02:00,2027-01-01
@@ -717,7 +717,7 @@ UAB Viada LT,"Kužiai, Draugystės g. 2, 80260",Šiaulių r. sav.,55.979151,23.1
 Agroserviso kooperatyvas Pynauja,"Kvėdarna, Papynaujo k., Dvaro g. 1, 75342",Šilalės r. sav.,55.566385,21.995708,1.66,2.08,1.05,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Baltic Petroleum,"Bučių k., 75381",Šilalės r. sav.,55.570183,22.176658,1.669,2.089,1.06,2027-01-01T12:04:50+02:00,2027-01-01
 UAB Baltic Petroleum,"Šilalė, Rytinio kelio g. 2, 75122",Šilalės r. sav.,55.490035,22.199784,1.609,2.049,1.029,2027-01-01T12:04:48+02:00,2027-01-01
-UAB Circle K Lietuva,"Košių II k., Dvaro g. 3, 75226",Šilalės r. sav.,55.48419,22.587226,1.849,2.289,1.139,2027-01-01T15:00:03+02:00,2027-01-01
+UAB Circle K Lietuva,"Košių II k., Dvaro g. 3, 75226",Šilalės r. sav.,55.48419,22.587226,1.849,2.289,1.139,2027-01-01T15:55:03+02:00,2027-01-01
 UAB Eniris,"Vabalų k., Paršežerio g. 1, 75406",Šilalės r. sav.,55.61976,22.246413,1.62,1.99,1.03,2027-01-01T06:21:03+02:00,2027-01-01
 UAB Eniris,"Šilalė, Rytinio Kelio g. 2a, 75122",Šilalės r. sav.,55.485903,22.199627,1.57,1.95,0.99,2027-01-01T05:00:52+02:00,2027-01-01
 UAB Jozita,"Šolių k., Pietinio Kelio g. 9, 75126",Šilalės r. sav.,55.485443,22.170707,1.66,1.99,0.96,2027-01-01T00:00:00+02:00,2027-01-01
@@ -727,7 +727,7 @@ UAB Saurida,"Šilalė, Rytinio kelio g. 19, 75133",Šilalės r. sav.,55.49185,22
 UAB Viada LT,"Kuodaičių k., 75101",Šilalės r. sav.,55.5687,22.177633,1.829,2.259,1.149,2027-01-01T12:31:55+02:00,2027-01-01
 IĮ V.Marcinkevičiaus,"Pavilnučio k., Bažnyčios g. 7, 99392",Šilutės r. sav.,55.513817,21.609833,1.62,2.04,0.98,2027-01-01T12:40:52+02:00,2027-01-01
 UAB Andopas,"Šilutė, Ramučių g. 43, 99150",Šilutės r. sav.,55.358829,21.5034,1.58,1.98,1.01,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Šilutė, Klaipėdos g. 4A, 99116",Šilutės r. sav.,55.352837,21.462853,1.639,2.099,1.079,2027-01-01T12:04:47+02:00,2027-01-01
+UAB Baltic Petroleum,"Šilutė, Klaipėdos g. 4A, 99116",Šilutės r. sav.,55.352837,21.462853,1.649,2.089,1.059,2027-01-01T15:32:01+02:00,2027-01-01
 UAB Circle K Lietuva,"Šilutė, Cintjoniškių g. 15, 99116",Šilutės r. sav.,55.350235,21.47432,1.735,2.184,1.119,2027-01-01T12:00:04+02:00,2027-01-01
 UAB Emsi,"Šilutė, Gluosnių g. 4A, 99116",Šilutės r. sav.,55.34875,21.469228,1.61,2.01,1.01,2027-01-01T08:56:37+02:00,2027-01-01
 UAB Eniris,"Žemaičių Naumiestis, Klaipėdos g. 76, 99206",Šilutės r. sav.,55.355282,21.680059,1.67,2.08,1.04,2027-01-01T00:00:00+02:00,2027-01-01
@@ -737,7 +737,7 @@ UAB Trevena,"Saugų k., Tilžės g. 21, 99409",Šilutės r. sav.,55.464353,21.47
 UAB Trevena,"Žemaitkiemio k., Liepų g. 4, 99317",Šilutės r. sav.,55.227536,21.701884,1.59,1.99,1.02,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Viada LT,"Šilutė, Tilžės g. 59, 99168",Šilutės r. sav.,55.342928,21.496704,1.749,2.189,1.119,2027-01-01T12:49:57+02:00,2027-01-01
 UAB Alauša,"Paširvinčio k., Paširvio g. 1, 19128",Širvintų r. sav.,55.024653,24.98547,1.599,2.029,0.999,2027-01-01T00:00:00+02:00,2027-01-01
-UAB Baltic Petroleum,"Širvintos, Musninkų g. 21, 19126",Širvintų r. sav.,55.032222,24.967251,1.609,2.069,1.039,2027-01-01T12:04:48+02:00,2027-01-01
+UAB Baltic Petroleum,"Širvintos, Musninkų g. 21, 19126",Širvintų r. sav.,55.032222,24.967251,1.599,2.029,1.019,2027-01-01T15:30:55+02:00,2027-01-01
 UAB Viada LT,"Širvintos, Plento g. 4, 19117",Širvintų r. sav.,55.045712,24.942578,1.699,2.129,1.099,2027-01-01T12:49:57+02:00,2027-01-01
 UAB Naftos dujos,"Švenčionys, Mokyklos g. 23, 18111",Švenčionių r. sav.,55.138414,26.156545,,,1.06,2027-01-01T00:00:00+02:00,2027-01-01
 UAB Neste Lietuva,"Pabradė, Vilniaus g. 94, 18177",Švenčionių r. sav.,54.97889,25.75661,1.688,2.153,,2027-01-01T00:44:16+02:00,2027-01-01
