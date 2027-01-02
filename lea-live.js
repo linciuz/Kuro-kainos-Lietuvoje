@@ -50,6 +50,7 @@ const LeaLive = (() => {
         if (!Array.isArray(rows) || rows.length < 500 || payload.next_page_url ||
             payload.links?.next || payload.meta?.last_page > 1) throw Error("Incomplete LEA map");
         const map = new Map(), areas = new Set(), times = new Map();
+        let reported = 0, rejected = 0;
         for (const row of rows) {
             const key = identity(row.company.name, row.address, row.municipality);
             const prices = row.prices, declared = row.fuel_types;
@@ -62,16 +63,29 @@ const LeaLive = (() => {
                 areas.add(row.municipality.trim());
                 const item = prices[code];
                 if (item == null || item.price === null) continue;
-                if (!Number.isFinite(item.price) || item.price <= 0.3 || item.price >= 3.5)
-                    throw Error("Invalid LEA price");
+                reported++;
+                if (!Number.isFinite(item.price) || item.price <= 0.3 || item.price >= 3.5) {
+                    rejected++;
+                    continue;
+                }
                 const raw = item.submitted_at;
-                if (!times.has(raw)) times.set(raw, timestamp(raw));
+                if (!times.has(raw)) {
+                    try { times.set(raw, timestamp(raw)); }
+                    catch (_) { times.set(raw, null); }
+                }
                 const time = times.get(raw);
-                if (time.ms <= now) quotes[fuel] = { ...time, price: item.price };
+                if (!time || time.ms > now) {
+                    rejected++;
+                    continue;
+                }
+                quotes[fuel] = { ...time, price: item.price };
             }
             map.set(key, quotes);
         }
         if (areas.size < 55) throw Error("Incomplete LEA coverage");
+        // Same budget as the importer: one bad report, or 1% for larger maps.
+        if (rejected > Math.max(1, Math.floor(reported / 100))) throw Error("Too many invalid LEA quotes");
+        map.rejected = rejected;
         return map;
     }
 
@@ -136,7 +150,7 @@ const LeaLive = (() => {
             data.summary[fuel] = { min: Math.min(...prices), max: Math.max(...prices),
                 avg: Number(avg.toFixed(3)), count: prices.length };
         }
-        return { changed, accepted, matched: matches.length, priced };
+        return { changed, accepted, matched: matches.length, priced, rejected: map.rejected || 0 };
     }
 
     const cacheKey = "./data/lea-live-v1.json", lock = "fuelis-lea-live-v1";
@@ -164,7 +178,7 @@ const LeaLive = (() => {
         function apply(raw, checked, current) {
             const target = data();
             if (target === appliedTo && raw === last?.raw && appliedAt === checked)
-                return { changed: new Set(), priced: last.priced };
+                return { changed: new Set(), priced: last.priced, rejected: last.rejected };
             const map = parseMap(JSON.parse(raw), Math.min(checked, Date.now()));
             const result = merge(target, map, current);
             appliedTo = target;
@@ -183,8 +197,13 @@ const LeaLive = (() => {
             }
             if (!saved || saved.checked > Date.now() || Date.now() - saved.checked > 86400000) return;
             try {
-                const result = apply(saved.raw, saved.checked, false);
-                last = { ...saved, priced: result.priced };
+                // A successful check shared this minute is still live. Never
+                // replay equal-time corrections over a newer published backup.
+                const current = !info.failures && saved.checked === info.checked &&
+                    saved.snapshot === info.snapshot && Date.now() < saved.checked + minute &&
+                    saved.checked > Date.parse(data().price_engine?.resolved_utc);
+                const result = apply(saved.raw, saved.checked, current);
+                last = { ...saved, priced: result.priced, rejected: result.rejected };
                 return result;
             } catch (_) {} // The directory or the feed format may have changed.
         }
@@ -221,7 +240,7 @@ const LeaLive = (() => {
                         snapshot = checked;
                     } catch (_) {}
                 }
-                last = { raw, checked, snapshot, priced: result.priced };
+                last = { raw, checked, snapshot, priced: result.priced, rejected: result.rejected };
                 remember({ checked, snapshot, until: checked + minute });
             } catch (_) {
                 // A failed check must never delete the last valid map, pretend
@@ -260,7 +279,7 @@ const LeaLive = (() => {
         function status() {
             if (navigator.onLine === false || state.failures || state.until < Date.now() - minute) return { failed: true };
             if (!last || appliedTo !== data() || last.checked !== state.checked) return null;
-            return { time: clock(last.checked).slice(0, 16).replace("T", " "), partial: last.priced < 500 };
+            return { time: clock(last.checked).slice(0, 16).replace("T", " "), partial: last.priced < 500 || last.rejected > 0 };
         }
         return { sync, status, restore };
     }

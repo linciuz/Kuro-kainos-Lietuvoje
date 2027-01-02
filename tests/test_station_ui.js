@@ -202,6 +202,27 @@ assert.ok(popup.includes(addressHtml));
     context.fuelType = "diesel";
     assert.equal(actualReportFor(station), null);
     context.fuelType = "petrol95";
+    // A midnight LEA timestamp is a record date, not proof of a price change.
+    const midnight = "2027-01-02T00:00:00+02:00";
+    station.fuel_updated.petrol95 = midnight;
+    context.DATA.updated = context.DATA.liveDate = "2027-01-02";
+    driver.ts = Date.parse(midnight) + 500;
+    assert.equal(actualReportFor(station), driver);
+    assert.equal(context.stationPriceTime(station, "petrol95"), "2027-01-02");
+    const card = actualCardHtml(station, null, null);
+    context.renderMap();
+    for (const html of [card, popup]) {
+        assert.ok(html.includes("2027-01-02"));
+        assert.ok(!html.includes("00:00"));
+    }
+    assert.ok(context.stationPriceTime(station, "diesel").startsWith("2026-12-25 "));
+    assert.equal(station.fuel_updated.petrol95, midnight);
+    station.fuel_updated.petrol95 = "2027-01-02T00:00:23+02:00";
+    assert.equal(context.stationPriceTime(station, "petrol95"), "00:00:23 LT");
+    station.fuel_updated.petrol95 = "2027-01-02T11:38:32+02:00";
+    assert.equal(context.stationPriceTime(station, "petrol95"), "11:38 LT");
+    context.DATA.liveDate = "2027-01-03";
+    assert.equal(context.stationPriceTime(station, "petrol95"), "2027-01-02 11:38 LT");
     context.DATA = saved;
     context.t = translate;
 }

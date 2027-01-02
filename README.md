@@ -49,8 +49,11 @@ Paslėptame skirtuke ir EV režimu patikros sustoja. Naudojama HTTP spartinanči
 o jei naršyklė palaiko „Web Locks“, skirtukai dalijasi viena patikra. Gavus 429 atsakymą
 daroma bent 5 min. pertrauka. Nesiunčiami slapukai, paieškos žodžiai ar koordinatės.
 Patikros nenaudoja dirbtinio intelekto, „GitHub Actions“ ar „Cloudflare Workers“.
-Prie kiekvienos degalų rūšies nurodomas jos įrašo laikas Lietuvos laiku. Pranešimai
-gali vėluoti, o nutrūkus ryšiui lieka paskutinė žinoma kaina. Atsisiunčiamas rinkinys,
+Prie kainos nurodoma tos degalų rūšies LEA įrašo data arba laikas Lietuvoje.
+Jei LEA nurodo lygiai vidurnaktį, rodome tik datą. Įrašo laikas gali nesutapti
+su kainos pakeitimo degalinėje laiku. Paskutinės patikros laikas rodomas atskirai.
+Per tą pačią minutę atverti skirtukai gauna ir pataisytas kainas, kurių įrašo laikas nepasikeitė.
+Pranešimai gali vėluoti, o nutrūkus ryšiui lieka paskutinė žinoma kaina. Atsisiunčiamas rinkinys,
 miestų puslapiai ir istorija toliau atnaujinami pagal atskirą grafiką.
 
 [LEA dienos kainų puslapis](https://www.ena.lt/degalu-kainos-degalinese/) nukreipia į
@@ -68,6 +71,9 @@ terminas išsaugomas kitam vykdymui.
 Jei žemėlapis ilgiau nei 45 minutes išlieka nepasiekiamas, apie tai pranešama
 pagal tą pačią vieno pranešimo per darbo dieną taisyklę.
 
+Pavienės netinkamos kainos arba įrašai be galiojančio laiko praleidžiami.
+Jei klaidų daugiau nei viena ir jos sudaro daugiau kaip 1 % pateiktų kainų,
+visas atsakymas atmetamas. Tuščios kainos į šį skaičių neįtraukiamos.
 Kai šalies suvestinės dar nėra, taikomos tik naujesnės atskirų degalinių kainos.
 Turi sutapti įmonė, adresas ir savivaldybė. Tuščias įrašas ankstesnės kainos neištrina.
 Kiekvienos kuro rūšies laikas tikrinamas atskirai. Ankstesnės dienos šalies suvestinė

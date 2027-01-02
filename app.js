@@ -2102,13 +2102,13 @@ function renderMapEv(preserveView = false) {
     if (!preserveView) addUserMarker();
 }
 
-// An active report = reported AFTER the latest official LEA snapshot.
+// Prefer the actual quote. A date alone parses as UTC midnight, hours after LT midnight.
 function reportFor(s) {
     const r = REPORTS[stationKey(s)];
     const rep = r && r[fuelType];
     if (!rep) return null;
     const recorded = s.fuel_updated?.[fuelType] || s.price_updated;
-    const officialTs = Math.max(Date.parse(DATA.updated) || 0, Date.parse(recorded) || 0);
+    const officialTs = Date.parse(recorded) || Date.parse(DATA.updated) || 0;
     return rep.ts > officialTs ? rep : null;
 }
 
@@ -2630,12 +2630,15 @@ function showMoreCards() {
 function stationPriceTime(s, fuel) {
     if (s[fuel] == null || s.price_src === "saurida") return "";
     const stamp = s.fuel_updated?.[fuel] || s.price_updated;
-    if (!stamp) return s.price_intraday ? s.price_time : "";
+    if (!stamp) return s.price_intraday && s.price_time !== "00:00" ? s.price_time : "";
+    // LEA often corrects prices without moving its midnight record stamp.
+    // These are already Vilnius wall times. Never invent a pump change time.
+    const date = stamp.slice(0, 10);
+    if (stamp.slice(11, 19) === "00:00:00") return date;
+    const time = stamp.slice(11, 16) === "00:00" ? stamp.slice(11, 19) : stamp.slice(11, 16);
     // On partial map days show the actual record date for both new and retained prices.
-    if (DATA.publication_summary || (DATA.updated && stamp.slice(0, 10) !== (DATA.liveDate || DATA.updated))) {
-        return stamp.slice(0, 16).replace("T", " ");
-    }
-    return s.price_src === "portal" || s.price_intraday ? stamp.slice(11, 16) : "";
+    if (DATA.publication_summary || date !== DATA.liveDate) return date + " " + time + " LT";
+    return s.price_src === "portal" || s.price_intraday ? time + " LT" : "";
 }
 
 function stationCardHtml(s, best, worst) {
@@ -2652,7 +2655,7 @@ function stationCardHtml(s, best, worst) {
             const intraday = s.price_src === "saurida"
                 ? `<div class="intraday-line" title="${escAttr(t("price_operator_hint"))}">🏷️ ${esc(t("price_operator"))}</div>`
                 : recordTime
-                ? `<div class="intraday-line" title="${recordTime.length > 5 ? "LEA" : escAttr(t("price_intraday_hint"))}">🕒 ${esc(t("price_intraday", { time: recordTime }))}</div>`
+                ? `<div class="intraday-line" title="${escAttr(t("price_intraday_hint"))}">🕒 ${esc(t("price_intraday", { time: recordTime }))}</div>`
                 : "";
             const rep = reportFor(s);
             const repLine = rep ? `<div class="report-line">${t("report_line", { price: rep.price.toFixed(3), ago: agoTs(rep.ts) })}${rep.d ? ` <b class="rep-disc">${esc(t("report_with_discount"))}</b>` : ""}</div>` : "";
