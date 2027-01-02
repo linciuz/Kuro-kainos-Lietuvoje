@@ -239,6 +239,9 @@ def row_source_html(station, fuel=None):
             # Never assign an assumed timezone to a source's naive timestamp.
             if recorded.tzinfo is not None:
                 local = recorded.astimezone(LT)
+                if source in ("portal", "sharepoint") and local.time() == dt.time.min:
+                    # A midnight LEA record can change without a new timestamp.
+                    return shown + f'<time datetime="{local:%Y-%m-%d}">Įrašo data: {local:%Y-%m-%d}</time>'
                 caption = "Nuskaityta" if source == "saurida" else "Įrašas"
                 title = "Kainos nuskaitymo laikas" if source == "saurida" else "LEA įrašo / suvestinės laikas"
                 shown += (f'<time datetime="{esc(stamp)}" title="{title}">'

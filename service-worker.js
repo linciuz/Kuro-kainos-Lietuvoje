@@ -2,7 +2,7 @@
 // Network-first for code + data so updates always reach users (with offline
 // cache fallback); cache-first only for SAME-ORIGIN images. Bump CACHE on
 // shell changes.
-const CACHE = "kk-v81";
+const CACHE = "kk-v82";
 const PRICE_CACHE = "fuelis-stations-v1";
 const STATIONS_URL = new URL("./data/stations.json", self.registration.scope);
 const SHELL = [

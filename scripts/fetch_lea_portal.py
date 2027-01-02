@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 from collections import defaultdict
@@ -74,16 +75,41 @@ def _download():
         time.sleep(delay)
 
 
-def _timestamp(value):
+def _timestamp(value, now=None):
     # The public map shows these wall times in Lithuania. Preserve any explicit offset.
     if not value:
         return None
-    if not isinstance(value, str) or len(value) < 16:
+    if not isinstance(value, str) or not re.fullmatch(
+            r"\d{4}-\d\d-\d\d[ T]\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:[0-5]\d)?", value):
         raise ValueError("invalid LEA timestamp")
     stamp = dt.datetime.fromisoformat(value)
     if not stamp.tzinfo:
         stamp = stamp.replace(tzinfo=VILNIUS)
-    return stamp.astimezone(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+        if stamp.astimezone(dt.timezone.utc).astimezone(VILNIUS) != stamp:
+            raise ValueError("nonexistent LEA local time")
+    utc = stamp.astimezone(dt.timezone.utc)
+    if now and utc > now:
+        raise ValueError("future LEA timestamp")
+    return utc.isoformat().replace("+00:00", "Z")
+
+
+def _quote(item, now):
+    """Return price, stamp and the rejected field (if any), never an undated price."""
+    if item is None:
+        return None, None, None
+    if not isinstance(item, dict) or "price" not in item:
+        return None, None, "price"
+    price = item["price"]
+    if price is not None and (type(price) not in (int, float) or not 0.3 < price < 3.5):
+        return None, None, "price"
+    try:
+        submitted = _timestamp(item.get("submitted_at"), now)
+    except (ValueError, OverflowError):
+        submitted = None
+    if price is not None and not submitted:
+        return None, None, "time"
+    # A null price is a normal blank. A valid stamp still dates the directory entry.
+    return price, submitted, None
 
 
 def fetch_rows():
@@ -95,7 +121,9 @@ def fetch_rows():
             or (payload.get("meta") or {}).get("last_page", 1) > 1):
         raise ValueError("incomplete LEA public map")
     rows, seen = [], set()
-    undeclared = 0
+    now = dt.datetime.now(dt.timezone.utc)
+    undeclared = reported = rejected = 0
+    examples = []
     for station in stations:
         company = station["company"]
         key = (company["name"].strip(), station["address"].strip(), station["municipality"].strip())
@@ -114,12 +142,13 @@ def fetch_rows():
         undeclared += len(set(prices) - set(fuels))
         declared = [code for code in dict.fromkeys(fuels) if code in FUELS]
         for code in declared or [None]:
-            quote = prices.get(code)
-            price = quote["price"] if quote is not None else None
-            submitted = _timestamp(quote.get("submitted_at")) if quote is not None else None
-            if price is not None and (type(price) not in (int, float)
-                                      or not 0.3 < price < 3.5 or not submitted):
-                raise ValueError("invalid or undated LEA price")
+            price, submitted, field = _quote(prices.get(code), now)
+            if price is not None or field:
+                reported += 1
+            if field:
+                rejected += 1
+                if len(examples) < 3:
+                    examples.append(f"station #{len(seen)} {code} {field}")
             rows.append({
                 "company_name": key[0], "address": key[1], "municipality": key[2],
                 "gas_station_name": station.get("gas_station_name"),
@@ -129,6 +158,12 @@ def fetch_rows():
             })
     if len({r["municipality"] for r in rows if r["fuel_type"] is not None}) < 55:
         raise ValueError("incomplete LEA municipality coverage")
+    if rejected:
+        detail = f"{rejected}/{reported} invalid LEA quotes ({', '.join(examples)})"
+        # Match lea-live.js. Keep isolated gaps, reject widespread format or clock failures.
+        if rejected > max(1, reported // 100):
+            raise ValueError(f"too many {detail}")
+        print(f"::warning::Skipped {detail}")
     if undeclared:
         print(f"[portal] ignored {undeclared} quote(s) outside LEA's declared fuel lists")
     return rows

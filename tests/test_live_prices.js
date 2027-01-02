@@ -67,9 +67,7 @@ for (const corrupt of [
     p => p.data.push(p.data[0]),
     p => p.data.forEach(row => row.municipality = ""),
     p => p.data.at(-1).prices = [],
-    p => p.data.at(-1).fuel_types = null,
-    p => { const s = p.data.find(s => s.prices.dyzelinas?.price); s.prices.dyzelinas.price = 0; },
-    p => { const s = p.data.find(s => s.prices.dyzelinas?.price); s.prices.dyzelinas.submitted_at = null; }
+    p => p.data.at(-1).fuel_types = null
 ]) {
     const payload = JSON.parse(raw);
     corrupt(payload);
@@ -80,7 +78,37 @@ const row = removed.data.find(s => s.prices.dyzelinas?.price);
 row.fuel_types = row.fuel_types.filter(f => f !== "dyzelinas");
 const rowKey = JSON.stringify([row.company.name, row.address, row.municipality].map(s => s.trim()));
 assert.equal(live.parseMap(removed, at).get(rowKey).diesel, undefined);
-assert.equal(live.parseMap(JSON.parse(raw), Date.parse(instant)).get(rowKey).diesel, undefined);
+assert.throws(() => live.parseMap(JSON.parse(raw), Date.parse(instant)), /invalid LEA quotes/); // all in future
+
+// Keep the last valid diesel price and date; petrol at that station still advances.
+const linkuvos = s => s.address === "Kaunas, Linkuvos g. 77, 48314";
+const prior = before.stations.find(linkuvos);
+const current = after.stations.find(linkuvos);
+assert.notEqual(prior.diesel, current.diesel);
+const broken = JSON.parse(raw);
+const prices = broken.data.find(linkuvos).prices;
+const valid = prices.dyzelinas;
+for (const bad of [false, {}, { ...valid, price: 0 }, { ...valid, price: true }, { ...valid, price: 3.5 },
+                   { ...valid, submitted_at: "2026-02-29 12:00:00" }, { ...valid, submitted_at: null },
+                   { ...valid, submitted_at: new Date(at + 1000).toISOString() }]) {
+    prices.dyzelinas = bad;
+    const snapshot = structuredClone(before);
+    const checked = live.merge(snapshot, live.parseMap(broken, at), true);
+    assert.equal(checked.rejected, 1);
+    assert.equal(checked.accepted, 730);
+    const kept = snapshot.stations.find(linkuvos);
+    assert.equal(kept.diesel, prior.diesel);
+    assert.equal(stamp(kept, "diesel"), stamp(prior, "diesel"));
+    assert.equal(kept.petrol95, current.petrol95);
+    assert.equal(stamp(kept, "petrol95"), stamp(current, "petrol95"));
+}
+const bulk = JSON.parse(raw);
+const reports = bulk.data.flatMap(s => s.fuel_types.map(f => s.prices[f])).filter(q => q?.price);
+assert.equal(reports.length, 732);
+for (const q of reports.slice(0, 7)) q.price = 0;
+assert.equal(live.parseMap(bulk, at).rejected, 7);
+reports[7].submitted_at = null;
+assert.throws(() => live.parseMap(bulk, at), /invalid LEA quotes/);
 assert.equal(live.timestamp("2026-12-23 10:00:00").ms, Date.parse(instant));
 assert.equal(live.timestamp("2026-12-23T08:00:00Z").stamp, instant);
 assert.equal(live.timestamp("2026-07-01 10:00:00").ms, Date.parse("2026-07-01T07:00:00Z"));
@@ -187,5 +215,44 @@ async function timers() {
     await d.sync();
     assert.equal(d.status().failed, true);
     assert.equal(count, 6);
+
+    // Same timestamp, different diesel price. Reloads and second tabs use the
+    // same valid correction without allowing a replay over a newer backup.
+    state = null; cached = null;
+    browser.fetch = async () => { count++; return new Response(raw); };
+    const backup = structuredClone(after);
+    backup.price_engine.resolved_utc = new Date(time - 1000).toISOString();
+    backup.stations.find(linkuvos).diesel = prior.diesel;
+    for (const delay of [0, 5000]) {
+        time += delay;
+        const copy = structuredClone(backup), client = tab(copy);
+        await client.sync();
+        assert.equal(count, 7);
+        assert.equal(copy.stations.find(linkuvos).diesel, current.diesel);
+        assert.equal(rendered.accepted, 1);
+    }
+    const newer = structuredClone(backup);
+    newer.price_engine.resolved_utc = new Date(time).toISOString();
+    await tab(newer).sync();
+    assert.equal(newer.stations.find(linkuvos).diesel, prior.diesel);
+    assert.equal(count, 7);
+    time += 55000;
+    await tab(backup).restore();
+    assert.equal(backup.stations.find(linkuvos).diesel, prior.diesel);
+
+    // A degraded full-day feed stays partial on a shared check and on
+    // revalidation even if its raw bytes have not changed.
+    const full = structuredClone(previous);
+    full.data.find(linkuvos).prices.dyzelinas.submitted_at = null;
+    browser.fetch = async () => { count++; return new Response(JSON.stringify(full)); };
+    for (const delay of [0, 1000, 59000]) {
+        time += delay;
+        const client = tab(structuredClone(before));
+        await client.sync();
+        assert.equal(client.status().partial, true);
+        assert.ok(rendered.priced >= 500);
+        assert.equal(rendered.rejected, 1);
+    }
+    assert.equal(count, 9);
 }
 timers().then(() => console.log("LEA browser overlay OK")).catch(e => { console.error(e); process.exitCode = 1; });

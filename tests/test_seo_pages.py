@@ -90,6 +90,16 @@ class SeoPageTests(unittest.TestCase):
                 self.assertIn("Nuskaityta", shown)
                 self.assertIn("LT</time>", shown)
 
+    def test_local_midnight_is_date_only_for_lea_but_not_for_operator_reads(self):
+        station = {"price_src": "portal", "price_updated": "2027-01-02T11:38:32+02:00",
+                   "fuel_updated": {"petrol95": "2027-01-01T22:00:00Z"}}
+        shown = pages.row_source_html(station, "petrol95")
+        self.assertIn('datetime="2027-01-02"', shown)
+        self.assertNotIn("00:00", shown)
+        self.assertIn("11:38 LT", pages.row_source_html(station, "diesel"))
+        station["price_src"] = "saurida"
+        self.assertIn("00:00 LT", pages.row_source_html(station, "petrol95"))
+
     def test_city_district_scope_no_false_locality_and_missing_lpg(self):
         for muni, expected in (("Kauno m. sav.", "Kuro kainos Kaune"),
                                ("Šilalės r. sav.", "Kuro kainos Šilalės rajone")):

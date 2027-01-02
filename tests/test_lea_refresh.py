@@ -126,6 +126,38 @@ class RefreshTests(unittest.TestCase):
         self.archive.assert_not_called()
         self.sleep.assert_not_called()
 
+    def test_bad_quote_keeps_own_price_and_time_while_sibling_and_freshness_advance(self):
+        self.clock.return_value = dt.datetime.fromisoformat("2026-12-16T09:15:06Z")
+        prices.main([self.base])
+        before = keyed(read(self.stations)["stations"])
+        payload = json.loads(self.full)
+        first = payload["data"][0]
+        key = first["company"]["name"].strip(), first["address"].strip(), first["municipality"].strip()
+        # A newer record is available on the same station. Only its valid fuel may advance.
+        first["prices"]["dyzelinas"]["submitted_at"] = None
+        first["prices"]["benzinas_95"] = next(
+            q for item in payload["data"] if (q := item["prices"].get("benzinas_95"))
+            and q["price"] and q["price"] != before[key]["petrol95"] and q["submitted_at"][11:] > "10:00:00")
+        self.get.return_value = response(200, json.dumps(payload).encode())
+        self.assertEqual(gate.refresh(), 0)
+        self.assertEqual(gate.check_only(recorded=True), 0)
+        self.get.assert_called_once()
+        self.archive.assert_not_called()
+        self.sleep.assert_not_called()
+        current = read(self.stations)
+        self.assertEqual(current["updated"], DAY)
+        self.assertEqual(current["price_engine"]["selected"], "portal")
+        self.assertNotIn("map_unavailable_since_utc", read(prices.DEBUG_PATH))
+        station = keyed(current["stations"])[key]
+        self.assertEqual(station["diesel"], before[key]["diesel"])
+        self.assertEqual(station["fuel_updated"]["diesel"], before[key]["price_updated"])
+        sibling = first["prices"]["benzinas_95"]
+        self.assertEqual(station["petrol95"], sibling["price"])
+        self.assertEqual(station["fuel_updated"]["petrol95"], sibling["submitted_at"].replace(" ", "T") + "+02:00")
+        self.assertEqual(station["price_updated"], station["fuel_updated"]["petrol95"])
+        self.assertNotIn("diesel", next(s for s in read(portal.OUT)["stations"]
+                                        if s["address"] == key[1] and s["company"] == key[0])["prices"])
+
     def test_clustered_triggers_reuse_without_redating_or_skipping_a_due_day(self):
         self.clock.return_value = dt.datetime.fromisoformat("2026-12-16T09:15:06Z")
         self.get.return_value = response(200, self.full)

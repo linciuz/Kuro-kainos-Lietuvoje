@@ -140,6 +140,11 @@ class LeaPublicTests(unittest.TestCase):
     def test_summer_offsets_and_explicit_instants(self):
         self.assertEqual(portal._timestamp("2026-10-06 13:00:20"), "2026-10-06T10:00:20Z")
         self.assertEqual(portal._timestamp("2026-10-06T10:00:20Z"), "2026-10-06T10:00:20Z")
+        self.assertEqual(portal._timestamp("2026-10-25 03:10:00"), "2026-10-25T00:10:00Z")
+        for bad in ("2026-03-29 03:10:00", "2026-02-29 12:00:00", "2026-12-16x10:00:00",
+                    "2026-12-16 10:00:00+02:65", "2026-12-16 11:15:07"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                portal._timestamp(bad, NOW)
 
     def test_mixed_days_and_missing_fuels_cannot_fake_a_full_publication(self):
         rows = portal.fetch_rows()
@@ -163,11 +168,31 @@ class LeaPublicTests(unittest.TestCase):
         station = engine.merge([engine.from_portal()])[0]
         self.assertIn("diesel", station["fuels"])
         self.assertIsNone(station["diesel"])
-        for bad in (dict(quote, price=True), dict(quote, price=-1), dict(quote, submitted_at=None),
-                    dict(quote, submitted_at="2099-12-16 10:00:00")):
+        for bad in ([], 1, {}, dict(quote, price=True), dict(quote, price=-1), dict(quote, price=3.5),
+                    dict(quote, price="1.939"), dict(quote, submitted_at=None), {"price": quote["price"]},
+                    dict(quote, submitted_at="bad date"), dict(quote, submitted_at="2099-12-16 10:00:00")):
             first["prices"]["dyzelinas"] = bad
-            with self.subTest(bad=bad), self.assertRaises(ValueError):
-                engine.from_portal()
+            with self.subTest(bad=bad), patch("builtins.print") as log:
+                report = engine.from_portal()
+                self.assertEqual(report["date"], DAY)
+                self.assertEqual(engine.merge([report])[0], station)
+                row = next(r for r in report["rows"] if r["fuel_type"] == "dyzelinas")
+                self.assertIsNone(row["submitted_at"])
+                self.assertIsNone(row["price"])
+                self.assertTrue(any("Skipped 1/2040" in str(c) for c in log.call_args_list))
+
+    def test_isolated_failures_are_bounded_and_systemic_damage_fails_closed(self):
+        quotes = [q for item in self.payload["data"] for q in item["prices"].values() if q["price"] is not None]
+        for q in quotes[:20]:
+            q["submitted_at"] = None
+        with patch("builtins.print") as log:
+            self.assertEqual(engine.from_portal()["date"], DAY)
+            warning, = [c.args[0] for c in log.call_args_list if c.args[0].startswith("::warning::")]
+            self.assertIn("20/2040", warning)
+            self.assertEqual(warning.count("station #"), 3)
+        quotes[20]["submitted_at"] = None
+        with self.assertRaisesRegex(ValueError, "21/2040"):
+            portal.fetch_rows()
 
     def test_reject_partial_or_duplicate_map(self):
         rows = self.payload["data"]
